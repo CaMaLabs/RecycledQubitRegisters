@@ -9,6 +9,7 @@ import hashlib
 from fractions import Fraction
 import re
 import json
+import os
 from collections import Counter
 
 ARITY = {'X': 1, 'CX': 2, 'CCX': 3, 'SWAP': 2, 'CSWAP': 3,
@@ -100,14 +101,26 @@ def signature(gates, wires):
     return tuple(result)
 
 
-def prove(before, after, max_wires=10):
+def prove(before, after, max_wires=10, backend=None):
+    """Exact proof. QRR_PROOF_BACKEND=cython opts in; Python remains the default.
+
+    Explicit Cython requests fail closed if compilation/import fails.
+    """
     wires = sorted({q for g in before + after for q in g.q})
     if len(wires) > max_wires:
         return {'status': 'UNPROVED_WIDTH_LIMIT', 'wires': len(wires)}
-    equivalent = signature(before, wires) == signature(after, wires)
+    selected = backend if backend is not None else os.environ.get('QRR_PROOF_BACKEND', 'python')
+    if selected == 'python':
+        signer = signature
+    elif selected == 'cython':
+        from competition.optimizer.research.qrr_cython_backend import signature as signer
+    else:
+        raise ValueError('unknown proof backend: ' + str(selected))
+    reference = signer(before, wires)
+    equivalent = reference == signer(after, wires)
     return {'status': 'EXACT' if equivalent else 'REJECTED', 'wires': len(wires),
             'basis_states': 1 << len(wires), 'phase_modulus': TURN,
-            'reference': sha(json.dumps(signature(before, wires)))}
+            'reference': sha(json.dumps(reference))}
 
 
 def canonical(gates):
