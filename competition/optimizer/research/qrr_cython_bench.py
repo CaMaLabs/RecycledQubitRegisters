@@ -22,7 +22,7 @@ try:
 except ImportError:
     sys.exit('Missing Cython. Install with: python -m pip install Cython')
 pyximport.install(language_level=3, build_dir=str(Path.home() / '.cache' / 'qrr-cython-benchmark'))
-import qrr_cython_kernel as kernel
+from competition.optimizer.research import qrr_cython_kernel as kernel
 
 OP = {'X':1,'CX':2,'CCX':3,'SWAP':4,'CSWAP':5,'Z':6,'CZ':6,'CCZ':6,'S':6,'S_DAG':6,'T':6,'T_DAG':6,'Z_POW':7}
 MASK = (1 << 64)-1
