@@ -14,7 +14,7 @@ from competition.optimizer.autonomous.core import parse
 def gate_lines(path):
     for line_no, line in enumerate(path.read_text().splitlines(), 1):
         try:
-            parsed = parse([line + "\n"])
+            parsed = parse(line)
         except (ValueError, TypeError):
             continue
         for gate in parsed:
