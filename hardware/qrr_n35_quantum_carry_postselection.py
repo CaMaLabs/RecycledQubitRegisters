@@ -28,7 +28,7 @@ def candidate_from_bits(x):
     return (1+2*x[0]+4*x[1],1+2*x[2]+4*x[3])
 
 def gate_sequence():
-    seq=[((),0)] # initialize constant 1 into the product register
+    seq=[((),4)] # initialize constant 1 into the product register
     for value,ctrl in TERMS:
         k=int(math.log2(value))
         # Carry ripple: process high bits first so the old low bits are intact.
