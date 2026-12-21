@@ -1,0 +1,57 @@
+name: QRR multiple quantum constraints N143 N209
+on:
+  push:
+    paths:
+      - "hardware/qrr_carry_conditioned_scaling_n143_n209.py"
+      - ".github/workflows/qrr_multicondition_scaling.yml"
+  workflow_dispatch:
+jobs:
+  multi-constraint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        N: [143, 209]
+        width: [4, 6, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Run nested conjunction constraints
+        shell: bash
+        env:
+          N: ${{ matrix.N }}
+          WIDTH: ${{ matrix.width }}
+        run: |
+          set -o pipefail
+          # Width 4 checks low four bits; 6 checks six; 8 checks eight.
+          # These are nested simultaneous multiplication constraints:
+          # (p*q mod 16=N mod 16) AND higher constrained bits.
+          # Larger width can need more Grover iterations to amplify rarer states.
+          if [ "$WIDTH" = 4 ]; then ROUNDS=2
+          elif [ "$WIDTH" = 6 ]; then ROUNDS=3
+          else ROUNDS=4
+          fi
+          python -u hardware/qrr_carry_conditioned_scaling_n143_n209.py             --n "$N" --shots 1024 --boundary-bits "$WIDTH" --rounds "$ROUNDS"             | tee "n${N}_width${WIDTH}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          N=int(os.environ["N"]); k=int(os.environ["WIDTH"])
+          rows=[json.loads(x) for x in pathlib.Path(f"n{N}_width{k}.jsonl").read_text().splitlines()]
+          refs=[x for x in rows if x["event"]=="exhaustive_arithmetic_validation"]
+          assert len(refs)==1 and refs[0]["forward_uncompute_pass"]
+          obs={x["arm"]:x for x in rows if x["event"]=="measurement"}
+          assert len(obs)==2 and all(x["arithmetic_readout_mismatches"]==0 for x in obs.values()),obs
+          theory=next(x for x in rows if x["event"]=="public_constraint_statistics")
+          assert theory["low_constraint_marked"]>=theory["exact_factors"]>0
+          assert obs["carry"]["low_boundary_rate"]>obs["plain"]["low_boundary_rate"],obs
+          assert obs["carry"]["verified_factor_hits"]>0,obs
+          print("MULTI_CONDITION_CONJUNCTION_VALIDATED",N,k)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n${{ matrix.N }}-condition-bits-${{ matrix.width }}
+          path: n${{ matrix.N }}_width${{ matrix.width }}.jsonl
