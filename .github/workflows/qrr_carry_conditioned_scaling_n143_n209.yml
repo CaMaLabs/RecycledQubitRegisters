@@ -1,0 +1,49 @@
+name: QRR N143 N209 carry-conditioned quantum scaling
+on:
+  push:
+    paths:
+      - "hardware/qrr_carry_conditioned_scaling_n143_n209.py"
+      - ".github/workflows/qrr_carry_conditioned_scaling_n143_n209.yml"
+  workflow_dispatch:
+jobs:
+  scaled-carry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Verify multiplication and execute coherent carry oracle
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -o pipefail
+          python -m py_compile hardware/qrr_carry_conditioned_scaling_n143_n209.py
+          python -u hardware/qrr_carry_conditioned_scaling_n143_n209.py --n "$TARGET" --shots 512 --boundary-bits 4 --rounds 2 | tee "n${TARGET}_carry.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["TARGET"])
+          rows=[json.loads(s) for s in pathlib.Path(f"n{n}_carry.jsonl").read_text().splitlines()]
+          assert any(r["event"]=="exhaustive_arithmetic_validation" and r["forward_uncompute_pass"] for r in rows)
+          stats={r["arm"]:r for r in rows if r["event"]=="circuit_resources"}
+          assert set(stats)=={"plain","carry","full_one_oracle_iteration"}
+          assert stats["carry"]["logical_depth"]<stats["full_one_oracle_iteration"]["logical_depth"]*4
+          obs={r["arm"]:r for r in rows if r["event"]=="measurement"}
+          assert set(obs)=={"plain","carry"}
+          assert all(r["arithmetic_readout_mismatches"]==0 for r in obs.values()),obs
+          assert obs["carry"]["low_boundary_rate"]>obs["plain"]["low_boundary_rate"]*2,obs
+          assert obs["carry"]["verified_factor_hits"]>0,obs
+          print(f"N{n} TRUE quantum carry conditioned factoring PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n${{ matrix.target }}-carry-quantum-scaling
+          path: n${{ matrix.target }}_carry.jsonl
