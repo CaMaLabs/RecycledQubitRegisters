@@ -19,7 +19,7 @@ SIZES={143:(4,4),209:(4,5)}
 def config(N):
     pbits,qbits=SIZES[N]
     cand=(pbits-1)+(qbits-1)
-    return pbits,qbits,cand,(N.bit_length())
+    return pbits,qbits,cand,(pbits+qbits)
 
 def factor(bits,pbits,qbits):
     a=pbits-1
