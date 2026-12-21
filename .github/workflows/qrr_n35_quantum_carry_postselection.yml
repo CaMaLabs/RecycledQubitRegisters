@@ -1,0 +1,53 @@
+name: N35 carry-conditioned quantum factoring postselection
+on:
+  push:
+    paths:
+      - "hardware/qrr_n35_quantum_carry_postselection.py"
+      - ".github/workflows/qrr_n35_quantum_carry_postselection.yml"
+  workflow_dispatch:
+jobs:
+  n35-carry-quantum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shots: [1024, 2048]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install simulator
+        run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Compile and verify exact reversible multiplication
+        run: |
+          python -m py_compile hardware/qrr_n35_quantum_carry_postselection.py
+          python hardware/qrr_n35_quantum_carry_postselection.py --selftest-only
+      - name: Carry-boundary and full-product quantum controls
+        shell: bash
+        env:
+          SHOTS: ${{ matrix.shots }}
+        run: |
+          set -o pipefail
+          python -u hardware/qrr_n35_quantum_carry_postselection.py --shots "$SHOTS" | tee n35_quantum.jsonl
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(x) for x in Path("n35_quantum.jsonl").read_text().splitlines()]
+          a={x["arm"]:x for x in rows if x["event"]=="factor35_quantum_postselection"}
+          assert set(a)=={"plain","low","full"},a
+          assert all(x["arithmetic_mismatch_shots"]==0 for x in a.values()),a
+          assert all(x["exact_factor_shots"]>0 for x in a.values()),a
+          assert abs(a["plain"]["exact_factor_rate"]-0.125)<0.06,a
+          assert a["low"]["low_boundary_rate"]>0.93,a
+          assert a["low"]["exact_factor_rate"]>a["plain"]["exact_factor_rate"]+0.20,a
+          assert a["full"]["exact_factor_rate"]>0.85,a
+          assert a["full"]["exact_factor_rate"]>a["low"]["exact_factor_rate"]+0.25,a
+          print("N35 true reversible factoring oracle and quantum controls PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n35-carry-quantum-${{ matrix.shots }}
+          path: n35_quantum.jsonl
