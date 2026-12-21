@@ -142,7 +142,7 @@ def main():
     for arm,qc in zip(("plain","low","full"),circuits):
         print(json.dumps(dict(event="logical_resource",
            arm=arm,num_qubits=qc.num_qubits,logical_depth=qc.depth(),
-           ops=dict(qc.count_ops())),flush=True)
+           ops=dict(qc.count_ops()))),flush=True)
     compiled=transpile(circuits,backend,optimization_level=1)
     res=backend.run(compiled,shots=a.shots).result()
     for i,arm in enumerate(("plain","low","full")):
