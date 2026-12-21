@@ -95,7 +95,7 @@ def decode(counts,arm):
         if observed==p*q and p*q==N:correct+=weight
         key=f"{p}x{q}"
         hist[key]=hist.get(key,0)+weight
-    theoretical=({"plain":2/16,"low":2/4,"full":1.0}[arm])
+    theoretical=({"plain":2/16,"low":2/4,"full":math.sin(5*math.asin(math.sqrt(2/16)))**2}[arm])
     return dict(event="factor35_quantum_postselection",target_N=N,
         arm=arm,shots=samples,exact_factor_shots=correct,
         exact_factor_rate=correct/samples,low_boundary_shots=low,
