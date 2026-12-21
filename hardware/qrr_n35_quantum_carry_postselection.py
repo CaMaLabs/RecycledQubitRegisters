@@ -39,9 +39,12 @@ def gate_sequence():
 
 OPS=gate_sequence()
 
-def apply_product(qc,cand,work,inverse=False):
+def apply_product(qc,cand,work,inverse=False,width=6):
+    # Carry-boundary oracle only needs the low-width product; do not compute
+    # or uncompute higher bits when checking a low-bit boundary.
     q=list(cand)+list(work)
-    for controls,target in (reversed(OPS) if inverse else OPS):
+    seq=[op for op in OPS if op[1]<4+width]
+    for controls,target in (reversed(seq) if inverse else seq):
         if not controls:qc.x(q[target])
         elif len(controls)==1:qc.cx(q[controls[0]],q[target])
         else:qc.mcx([q[i] for i in controls],q[target])
@@ -71,9 +74,9 @@ def build(arm):
         qc.x(phase[0]);qc.h(phase[0])
         width=3 if arm=="low" else 6
         for _ in range(iterations):
-            apply_product(qc,cand,work)
+            apply_product(qc,cand,work,width=width)
             compare(qc,work,phase[0],width)
-            apply_product(qc,cand,work,True)
+            apply_product(qc,cand,work,True,width=width)
             diffuser(qc,cand)
     apply_product(qc,cand,work)
     qc.measure(cand,measured[:4])
