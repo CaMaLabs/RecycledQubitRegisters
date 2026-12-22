@@ -114,12 +114,7 @@ def run_aer(specs,shots):
 
 def service_for_open_plan():
     from qiskit_ibm_runtime import QiskitRuntimeService
-    # Saved local credentials only. Never display credentials.
-    return QiskitRuntimeService(
-        channel="ibm_quantum_platform",
-        plans_preference=["open"],
-        region="us-east",
-    )
+    # Prefer an ephemeral GitHub Actions repository secret when supplied.\n    # Never print, log, or persist the credential. A local saved account\n    # remains supported when this environment variable is absent.\n    token = os.environ.get("IBM_QUANTUM_API_KEY")\n    kwargs = dict(channel="ibm_quantum_platform",\n                  plans_preference=["open"],region="us-east")\n    if token:\n        kwargs["token"] = token\n    return QiskitRuntimeService(**kwargs)
 
 def native_resources(backend,specs):
     from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
@@ -193,11 +188,7 @@ def main():
         raise RuntimeError("QPU submission blocked: set ALLOW_QPU_SUBMISSION=true explicitly")
     if args.shots>MAX_QPU_SHOTS or len(specs)>MAX_QPU_CIRCUITS:
         raise RuntimeError("QPU shot/circuit budget limit exceeded")
-    try:
-        from qiskit_ibm_runtime.executor_sampler import Sampler
-    except ImportError:
-        from qiskit_ibm_runtime import SamplerV2 as Sampler
-    sampler=Sampler(mode=backend)
+    from qiskit_ibm_runtime import SamplerV2\n    sampler=SamplerV2(mode=backend)
     # CRITICAL: re-check actual ACTIVE instance immediately before submission.
     assert_open_plan_submission(service,backend)
     job=sampler.run(compiled,shots=args.shots)
