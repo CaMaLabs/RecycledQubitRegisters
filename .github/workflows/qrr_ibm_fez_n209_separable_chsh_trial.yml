@@ -1,0 +1,34 @@
+name: IBM Fez N209 matched separable CHSH control - one guarded QPU run
+on:
+  push:
+    paths:
+      - ".github/workflows/qrr_ibm_fez_n209_separable_chsh_trial.yml"
+permissions:
+  contents: read
+jobs:
+  separable-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+      ALLOW_QPU_SUBMISSION: "true"
+    steps:
+      - name: Require IBM repository credential
+        run: test -n "$IBM_QUANTUM_API_KEY"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Matched N209 dephased-target CHSH, 4 settings x 1024 shots, Open Plan only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_ibm_fez_chsh_runner.py \
+            --mode submit --state separable --n 209 --shots 1024 \
+            | tee ibm_fez_n209_separable_chsh_1024.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ibm-fez-n209-matched-separable-chsh-control
+          path: ibm_fez_n209_separable_chsh_1024.jsonl
