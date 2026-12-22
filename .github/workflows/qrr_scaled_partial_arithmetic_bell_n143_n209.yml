@@ -1,0 +1,49 @@
+name: QRR scaled conditional arithmetic Bell witnesses N143 N209
+on:
+  push:
+    paths:
+      - "hardware/qrr_scaled_partial_arithmetic_bell_n143_n209.py"
+      - ".github/workflows/qrr_scaled_partial_arithmetic_bell_n143_n209.yml"
+  workflow_dispatch:
+jobs:
+  scaled-bell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        N: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Simulate sequential partial arithmetic projection and Bell witness
+        shell: bash
+        env:
+          TARGET_N: ${{ matrix.N }}
+        run: |
+          set -o pipefail
+          python -m py_compile hardware/qrr_scaled_partial_arithmetic_bell_n143_n209.py
+          python -u hardware/qrr_scaled_partial_arithmetic_bell_n143_n209.py --n "$TARGET_N" --shots 4096 | tee "scaled_N${TARGET_N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["TARGET_N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"scaled_N{n}.jsonl").read_text().splitlines()]
+          measured={(x["arithmetic_bit"],x["arm"]):x for x in rows if x["event"]=="scaled_partial_arithmetic_bell"}
+          assert len(measured)==9,measured
+          for t in (1,2,3):
+            z=measured[t,"z"];b=measured[t,"bell_inverse"];d=measured[t,"dephased_inverse"]
+            assert z["accepted_shots"]>0
+            assert b["projected_target_histogram"]=={"00":b["accepted_shots"]}
+            assert set(d["projected_target_histogram"])=={"00","10"}
+            assert all(x["herald_errors"]==0 for x in (z,b,d))
+            assert all(x["ibm_submissions"]==0 for x in (z,b,d))
+          print("SCALED MID-CIRCUIT CONDITIONAL ENTANGLEMENT PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scaled-quantum-projection-N${{ matrix.N }}
+          path: scaled_N${{ matrix.N }}.jsonl
