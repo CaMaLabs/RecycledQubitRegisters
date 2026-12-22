@@ -1,0 +1,54 @@
+name: QRR coherent conditional carry and unknown factor register - proof of mechanism
+on:
+  push:
+    paths:
+      - "hardware/qrr_coherent_carry_conditioned_factors.py"
+      - ".github/workflows/qrr_coherent_carry_conditioned_factors.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  carry-coherent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 143
+            width: 4
+          - n: 209
+            width: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Verify reversible carry-conditioned unknown factor and full high-product phase amplification
+        env:
+          N: ${{ matrix.n }}
+          WIDTH: ${{ matrix.width }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_coherent_carry_conditioned_factors.py
+          python -u hardware/qrr_coherent_carry_conditioned_factors.py \
+            --n "$N" --width "$WIDTH" --shots 512 --rounds 0 1 \
+            | tee "qrr_coherent_carry_${N}.jsonl"
+          python - <<'PY'
+          import os,json,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(x) for x in pathlib.Path(f"qrr_coherent_carry_{n}.jsonl").read_text().splitlines()]
+          results=[r for r in rows if r["event"]=="coherent_carry_factor_readout"]
+          assert len(results)==2
+          assert all(r["zero_postselection"] and r["one_final_readout"] for r in results)
+          assert all(r["low_product_coherently_fixed"] for r in results)
+          assert all(r["exact_factor_hits"]>0 for r in results)
+          print("COHERENT CONDITIONED FACTOR REGISTER PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-coherent-carry-${{ matrix.n }}
+          path: qrr_coherent_carry_*.jsonl
