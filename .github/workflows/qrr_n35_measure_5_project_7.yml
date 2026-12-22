@@ -1,0 +1,42 @@
+name: QRR measure 5 projects remaining factor 7
+on:
+  push:
+    paths:
+      - "hardware/qrr_n35_measure_5_project_7.py"
+      - ".github/workflows/qrr_n35_measure_5_project_7.yml"
+  workflow_dispatch:
+jobs:
+  conditional-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Verify q=5 measurement projects p to 7 under product N35
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m py_compile hardware/qrr_n35_measure_5_project_7.py
+          python -u hardware/qrr_n35_measure_5_project_7.py --shots 4096 | tee measure5_project7.jsonl
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(x) for x in Path("measure5_project7.jsonl").read_text().splitlines()]
+          assert len(rows)==2,rows
+          stats,result=rows
+          assert stats["operations"].get("if_else")==2,stats
+          assert stats["measurement_sequence"]==["product","q","p"]
+          assert result["joint_condition_shots"]>100,result
+          assert result["p_distribution_given_product35_and_q5"]=={"7":result["joint_condition_shots"]},result
+          assert len(result["p_distribution_given_q5_only"])==4,result
+          assert result["shot_consistency_errors"]==0,result
+          print("N35: measure product35, then q5, then unmeasured p7 PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-n35-measure5-project7
+          path: measure5_project7.jsonl
