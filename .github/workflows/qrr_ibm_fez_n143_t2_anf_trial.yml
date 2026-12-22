@@ -1,0 +1,37 @@
+name: IBM Fez N143 ANF optimized t2 coherence - one guarded Open Plan hardware trial
+on:
+  push:
+    paths:
+      - ".github/workflows/qrr_ibm_fez_n143_t2_anf_trial.yml"
+permissions:
+  contents: read
+jobs:
+  optimized-hardware-trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+      QRR_MULTIPLIER: anf
+      ALLOW_QPU_SUBMISSION: "true"
+    steps:
+      - name: Fail on absent repository secret
+        run: |
+          test -n "$IBM_QUANTUM_API_KEY"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Three-bit arithmetic, optimized ANF, 512 shots for each matched arm
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_ibm_conditional_projection_pilot.py \
+            --mode ibm-submit --n 143 --t 2 --shots 512 \
+            --arms z bell_inverse dephased_inverse \
+            | tee ibm_fez_n143_t2_anf_512.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ibm-fez-n143-t2-optimized-anf-512shots
+          path: ibm_fez_n143_t2_anf_512.jsonl
