@@ -1,0 +1,25 @@
+name: QRR graph parity generalization
+on:
+  push:
+    paths:
+      - hardware/qrr_graph_parity_generalization.py
+      - .github/workflows/qrr_graph_parity_generalization.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python -u hardware/qrr_graph_parity_generalization.py | tee graph_generalization.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-generalization
+          path: graph_generalization.jsonl
