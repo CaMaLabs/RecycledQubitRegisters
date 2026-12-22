@@ -1,0 +1,43 @@
+name: Known-factor full mid-circuit measurement vs classical division
+on:
+  push:
+    paths:
+      - "hardware/qrr_known_factor_full_midcircuit_readout.py"
+      - ".github/workflows/qrr_known_factor_full_midcircuit_readout.yml"
+  workflow_dispatch:
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Entire product mid-circuit at once and recover unknown factor
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_known_factor_full_midcircuit_readout.py
+          python -u hardware/qrr_known_factor_full_midcircuit_readout.py --n "$N" --known 11 --shots 2048 | tee "known_factor_${N}.jsonl"
+          python - <<'PY'
+          import os,json,pathlib
+          n=int(os.environ["N"])
+          r=json.loads(pathlib.Path(f"known_factor_{n}.jsonl").read_text().splitlines()[-1])
+          assert r["correctly_recovered"]==r["accepted"] and r["accepted"]>0
+          assert r["classical_division_result"]==[13 if n==143 else 19,0]
+          assert r["postselection_was_counted"] and not r["quantum_speedup_claimed"]
+          print("KNOWN FACTOR FULL PRODUCT MCM VALIDATION PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: known-factor-midcircuit-N${{ matrix.n }}
+          path: known_factor_*.jsonl
