@@ -1,0 +1,52 @@
+name: IBM Fez matched separable conditional CHSH control - native preflight
+on:
+  push:
+    paths:
+      - "hardware/qrr_ibm_fez_chsh_runner.py"
+      - ".github/workflows/qrr_ibm_fez_separable_chsh_preflight.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    env:
+      IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Compile separable control and verify Open Plan, no QPU submission
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          test -n "$IBM_QUANTUM_API_KEY"
+          python -m py_compile hardware/qrr_chsh_matched_separable_control.py hardware/qrr_ibm_fez_chsh_runner.py
+          python -u hardware/qrr_ibm_fez_chsh_runner.py \
+            --mode preflight --state separable --n "$N" --shots 512 \
+            | tee "separable_feZ_N${N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"separable_feZ_N{n}.jsonl").read_text().splitlines()]
+          checks=[r for r in rows if r["event"]=="chsh_native_preflight"]
+          assert len(checks)==4,checks
+          assert all(r["state"]=="separable" and r["native_ops"].get("measure",0)>=6 for r in checks),checks
+          assert any(r["event"]=="open_plan_receipt" and r["open_plan_verified"] for r in rows)
+          assert any(r["event"]=="chsh_ready_no_submission" and not r["submitted"] for r in rows)
+          print("MATCHED SEPARABLE CONTROL LIVE FEZ PREFLIGHT PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: separable-chsh-fez-native-N${{ matrix.n }}
+          path: separable_feZ_*.jsonl
