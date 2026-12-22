@@ -1,0 +1,26 @@
+name: QRR arithmetic subset mixing
+on:
+  push:
+    paths:
+      - hardware/qrr_arithmetic_subset_mixing.py
+      - .github/workflows/qrr_arithmetic_subset_mixing.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: python -u hardware/qrr_arithmetic_subset_mixing.py | tee subset_mixing.jsonl
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subset-mixing-results
+          path: subset_mixing.jsonl
