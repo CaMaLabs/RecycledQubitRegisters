@@ -1,0 +1,40 @@
+name: QRR partial product conditioned Bell witness
+on:
+  push:
+    paths:
+      - "hardware/qrr_n35_partial_product_bell_witness.py"
+      - ".github/workflows/qrr_n35_partial_product_bell_witness.yml"
+  workflow_dispatch:
+jobs:
+  bell-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Quantum entangled residual variables vs dephased control
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m py_compile hardware/qrr_n35_partial_product_bell_witness.py
+          python -u hardware/qrr_n35_partial_product_bell_witness.py --shots 4096 | tee bell_witness.jsonl
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(s) for s in Path("bell_witness.jsonl").read_text().splitlines()]
+          r={x["arm"]:x for x in rows if x["event"]=="partial_product_entanglement_witness"}
+          assert set(r)=={"z","bell_inverse","dephased_inverse"},r
+          assert set(r["z"]["conditional_high_bit_histogram"])=={"00","11"}
+          assert r["bell_inverse"]["conditional_high_bit_histogram"]=={"00":r["bell_inverse"]["accepted_shots"]}
+          assert set(r["dephased_inverse"]["conditional_high_bit_histogram"])=={"00","10"}
+          assert r["bell_inverse"]["full_q_not_measured_before_witness"]
+          print("TRUE CONDITIONAL ENTANGLEMENT: BELL INVERSION / DEPHASED CONTROL PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: partial-product-entanglement-witness
+          path: bell_witness.jsonl
