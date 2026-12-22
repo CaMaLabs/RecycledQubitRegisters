@@ -19,6 +19,14 @@ jobs:
             width: 4
           - n: 209
             width: 5
+          - n: 323
+            width: 5
+          - n: 437
+            width: 5
+          - n: 667
+            width: 5
+          - n: 899
+            width: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,14 +42,14 @@ jobs:
           set -euo pipefail
           python -m py_compile hardware/qrr_coherent_carry_conditioned_factors.py
           python -u hardware/qrr_coherent_carry_conditioned_factors.py \
-            --n "$N" --width "$WIDTH" --shots 512 --rounds 0 1 \
+            --n "$N" --width "$WIDTH" --shots 512 --rounds 0 1 2 \
             | tee "qrr_coherent_carry_${N}.jsonl"
           python - <<'PY'
           import os,json,pathlib
           n=int(os.environ["N"])
           rows=[json.loads(x) for x in pathlib.Path(f"qrr_coherent_carry_{n}.jsonl").read_text().splitlines()]
           results=[r for r in rows if r["event"]=="coherent_carry_factor_readout"]
-          assert len(results)==2
+          assert len(results)==3
           assert all(r["zero_postselection"] and r["one_final_readout"] for r in results)
           assert all(r["low_product_coherently_fixed"] for r in results)
           assert all(r["exact_factor_hits"]>0 for r in results)
