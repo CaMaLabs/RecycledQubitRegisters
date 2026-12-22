@@ -1,0 +1,53 @@
+name: IBM Fez optimized ANF low-product circuit - guarded native preflight
+on:
+  push:
+    paths:
+      - ".github/workflows/qrr_ibm_fez_anf_preflight.yml"
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        n: [143, 209]
+        t: [2, 3]
+    env:
+      IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+      QRR_MULTIPLIER: anf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Optimize and compile exact ANF low-product circuit against live Fez target
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+          T: ${{ matrix.t }}
+        run: |
+          set -euo pipefail
+          test -n "$IBM_QUANTUM_API_KEY"
+          python -u hardware/qrr_ibm_conditional_projection_pilot.py \
+            --mode ibm-preflight --n "$N" --t "$T" --shots 256 \
+            --arms z bell_inverse dephased_inverse \
+            | tee "anf_ibm_fez_N${N}_t${T}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"]);t=int(os.environ["T"])
+          rows=[json.loads(s) for s in pathlib.Path(f"anf_ibm_fez_N{n}_t{t}.jsonl").read_text().splitlines()]
+          assert rows[0]["multiplier"]=="anf"
+          assert len([x for x in rows if x["event"]=="ibm_native_preflight"])==3
+          assert any(x["event"]=="open_plan_receipt" and x["open_plan_verified"] for x in rows)
+          assert any(x["event"]=="ready_for_qpu" and not x["submitted"] for x in rows)
+          print("OPTIMIZED ANF LIVE FEZ COMPILATION PASS",n,t)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ibm-fez-optimized-anf-N${{ matrix.n }}-t${{ matrix.t }}
+          path: anf_ibm_fez_*.jsonl
