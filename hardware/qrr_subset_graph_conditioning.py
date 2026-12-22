@@ -14,7 +14,9 @@ def edges_for(m,kind):
 for N,w in [(143,4),(209,5),(899,5)]:
     m=w-1
     A=prepare_circuit(N,w)
-    good=np.array([((1+2*(i&((1<<m)-1)))*(1+2*((i>>m)&((1<<m)-1)))==N for i in range(1<<A.num_qubits)])
+    mask=(1<<m)-1
+    products=np.array([(1+2*(i&mask))*(1+2*((i>>m)&mask)) for i in range(1<<A.num_qubits)])
+    good=products==N
     for kind in ["none","local","global","overlap","hierarchical"]:
         edges=edges_for(m,kind)
         for mode in ["phase_only","phase_mix"]:
@@ -30,7 +32,7 @@ for N,w in [(143,4),(209,5),(899,5)]:
             probs=s.probabilities()
             success=float(probs[good].sum())
             assert abs(probs.sum()-1)<1e-9
-            low_bad=sum(float(v) for i,v in enumerate(probs) if ((1+2*(i&((1<<m)-1)))*(1+2*((i>>m)&((1<<m)-1)))-N)%(1<<w))
+            low_bad=float(probs[(products-N)%(1<<w)!=0].sum())
             assert low_bad<1e-9
             if mode=="phase_only": assert abs(success-2/(1<<m))<1e-9
             # Entropy of p register against q and scratch; scratch should be clean.
