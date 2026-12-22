@@ -42,7 +42,9 @@ def prepare_circuit(N,w):
     q=QuantumRegister(w-1,"q_unknown_bits")
     scratch=QuantumRegister(1,"carry_scratch")
     a=QuantumCircuit(p,q,scratch,name="arithmetic_A")
-    # Uniform superposition over every odd w-bit first-factor candidate.\n    # Do not fix a high bit or residue based on the (unknown) solution.\n    a.h(p)
+    # Uniform superposition over every odd w-bit first-factor candidate.
+    # Do not fix a high bit or residue based on the (unknown) solution.
+    a.h(p)
     variables=list(p)+list(q)
     poly=anf_terms(w,w,w)
     for k in range(1,w):
