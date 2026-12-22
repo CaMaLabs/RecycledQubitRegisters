@@ -1,0 +1,45 @@
+name: QRR ANF arithmetic-conditioned CHSH simulator validation
+on:
+  push:
+    paths:
+      - "hardware/qrr_optimized_partial_projection_chsh.py"
+      - ".github/workflows/qrr_optimized_chsh_validation.yml"
+  workflow_dispatch:
+jobs:
+  chsh-simulated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Verify exact ANF arithmetic and four conditional measurement bases
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_optimized_partial_projection_chsh.py
+          python -u hardware/qrr_optimized_partial_projection_chsh.py --n "$N" --shots 8192 | tee "chsh_sim_N${N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"chsh_sim_N{n}.jsonl").read_text().splitlines()]
+          agg=[r for r in rows if r["event"]=="chsh_aggregate"]
+          assert len(agg)==1 and agg[0]["S"]>2.65,agg
+          records=[r for r in rows if r["event"]=="chsh_conditional_setting"]
+          assert len(records)==4 and all(r["herald_errors"]==0 for r in records),records
+          assert set(r["setting"] for r in records)=={"00","01","10","11"}
+          print("CHSH ARITHMETICALLY CONDITIONED SIMULATOR PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chsh-conditional-sim-N${{ matrix.n }}
+          path: chsh_sim_*.jsonl
