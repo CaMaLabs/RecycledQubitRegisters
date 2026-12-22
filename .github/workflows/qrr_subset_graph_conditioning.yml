@@ -1,0 +1,26 @@
+name: QRR subset and global graph conditioning
+on:
+  push:
+    paths:
+      - hardware/qrr_subset_graph_conditioning.py
+      - .github/workflows/qrr_subset_graph_conditioning.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - run: python -u hardware/qrr_subset_graph_conditioning.py | tee graph_results.jsonl
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-conditioning-results
+          path: graph_results.jsonl
