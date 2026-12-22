@@ -1,0 +1,52 @@
+name: QRR same-circuit quantum factor projection
+on:
+  push:
+    paths:
+      - "hardware/qrr_midcircuit_entangled_product_projection.py"
+      - ".github/workflows/qrr_midcircuit_entangled_product_projection.yml"
+  workflow_dispatch:
+jobs:
+  projected-factors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [35, 143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Actual product-register measurement, conditional herald and factor readout
+        shell: bash
+        env:
+          TARGET_N: ${{ matrix.n }}
+        run: |
+          set -o pipefail
+          python -m py_compile hardware/qrr_midcircuit_entangled_product_projection.py
+          python -u hardware/qrr_midcircuit_entangled_product_projection.py --n "$TARGET_N" --shots 4096 | tee "projection_N${TARGET_N}.jsonl"
+          python - <<'PY'
+          import os,json,pathlib
+          n=int(os.environ["TARGET_N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"projection_N{n}.jsonl").read_text().splitlines()]
+          assert len(rows)==2,rows
+          resources,projection=rows
+          assert resources["ops"].get("if_else",0)==1,resources
+          assert resources["true_midcircuit_product_measurement"]
+          assert resources["register_measurement_order"]==["product","herald","factors"]
+          assert projection["N"]==n
+          assert projection["product_factor_or_herald_inconsistencies"]==0,projection
+          assert projection["product_postselected_shots"]>0,projection
+          assert set(projection["projected_factor_histogram"])=={
+            f"{p}x{q}" for p,q in projection["expected_factor_pairs"]
+          },projection
+          assert not projection["claimed_quantum_speedup"] and not projection["hardware_execution"]
+          print("MEASURED ENTANGLED RELATION -> CONDITIONAL STATE PROJECTION -> FACTORS PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: projected-factors-N${{ matrix.n }}
+          path: projection_N${{ matrix.n }}.jsonl
