@@ -1,0 +1,36 @@
+name: Same-circuit conditional arithmetic projection
+on:
+  push:
+    paths:
+      - "hardware/qrr_same_circuit_conditional_projection.py"
+      - ".github/workflows/qrr_same_circuit_conditional_projection.yml"
+  workflow_dispatch:
+jobs:
+  conditioned-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Qiskit Aer
+        run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Reversible arithmetic and same-circuit projection
+        run: |
+          python -u hardware/qrr_same_circuit_conditional_projection.py --shots 4096 | tee conditional_projection.jsonl
+          python - <<'PY'
+          import json
+          d=json.load(open("conditional_projection.jsonl"))
+          assert d["arithmetic_mismatch_shots"]==0,d
+          assert d["same_circuit_mid_measurements"],d
+          assert {tuple(t) for t in d["expected_pairs"]}=={(1,2),(2,1)},d
+          assert { (t["m"],t["x"]) for t in d["recovered_pairs"]}=={(1,2),(2,1)},d
+          assert 0.04<d["selected_probability"]<0.09,d
+          print("Same-circuit conditioned projection PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conditioned-projection-receipt
+          path: conditional_projection.jsonl
