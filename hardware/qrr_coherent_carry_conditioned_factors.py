@@ -42,8 +42,7 @@ def prepare_circuit(N,w):
     q=QuantumRegister(w-1,"q_unknown_bits")
     scratch=QuantumRegister(1,"carry_scratch")
     a=QuantumCircuit(p,q,scratch,name="arithmetic_A")
-    a.x(p[w-2]) # high bit fixed 1, excludes small p or 1
-    for idx in range(w-2):a.h(p[idx])
+    # Uniform superposition over every odd w-bit first-factor candidate.\n    # Do not fix a high bit or residue based on the (unknown) solution.\n    a.h(p)
     variables=list(p)+list(q)
     poly=anf_terms(w,w,w)
     for k in range(1,w):
@@ -105,8 +104,8 @@ def decode(raw,w):
     return p,q
 
 def exact_reference(N,w,r):
-    options=[p for p in range((1<<(w-1))+1,1<<w,2)]
-    matches=[p for p in options if (lambda q:p*q==N)(N*pow(p,-1,1<<w)%(1<<w))]
+    options=[p for p in range(1,1<<w,2)]
+    matches=[p for p in options if p*(N*pow(p,-1,1<<w)%(1<<w))==N]
     fraction=len(matches)/len(options)
     theta=math.asin(math.sqrt(fraction))
     return dict(candidates=len(options),exact_factor_candidates=len(matches),
