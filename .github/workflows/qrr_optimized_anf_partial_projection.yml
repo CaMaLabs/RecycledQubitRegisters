@@ -1,0 +1,48 @@
+name: QRR exact ANF low-bit multiplier and entangled projection tests
+on:
+  push:
+    paths:
+      - "hardware/qrr_optimized_partial_projection_anf.py"
+      - "hardware/qrr_ibm_conditional_projection_pilot.py"
+      - ".github/workflows/qrr_optimized_anf_partial_projection.yml"
+  workflow_dispatch:
+jobs:
+  optimized-anf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Exact ANF truth table and quantum projection in all width regimes
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_optimized_partial_projection_anf.py hardware/qrr_ibm_conditional_projection_pilot.py
+          python -u hardware/qrr_optimized_partial_projection_anf.py --n "$N" --shots 8192 | tee "anf_N${N}.jsonl"
+          QRR_MULTIPLIER=anf python -u hardware/qrr_ibm_conditional_projection_pilot.py \
+            --mode aer --n "$N" --t 2 --shots 2048 | tee "anf_pilot_N${N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(x) for x in pathlib.Path(f"anf_N{n}.jsonl").read_text().splitlines()]
+          assert len([x for x in rows if x["event"]=="optimized_anf_exhaustive_arithmetic_validation" and x["passed"]])==3
+          assert len([x for x in rows if x["event"]=="optimized_anf_projection"])==9
+          pilot=[json.loads(x) for x in pathlib.Path(f"anf_pilot_N{n}.jsonl").read_text().splitlines()]
+          assert pilot[0]["multiplier"]=="anf"
+          assert len([x for x in pilot if x["event"]=="aer_verified"])==3
+          print("ANF EXACT ALGEBRA AND DYNAMIC QUANTUM CIRCUIT PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-optimized-anf-N${{ matrix.n }}
+          path: anf_*.jsonl
