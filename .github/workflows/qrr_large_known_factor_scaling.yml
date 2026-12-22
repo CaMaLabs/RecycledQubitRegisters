@@ -1,0 +1,41 @@
+name: Large-register known-factor recovery scalability and postselection audit
+on:
+  push:
+    paths:
+      - "hardware/qrr_large_known_factor_modular_reconstruction.py"
+      - ".github/workflows/qrr_large_known_factor_scaling.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  large-width:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test 64 to 4096-bit exact quotient recovery and reject nondivisors
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_large_known_factor_modular_reconstruction.py
+          python -u hardware/qrr_large_known_factor_modular_reconstruction.py \
+            --widths 64 128 256 512 1024 2048 4096 \
+            | tee known_factor_scale.jsonl
+          python - <<'PY'
+          import json,pathlib
+          rows=[json.loads(s) for s in pathlib.Path("known_factor_scale.jsonl").read_text().splitlines()]
+          tests=[r for r in rows if r["event"]=="large_known_factor_scaling"]
+          assert len(tests)==7
+          assert all(r["unknown_factor_recovered_exactly"] and r["nondivisible_nearby_input_rejected"] for r in tests)
+          assert all(r["qpu_jobs"]==0 and not r["quantum_speedup_claimed"] for r in tests)
+          assert rows[-1]["event"]=="known_factor_scaling_complete" and rows[-1]["all_passed"]
+          print("LARGE-WIDTH KNOWN DIVISOR SCALING PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-known-factor-large-width
+          path: known_factor_scale.jsonl
