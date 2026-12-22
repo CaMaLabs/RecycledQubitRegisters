@@ -1,0 +1,88 @@
+name: IBM Fez conditional projection - manual hardware run
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Compile-only preflight or explicitly authorized Open Plan hardware run"
+        required: true
+        type: choice
+        default: preflight
+        options: [preflight, submit]
+      N:
+        description: "Public factoring target"
+        required: true
+        type: choice
+        default: "143"
+        options: ["143", "209"]
+      t:
+        description: "Partial multiplication bit position (use 1 for first hardware run)"
+        required: true
+        type: choice
+        default: "1"
+        options: ["1", "2", "3"]
+      shots:
+        description: "Shots per circuit (hardware max 1024)"
+        required: true
+        type: choice
+        default: "256"
+        options: ["128", "256", "512", "1024"]
+      confirmation:
+        description: "For submit only, enter exactly: SUBMIT_OPEN_PLAN"
+        required: false
+        type: string
+        default: ""
+permissions:
+  contents: read
+jobs:
+  manual-ibm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+    steps:
+      - name: Require explicit real QPU authorization
+        env:
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirmation }}
+        shell: bash
+        run: |
+          if [ "$MODE" = submit ] && [ "$CONFIRM" != SUBMIT_OPEN_PLAN ]; then
+            echo "REFUSING hardware submission: confirmation does not match."
+            exit 1
+          fi
+          if [ -z "$IBM_QUANTUM_API_KEY" ]; then
+            echo "Missing IBM_QUANTUM_API_KEY repository secret."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install IBM Runtime client and Aer
+        run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Run Open Plan checked Fez preflight or explicitly approved experiment
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode }}
+          N: ${{ inputs.N }}
+          BIT: ${{ inputs.t }}
+          SHOTS: ${{ inputs.shots }}
+          CONFIRM: ${{ inputs.confirmation }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = submit ]; then
+            [ "$CONFIRM" = SUBMIT_OPEN_PLAN ]
+            export ALLOW_QPU_SUBMISSION=true
+            RUN_MODE=ibm-submit
+          else
+            RUN_MODE=ibm-preflight
+          fi
+          python -u hardware/qrr_ibm_conditional_projection_pilot.py \
+            --mode "$RUN_MODE" --n "$N" --t "$BIT" --shots "$SHOTS" \
+            --arms z bell_inverse dephased_inverse \
+            | tee ibm_conditional_projection.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ibm-fez-projection-${{ inputs.mode }}-N${{ inputs.N }}-t${{ inputs.t }}
+          path: ibm_conditional_projection.jsonl
