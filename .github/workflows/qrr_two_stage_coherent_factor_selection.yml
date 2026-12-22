@@ -1,0 +1,50 @@
+name: QRR coherent two-stage arithmetic factor-selector benchmark
+on:
+  push:
+    paths:
+      - "hardware/qrr_two_stage_coherent_arithmetic_factor_selection.py"
+      - ".github/workflows/qrr_two_stage_coherent_factor_selection.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  two-stage-selection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Verify real reversible two-stage circuits with exact state-vector reference and count gates
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_two_stage_coherent_arithmetic_factor_selection.py
+          python -u hardware/qrr_two_stage_coherent_arithmetic_factor_selection.py \
+            --n "$N" --shots 2048 | tee "qrr_two_stage_N${N}.jsonl"
+          python - <<'PY'
+          import os,json,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"qrr_two_stage_N{n}.jsonl").read_text().splitlines()]
+          tests=[r for r in rows if r["event"]=="two_stage_factor_trial"]
+          assert len(tests)==8
+          assert all(r["one_final_measurement"] and r["zero_postselection"] for r in tests)
+          assert all(r["true_factors_not_embedded_in_circuit"] for r in tests)
+          summ=next(r for r in rows if r["event"]=="two_stage_result_summary")
+          assert summ["best_one_full_query"]["p"]>summ["full_oracle_baseline"]["p"]
+          assert summ["best_mcx_per_hit"]["mcx_per_hit"]<summ["full_oracle_baseline"]["mcx_per_hit"]
+          print("QRR TWO-STAGE COHERENT FACTOR SELECTION PASSED",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-two-stage-factor-selection-N${{ matrix.n }}
+          path: qrr_two_stage_*.jsonl
