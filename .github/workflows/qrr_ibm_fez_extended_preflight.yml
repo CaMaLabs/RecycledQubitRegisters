@@ -1,0 +1,53 @@
+name: IBM Fez extended conditional projection - automatic guarded preflight
+on:
+  push:
+    paths:
+      - ".github/workflows/qrr_ibm_fez_extended_preflight.yml"
+permissions:
+  contents: read
+jobs:
+  live-native-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        n: [143, 209]
+        t: [2, 3]
+    env:
+      IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Fez target inspection and native compilation, NO QPU submission
+        shell: bash
+        env:
+          TARGET_N: ${{ matrix.n }}
+          TARGET_T: ${{ matrix.t }}
+        run: |
+          set -euo pipefail
+          test -n "$IBM_QUANTUM_API_KEY" || { echo "IBM Quantum secret unavailable"; exit 1; }
+          python -m py_compile hardware/qrr_ibm_conditional_projection_pilot.py
+          python -u hardware/qrr_ibm_conditional_projection_pilot.py \
+            --mode ibm-preflight --n "$TARGET_N" --t "$TARGET_T" --shots 256 \
+            --arms z bell_inverse dephased_inverse \
+            | tee "fez_native_N${TARGET_N}_t${TARGET_T}.jsonl"
+          python - <<'PY'
+          import os,json,pathlib
+          n=int(os.environ["TARGET_N"]); t=int(os.environ["TARGET_T"])
+          rows=[json.loads(x) for x in pathlib.Path(f"fez_native_N{n}_t{t}.jsonl").read_text().splitlines()]
+          assert len([r for r in rows if r["event"]=="ibm_native_preflight"])==3,rows
+          assert any(r["event"]=="open_plan_receipt" and r["open_plan_verified"] for r in rows),rows
+          assert any(r["event"]=="ready_for_qpu" and r["submitted"]==False for r in rows),rows
+          assert not any(r["event"]=="qpu_job_submitted" for r in rows)
+          print("LIVE IBM FEZ OPEN PLAN NATIVE PREFLIGHT PASS",n,t)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fez-native-preflight-N${{ matrix.n }}-t${{ matrix.t }}
+          path: fez_native_*.jsonl
