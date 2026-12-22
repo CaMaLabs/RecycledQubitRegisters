@@ -1,0 +1,48 @@
+name: Blind quantum factor recovery versus classical arithmetic baseline
+on:
+  push:
+    paths:
+      - "hardware/qrr_blind_factor_recovery_cost_benchmark.py"
+      - ".github/workflows/qrr_blind_factor_recovery_cost.yml"
+  workflow_dispatch:
+jobs:
+  blind-factor-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Run blind full-factor recovery at increasing product constraints and measure total attempt cost
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_blind_factor_recovery_cost_benchmark.py
+          python -u hardware/qrr_blind_factor_recovery_cost_benchmark.py --n "$N" --shots 2048 | tee "blind_factor_N${N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"blind_factor_N{n}.jsonl").read_text().splitlines()]
+          full=8 if n==143 else 9
+          references={r["k"]:r for r in rows if r["event"]=="exact_reference"}
+          measurements={r["k"]:r for r in rows if r["event"]=="aer_factor_recovery"}
+          assert set(references)==set(measurements)=={3,4,5,full}
+          assert all(r["actual_factor_pairs"]>0 for r in references.values())
+          assert all(r["exact_factor_hits"]>0 for r in measurements.values())
+          assert all(not r["quantum_speedup_claimed"] for r in measurements.values())
+          assert next(r for r in rows if r["event"]=="benchmark_complete")["has_full_product_constraint"]
+          print("BLIND FACTOR RECOVERY RESOURCE AUDIT PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blind-factor-recovery-N${{ matrix.n }}
+          path: blind_factor_*.jsonl
