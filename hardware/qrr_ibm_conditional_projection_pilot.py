@@ -188,7 +188,8 @@ def main():
         raise RuntimeError("QPU submission blocked: set ALLOW_QPU_SUBMISSION=true explicitly")
     if args.shots>MAX_QPU_SHOTS or len(specs)>MAX_QPU_CIRCUITS:
         raise RuntimeError("QPU shot/circuit budget limit exceeded")
-    from qiskit_ibm_runtime import SamplerV2\n    sampler=SamplerV2(mode=backend)
+    from qiskit_ibm_runtime import SamplerV2
+    sampler=SamplerV2(mode=backend)
     # CRITICAL: re-check actual ACTIVE instance immediately before submission.
     assert_open_plan_submission(service,backend)
     job=sampler.run(compiled,shots=args.shots)
