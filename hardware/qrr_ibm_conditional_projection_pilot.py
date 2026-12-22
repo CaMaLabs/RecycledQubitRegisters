@@ -23,7 +23,15 @@ from pathlib import Path
 
 from qiskit import transpile
 from qiskit_aer import AerSimulator
-from qrr_scaled_partial_arithmetic_bell_n143_n209 import make
+from qrr_scaled_partial_arithmetic_bell_n143_n209 import make as make_ripple
+
+def make(N,t,arm):
+    method=os.environ.get('QRR_MULTIPLIER','ripple')
+    if method=='ripple':return make_ripple(N,t,arm)
+    if method=='anf':
+        from qrr_optimized_partial_projection_anf import make as make_anf
+        return make_anf(N,t,arm)
+    raise ValueError('QRR_MULTIPLIER must be ripple or anf')
 
 ARMS=("z","bell_inverse","dephased_inverse")
 ALL_N=(143,209)
@@ -173,7 +181,7 @@ def main():
     if not 128<=args.shots<=4096:raise ValueError("shots must be 128..4096")
     specs=[(args.n,args.t,arm) for arm in dict.fromkeys(args.arms)]
     log("preparation",mode=args.mode,circuits=len(specs),shots=args.shots,
-        backend=args.backend,specs=specs,UTC=datetime.now(timezone.utc).isoformat(),
+        backend=args.backend,specs=specs,multiplier=os.environ.get("QRR_MULTIPLIER","ripple"),UTC=datetime.now(timezone.utc).isoformat(),
         qpu_approval_required=True)
     if args.mode=="aer":
         run_aer(specs,args.shots)
