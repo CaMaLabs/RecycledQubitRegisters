@@ -35,7 +35,7 @@ for w in (5,6,7,8,9,10):
         # Public partial product constraints, no factor labels in preparation.
         residual=(p*q-N)//(1<<w)
         for bits in (0,1,2,3):
-            phase=np.ones_like(G)
+            phase=np.ones_like(G,dtype=np.complex128)
             for j in range(1,4):
                 if bits: phase[j]=np.exp(1j*np.pi*((residual%(1<<bits))*j)/(1<<bits))
             branches=G*phase/2
