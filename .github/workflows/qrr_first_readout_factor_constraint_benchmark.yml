@@ -1,0 +1,53 @@
+name: QRR first-measurement coherent factor-selection benchmark
+on:
+  push:
+    paths:
+      - "hardware/qrr_first_readout_factor_constraint_benchmark.py"
+      - ".github/workflows/qrr_first_readout_factor_constraint_benchmark.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  first-measurement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install local circuit simulator only
+        run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Test one final measurement with 0 or 1 coherent rounds, full and partial arithmetic
+        env:
+          N: ${{ matrix.n }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_first_readout_factor_constraint_benchmark.py
+          python -u hardware/qrr_first_readout_factor_constraint_benchmark.py \
+            --n "$N" --shots 1024 --rounds 0 1 \
+            | tee "qrr_first_measurement_N${N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(x) for x in pathlib.Path(f"qrr_first_measurement_N{n}.jsonl").read_text().splitlines()]
+          first=[r for r in rows if r["event"]=="one_measurement_factor_audit"]
+          full=8 if n==143 else 9
+          assert len(first)==8
+          assert len([r for r in first if r["is_full_oracle"]])==2
+          assert all(r["zero_postselection"] and r["oracle_uses_only_public_N"] for r in first)
+          assert all(r["successful_first_measurements"]>0 for r in first)
+          assert max(r["theoretical_exact_factor_probability"] for r in first if r["rounds"]==1 and r["product_bits"]!=full)<0.99
+          assert next(r for r in rows if r["event"]=="one_measurement_benchmark_complete")["shots"]==1024
+          print("ONE MEASUREMENT ARITHMETIC CONSTRAINT AUDIT PASSED",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-first-measurement-N${{ matrix.n }}
+          path: qrr_first_measurement_*.jsonl
