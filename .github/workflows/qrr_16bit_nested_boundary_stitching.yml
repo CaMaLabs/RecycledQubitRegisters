@@ -1,0 +1,52 @@
+name: QRR 16-bit overlapping-boundary amplitude-stitching audit
+on:
+  push:
+    paths:
+      - "hardware/qrr_16bit_nested_boundary_stitching_sim.py"
+      - ".github/workflows/qrr_16bit_nested_boundary_stitching.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  overlap-and-amplify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [59989, 58483]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "numpy>=1.26,<3"
+      - name: Audit exact carries, overlapping windows, nested/un-nested amplification and recursive costs
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_16bit_nested_boundary_stitching_sim.py
+          python -u hardware/qrr_16bit_nested_boundary_stitching_sim.py --N "$N" | tee "qrr_boundary_${N}.jsonl"
+          python - <<'PY'
+          import os,json,pathlib
+          n=int(os.environ["N"])
+          lines=[json.loads(s) for s in pathlib.Path(f"qrr_boundary_{n}.jsonl").read_text().splitlines()]
+          assert lines[0]["event"]=="window_boundary_validation"
+          assert lines[0]["exact_product_from_stitched_overlaps"]
+          assert lines[0]["independently_checked_column_carries"]==65536
+          tests=[r for r in lines if r["event"]=="boundary_amplification_test"]
+          assert len(tests)==14
+          assert all(r["zero_postselection"] and r["one_final_measurement"] for r in tests)
+          result=lines[-1]
+          assert result["event"]=="boundary_amplification_summary"
+          assert result["best_nested"]["exact_factor_probability"]>0.90
+          assert result["best_nested"]["logical_oracle_calls"]>result["full_grover_first_99"]["oracle_calls"]
+          assert not result["speedup_claimed"] and not result["actual_native_gates_measured"]
+          print("16-BIT QRR BOUNDARY-STITCHING EXACT AMPLITUDE AND COST AUDIT PASSED",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-boundary-stitching-${{ matrix.n }}
+          path: qrr_boundary_*.jsonl
