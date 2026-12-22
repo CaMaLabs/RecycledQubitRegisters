@@ -1,0 +1,46 @@
+name: Blind full-product Grover-vs-classical factor cost baseline
+on:
+  push:
+    paths:
+      - "hardware/qrr_blind_factor_grover_baseline.py"
+      - ".github/workflows/qrr_blind_factor_grover_baseline.yml"
+  workflow_dispatch:
+jobs:
+  grover-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1"
+      - name: Validate full-product reversible phase oracle and 1 Grover iteration
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_blind_factor_grover_baseline.py
+          python -u hardware/qrr_blind_factor_grover_baseline.py --n "$N" --shots 1024 --rounds 0 1 \
+            | tee "blind_grover_N${N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"blind_grover_N{n}.jsonl").read_text().splitlines()]
+          samples={r["iterations"]:r for r in rows if r["event"]=="grover_factor_recovery"}
+          assert set(samples)=={0,1}
+          assert all(r["exact_factor_hits"]>0 and r["full_product_tested"] for r in samples.values())
+          assert samples[1]["raw_gain_vs_uniform"]>2
+          assert all(r["no_end_to_end_advantage_claimed"] for r in samples.values())
+          print("GROVER FULL PRODUCT REFERENCE PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-product-grover-reference-N${{ matrix.n }}
+          path: blind_grover_*.jsonl
