@@ -123,7 +123,11 @@ def validate(N,w,shots,rounds):
             p,q=decode(raw,w)
             if (p*q)%(1<<w)!=N%(1<<w):wrong_low+=num
             if p*q==N:success+=num;observed[f"{p}x{q}"]=observed.get(f"{p}x{q}",0)+num
-        prob=reference["theoretical_success"];measured=success/shots\n        print(json.dumps(dict(event="coherent_carry_debug",N=N,width=w,rounds=r,\n            wrong_low=wrong_low,success=success,\n            sample_pairs=[dict(bits=raw,p=decode(raw,w)[0],q=decode(raw,w)[1],count=int(num))\n                          for raw,num in list(counts.items())[:12]])),flush=True)
+        prob=reference["theoretical_success"];measured=success/shots
+        print(json.dumps(dict(event="coherent_carry_debug",N=N,width=w,rounds=r,
+            wrong_low=wrong_low,success=success,
+            sample_pairs=[dict(bits=raw,p=decode(raw,w)[0],q=decode(raw,w)[1],count=int(num))
+                          for raw,num in list(counts.items())[:12]])),flush=True)
         sigma=math.sqrt(prob*(1-prob)/shots)
         assert wrong_low==0,(w,r,wrong_low)
         assert abs(measured-prob)<6*sigma+2/shots,(w,r,measured,prob)
