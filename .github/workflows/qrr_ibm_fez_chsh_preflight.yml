@@ -1,0 +1,48 @@
+name: IBM Fez CHSH arithmetic conditional witness - no-submit native preflight
+on:
+  push:
+    paths:
+      - "hardware/qrr_ibm_fez_chsh_runner.py"
+      - ".github/workflows/qrr_ibm_fez_chsh_preflight.yml"
+permissions:
+  contents: read
+jobs:
+  chsh-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+    env:
+      IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Check native CHSH settings and Open Plan without QPU submissions
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          test -n "$IBM_QUANTUM_API_KEY"
+          python -m py_compile hardware/qrr_ibm_fez_chsh_runner.py
+          python -u hardware/qrr_ibm_fez_chsh_runner.py --mode preflight \
+            --n "$N" --shots 1024 | tee "chsh_prep_N${N}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["N"])
+          rows=[json.loads(s) for s in pathlib.Path(f"chsh_prep_N{n}.jsonl").read_text().splitlines()]
+          assert len([x for x in rows if x["event"]=="chsh_native_preflight"])==4
+          assert any(x["event"]=="open_plan_receipt" and x["open_plan_verified"] for x in rows)
+          assert any(x["event"]=="chsh_ready_no_submission" and not x["submitted"] for x in rows)
+          print("LIVE CHSH FEZ NATIVE PREFLIGHT PASS",n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chsh-native-N${{ matrix.n }}
+          path: chsh_prep_*.jsonl
