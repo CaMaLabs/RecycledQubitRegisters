@@ -27,23 +27,29 @@ def main():
     parser.add_argument("--n",type=int,choices=(143,209),required=True)
     parser.add_argument("--shots",type=int,default=512)
     parser.add_argument("--backend",default="ibm_fez")
+    parser.add_argument("--state",choices=("coherent","separable"),default="coherent")
     args=parser.parse_args()
     if not 128<=args.shots<=MAX_SHOTS:raise ValueError("shots out of fixed budget")
     emit("chsh_hardware_preparation",N=args.n,mode=args.mode,
          shots_per_setting=args.shots,settings=["00","01","10","11"],
-         backend=args.backend,UTC=datetime.now(timezone.utc).isoformat())
+         backend=args.backend,state=args.state,UTC=datetime.now(timezone.utc).isoformat())
     service=service_for_open_plan()
     backend=service.backend(args.backend)
     if backend.configuration().simulator:raise RuntimeError("Not a physical IBM backend")
     manager=generate_preset_pass_manager(backend=backend,optimization_level=1,seed_transpiler=8776)
     compiled=[]
+    if args.state=="separable":
+        from qrr_chsh_matched_separable_control import make_dephased
+        constructor=make_dephased
+    else:
+        constructor=make
     for a,b in SETTINGS:
-        logical=make(args.n,a,b)
+        logical=constructor(args.n,a,b)
         isa=manager.run(logical)
         ops={str(k):int(v) for k,v in isa.count_ops().items()}
         if ops.get("if_else",0)!=2:raise RuntimeError(("dynamic condition not preserved",ops))
         if ops.get("measure",0)<1:raise RuntimeError("Missing measurement")
-        emit("chsh_native_preflight",N=args.n,setting=f"{a}{b}",
+        emit("chsh_native_preflight",N=args.n,state=args.state,setting=f"{a}{b}",
              qubits=logical.num_qubits,depth=isa.depth(),
              native_cz=ops.get("cz",0),native_ops=ops)
         compiled.append(isa)
@@ -60,7 +66,7 @@ def main():
     sampler=SamplerV2(mode=backend)
     job=sampler.run(compiled,shots=args.shots)
     emit("chsh_real_hardware_submitted",backend=args.backend,
-         job_id=job.job_id(),N=args.n,
+         job_id=job.job_id(),N=args.n,state=args.state,
          shots_per_setting=args.shots,total_shots=4*args.shots)
     result=job.result()
     if len(result)!=4:raise RuntimeError("Wrong number of IBM Sampler PUB results")
@@ -73,8 +79,8 @@ def main():
         row=decode_rows(rows,args.n,a,b)
         if row["shots"]!=args.shots:raise AssertionError("Missing shot data")
         records.append(row)
-        emit("chsh_real_hardware_setting",**{k:v for k,v in row.items() if k!="event"})
+        emit("chsh_real_hardware_setting",state=args.state,**{k:v for k,v in row.items() if k!="event"})
     aggregate=evaluate(records)
-    emit("chsh_real_hardware_aggregate",**{k:v for k,v in aggregate.items() if k!="event"})
+    emit("chsh_real_hardware_aggregate",state=args.state,**{k:v for k,v in aggregate.items() if k!="event"})
 
 if __name__=="__main__":main()
