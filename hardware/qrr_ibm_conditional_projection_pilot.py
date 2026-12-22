@@ -114,7 +114,17 @@ def run_aer(specs,shots):
 
 def service_for_open_plan():
     from qiskit_ibm_runtime import QiskitRuntimeService
-    # Prefer an ephemeral GitHub Actions repository secret when supplied.\n    # Never print, log, or persist the credential. A local saved account\n    # remains supported when this environment variable is absent.\n    token = os.environ.get("IBM_QUANTUM_API_KEY")\n    kwargs = dict(channel="ibm_quantum_platform",\n                  plans_preference=["open"],region="us-east")\n    if token:\n        kwargs["token"] = token\n    return QiskitRuntimeService(**kwargs)
+    # Prefer an ephemeral GitHub Actions secret when supplied. Never print it.
+    # Local saved credentials remain supported.
+    token = os.environ.get("IBM_QUANTUM_API_KEY")
+    kwargs = {
+        "channel": "ibm_quantum_platform",
+        "plans_preference": ["open"],
+        "region": "us-east",
+    }
+    if token:
+        kwargs["token"] = token
+    return QiskitRuntimeService(**kwargs)
 
 def native_resources(backend,specs):
     from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
