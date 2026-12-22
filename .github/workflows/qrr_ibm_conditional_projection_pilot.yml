@@ -1,0 +1,49 @@
+name: IBM conditional projection pilot offline validation
+on:
+  push:
+    paths:
+      - "hardware/qrr_ibm_conditional_projection_pilot.py"
+      - ".github/workflows/qrr_ibm_conditional_projection_pilot.yml"
+  workflow_dispatch:
+jobs:
+  offline-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [143, 209]
+        t: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install simulator and IBM API dependencies without credentials
+        run: python -m pip install "qiskit>=2.2,<3" "qiskit-aer>=0.17,<1" "qiskit-ibm-runtime>=0.45,<1"
+      - name: Validate package and execute all 3 quantum witness arms
+        shell: bash
+        env:
+          TEST_N: ${{ matrix.n }}
+          TEST_T: ${{ matrix.t }}
+        run: |
+          set -o pipefail
+          python -m py_compile hardware/qrr_ibm_conditional_projection_pilot.py
+          python -u hardware/qrr_ibm_conditional_projection_pilot.py --mode aer --n "$TEST_N" --t "$TEST_T" --shots 512 | tee "pilot_${TEST_N}_${TEST_T}.jsonl"
+          python - <<'PY'
+          import json,os,pathlib
+          n=int(os.environ["TEST_N"]); t=int(os.environ["TEST_T"])
+          rows=[json.loads(line) for line in pathlib.Path(f"pilot_{n}_{t}.jsonl").read_text().splitlines()]
+          assert rows[0]["mode"]=="aer"
+          checks=[row for row in rows if row["event"]=="aer_verified"]
+          assert len(checks)==3,checks
+          assert {r["arm"] for r in checks}=={"z","bell_inverse","dephased_inverse"}
+          assert all(r["herald_error_shots"]==0 and r["accepted"]>0 for r in checks)
+          assert next(r for r in checks if r["arm"]=="bell_inverse")["ideal_expected_outcome_fraction"]>0.99
+          print("IBM HARDWARE PILOT OFFLINE SELF-TEST PASS",n,t)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ibm-pilot-offline-N${{ matrix.n }}-t${{ matrix.t }}
+          path: pilot_*.jsonl
