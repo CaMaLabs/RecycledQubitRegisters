@@ -1,0 +1,2160 @@
+{
+  "repository": "CaMaLabs/RecycledQubitRegisters",
+  "run_id": 51149714905,
+  "source": "https://github.com/CaMaLabs/RecycledQubitRegisters/actions/runs/51149714905",
+  "jobs": [
+    {
+      "id": 157966710586,
+      "name": "carry-coherent (143, 4)",
+      "conclusion": "success",
+      "records": [
+        {
+          "event": "coherent_carry_benchmark",
+          "N": 143,
+          "width": 4,
+          "known_factor": null,
+          "classical_trial_division_checks": 5,
+          "phase_marked_only_by_public_N": true,
+          "no_qpu_submissions": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 143,
+          "width": 4,
+          "rounds": 0,
+          "wrong_low": 0,
+          "success": 126,
+          "sample_pairs": [
+            {
+              "bits": "100 011",
+              "p": 7,
+              "q": 9,
+              "count": 58
+            },
+            {
+              "bits": "001 010",
+              "p": 5,
+              "q": 3,
+              "count": 70
+            },
+            {
+              "bits": "010 001",
+              "p": 3,
+              "q": 5,
+              "count": 65
+            },
+            {
+              "bits": "101 110",
+              "p": 13,
+              "q": 11,
+              "count": 69
+            },
+            {
+              "bits": "110 101",
+              "p": 11,
+              "q": 13,
+              "count": 57
+            },
+            {
+              "bits": "000 111",
+              "p": 15,
+              "q": 1,
+              "count": 62
+            },
+            {
+              "bits": "011 100",
+              "p": 9,
+              "q": 7,
+              "count": 65
+            },
+            {
+              "bits": "111 000",
+              "p": 1,
+              "q": 15,
+              "count": 66
+            }
+          ]
+        },
+        {
+          "N": 143,
+          "candidates": 8,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            11,
+            13
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 126,
+          "exact_factor_pairs": {
+            "11x13": 57,
+            "13x11": 69
+          },
+          "logical_ccx": 8,
+          "logical_depth": 19,
+          "logical_mcx": 0,
+          "logical_operations": {
+            "ccx": 8,
+            "cx": 9,
+            "h": 4,
+            "measure": 6,
+            "x": 4
+          },
+          "logical_qubits": 12,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.24609375,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 0,
+          "shots": 512,
+          "theoretical_success": 0.25,
+          "width": 4,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 143,
+          "width": 4,
+          "rounds": 1,
+          "wrong_low": 0,
+          "success": 512,
+          "sample_pairs": [
+            {
+              "bits": "101 110",
+              "p": 13,
+              "q": 11,
+              "count": 258
+            },
+            {
+              "bits": "110 101",
+              "p": 11,
+              "q": 13,
+              "count": 254
+            }
+          ]
+        },
+        {
+          "N": 143,
+          "candidates": 8,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            11,
+            13
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 512,
+          "exact_factor_pairs": {
+            "11x13": 254,
+            "13x11": 258
+          },
+          "logical_ccx": 38,
+          "logical_depth": 176,
+          "logical_mcx": 106,
+          "logical_operations": {
+            "ccx": 38,
+            "cx": 27,
+            "h": 10,
+            "mcx": 106,
+            "measure": 6,
+            "x": 30
+          },
+          "logical_qubits": 12,
+          "low_product_coherently_fixed": true,
+          "observed_success": 1,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 1,
+          "shots": 512,
+          "theoretical_success": 1,
+          "width": 4,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 143,
+          "width": 4,
+          "rounds": 2,
+          "wrong_low": 0,
+          "success": 122,
+          "sample_pairs": [
+            {
+              "bits": "010 001",
+              "p": 3,
+              "q": 5,
+              "count": 69
+            },
+            {
+              "bits": "011 100",
+              "p": 9,
+              "q": 7,
+              "count": 56
+            },
+            {
+              "bits": "001 010",
+              "p": 5,
+              "q": 3,
+              "count": 70
+            },
+            {
+              "bits": "110 101",
+              "p": 11,
+              "q": 13,
+              "count": 60
+            },
+            {
+              "bits": "101 110",
+              "p": 13,
+              "q": 11,
+              "count": 62
+            },
+            {
+              "bits": "000 111",
+              "p": 15,
+              "q": 1,
+              "count": 64
+            },
+            {
+              "bits": "100 011",
+              "p": 7,
+              "q": 9,
+              "count": 62
+            },
+            {
+              "bits": "111 000",
+              "p": 1,
+              "q": 15,
+              "count": 69
+            }
+          ]
+        },
+        {
+          "N": 143,
+          "candidates": 8,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            11,
+            13
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 122,
+          "exact_factor_pairs": {
+            "11x13": 60,
+            "13x11": 62
+          },
+          "logical_ccx": 68,
+          "logical_depth": 333,
+          "logical_mcx": 212,
+          "logical_operations": {
+            "ccx": 68,
+            "cx": 45,
+            "h": 16,
+            "mcx": 212,
+            "measure": 6,
+            "x": 56
+          },
+          "logical_qubits": 12,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.23828125,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 2,
+          "shots": 512,
+          "theoretical_success": 0.24999999999999956,
+          "width": 4,
+          "zero_postselection": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": 157966711106,
+      "name": "carry-coherent (437, 5)",
+      "conclusion": "success",
+      "records": [
+        {
+          "event": "coherent_carry_benchmark",
+          "N": 437,
+          "width": 5,
+          "known_factor": null,
+          "classical_trial_division_checks": 9,
+          "phase_marked_only_by_public_N": true,
+          "no_qpu_submissions": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 437,
+          "width": 5,
+          "rounds": 0,
+          "wrong_low": 0,
+          "success": 60,
+          "sample_pairs": [
+            {
+              "bits": "1110 1100",
+              "p": 25,
+              "q": 29,
+              "count": 32
+            },
+            {
+              "bits": "0100 0110",
+              "p": 13,
+              "q": 9,
+              "count": 42
+            },
+            {
+              "bits": "0111 1101",
+              "p": 27,
+              "q": 15,
+              "count": 31
+            },
+            {
+              "bits": "0110 0100",
+              "p": 9,
+              "q": 13,
+              "count": 31
+            },
+            {
+              "bits": "1000 0010",
+              "p": 5,
+              "q": 17,
+              "count": 36
+            },
+            {
+              "bits": "0010 1000",
+              "p": 17,
+              "q": 5,
+              "count": 41
+            },
+            {
+              "bits": "1111 0101",
+              "p": 11,
+              "q": 31,
+              "count": 26
+            },
+            {
+              "bits": "0001 0011",
+              "p": 7,
+              "q": 3,
+              "count": 29
+            },
+            {
+              "bits": "1010 0000",
+              "p": 1,
+              "q": 21,
+              "count": 27
+            },
+            {
+              "bits": "0011 0001",
+              "p": 3,
+              "q": 7,
+              "count": 31
+            },
+            {
+              "bits": "1100 1110",
+              "p": 29,
+              "q": 25,
+              "count": 35
+            },
+            {
+              "bits": "0000 1010",
+              "p": 21,
+              "q": 1,
+              "count": 30
+            }
+          ]
+        },
+        {
+          "N": 437,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            19,
+            23
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 60,
+          "exact_factor_pairs": {
+            "19x23": 31,
+            "23x19": 29
+          },
+          "logical_ccx": 16,
+          "logical_depth": 54,
+          "logical_mcx": 24,
+          "logical_operations": {
+            "ccx": 16,
+            "cx": 12,
+            "h": 5,
+            "mcx": 24,
+            "measure": 8,
+            "x": 3
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.1171875,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 0,
+          "shots": 512,
+          "theoretical_success": 0.12500000000000003,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 437,
+          "width": 5,
+          "rounds": 1,
+          "wrong_low": 0,
+          "success": 392,
+          "sample_pairs": [
+            {
+              "bits": "0100 0110",
+              "p": 13,
+              "q": 9,
+              "count": 5
+            },
+            {
+              "bits": "1011 1001",
+              "p": 19,
+              "q": 23,
+              "count": 193
+            },
+            {
+              "bits": "1100 1110",
+              "p": 29,
+              "q": 25,
+              "count": 10
+            },
+            {
+              "bits": "1101 0111",
+              "p": 15,
+              "q": 27,
+              "count": 14
+            },
+            {
+              "bits": "1001 1011",
+              "p": 23,
+              "q": 19,
+              "count": 199
+            },
+            {
+              "bits": "0000 1010",
+              "p": 21,
+              "q": 1,
+              "count": 9
+            },
+            {
+              "bits": "1010 0000",
+              "p": 1,
+              "q": 21,
+              "count": 12
+            },
+            {
+              "bits": "0001 0011",
+              "p": 7,
+              "q": 3,
+              "count": 9
+            },
+            {
+              "bits": "1110 1100",
+              "p": 25,
+              "q": 29,
+              "count": 10
+            },
+            {
+              "bits": "0011 0001",
+              "p": 3,
+              "q": 7,
+              "count": 13
+            },
+            {
+              "bits": "0111 1101",
+              "p": 27,
+              "q": 15,
+              "count": 4
+            },
+            {
+              "bits": "0110 0100",
+              "p": 9,
+              "q": 13,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "N": 437,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            19,
+            23
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 392,
+          "exact_factor_pairs": {
+            "19x23": 193,
+            "23x19": 199
+          },
+          "logical_ccx": 70,
+          "logical_depth": 740,
+          "logical_mcx": 628,
+          "logical_operations": {
+            "ccx": 70,
+            "cx": 36,
+            "h": 13,
+            "mcx": 628,
+            "measure": 8,
+            "x": 29
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.765625,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 1,
+          "shots": 512,
+          "theoretical_success": 0.7812500000000001,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 437,
+          "width": 5,
+          "rounds": 2,
+          "wrong_low": 0,
+          "success": 477,
+          "sample_pairs": [
+            {
+              "bits": "0110 0100",
+              "p": 9,
+              "q": 13,
+              "count": 1
+            },
+            {
+              "bits": "0100 0110",
+              "p": 13,
+              "q": 9,
+              "count": 1
+            },
+            {
+              "bits": "1011 1001",
+              "p": 19,
+              "q": 23,
+              "count": 239
+            },
+            {
+              "bits": "1110 1100",
+              "p": 25,
+              "q": 29,
+              "count": 3
+            },
+            {
+              "bits": "1010 0000",
+              "p": 1,
+              "q": 21,
+              "count": 2
+            },
+            {
+              "bits": "0001 0011",
+              "p": 7,
+              "q": 3,
+              "count": 3
+            },
+            {
+              "bits": "0101 1111",
+              "p": 31,
+              "q": 11,
+              "count": 1
+            },
+            {
+              "bits": "1000 0010",
+              "p": 5,
+              "q": 17,
+              "count": 3
+            },
+            {
+              "bits": "1111 0101",
+              "p": 11,
+              "q": 31,
+              "count": 4
+            },
+            {
+              "bits": "0010 1000",
+              "p": 17,
+              "q": 5,
+              "count": 3
+            },
+            {
+              "bits": "0011 0001",
+              "p": 3,
+              "q": 7,
+              "count": 3
+            },
+            {
+              "bits": "1001 1011",
+              "p": 23,
+              "q": 19,
+              "count": 238
+            }
+          ]
+        },
+        {
+          "N": 437,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            19,
+            23
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 477,
+          "exact_factor_pairs": {
+            "19x23": 239,
+            "23x19": 238
+          },
+          "logical_ccx": 124,
+          "logical_depth": 1426,
+          "logical_mcx": 1232,
+          "logical_operations": {
+            "ccx": 124,
+            "cx": 60,
+            "h": 21,
+            "mcx": 1232,
+            "measure": 8,
+            "x": 55
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.931640625,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 2,
+          "shots": 512,
+          "theoretical_success": 0.9453124999999999,
+          "width": 5,
+          "zero_postselection": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": 157966711295,
+      "name": "carry-coherent (323, 5)",
+      "conclusion": "success",
+      "records": [
+        {
+          "event": "coherent_carry_benchmark",
+          "N": 323,
+          "width": 5,
+          "known_factor": null,
+          "classical_trial_division_checks": 8,
+          "phase_marked_only_by_public_N": true,
+          "no_qpu_submissions": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 323,
+          "width": 5,
+          "rounds": 0,
+          "wrong_low": 0,
+          "success": 65,
+          "sample_pairs": [
+            {
+              "bits": "1101 1100",
+              "p": 25,
+              "q": 27,
+              "count": 35
+            },
+            {
+              "bits": "0001 0000",
+              "p": 1,
+              "q": 3,
+              "count": 30
+            },
+            {
+              "bits": "0101 0100",
+              "p": 9,
+              "q": 11,
+              "count": 42
+            },
+            {
+              "bits": "0010 0011",
+              "p": 7,
+              "q": 5,
+              "count": 31
+            },
+            {
+              "bits": "1010 1011",
+              "p": 23,
+              "q": 21,
+              "count": 31
+            },
+            {
+              "bits": "1110 1111",
+              "p": 31,
+              "q": 29,
+              "count": 26
+            },
+            {
+              "bits": "0111 0110",
+              "p": 13,
+              "q": 15,
+              "count": 31
+            },
+            {
+              "bits": "1100 1101",
+              "p": 27,
+              "q": 25,
+              "count": 32
+            },
+            {
+              "bits": "0110 0111",
+              "p": 15,
+              "q": 13,
+              "count": 31
+            },
+            {
+              "bits": "1000 1001",
+              "p": 19,
+              "q": 17,
+              "count": 29
+            },
+            {
+              "bits": "1111 1110",
+              "p": 29,
+              "q": 31,
+              "count": 32
+            },
+            {
+              "bits": "1011 1010",
+              "p": 21,
+              "q": 23,
+              "count": 27
+            }
+          ]
+        },
+        {
+          "N": 323,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            17,
+            19
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 65,
+          "exact_factor_pairs": {
+            "17x19": 36,
+            "19x17": 29
+          },
+          "logical_ccx": 16,
+          "logical_depth": 54,
+          "logical_mcx": 24,
+          "logical_operations": {
+            "ccx": 16,
+            "cx": 12,
+            "h": 5,
+            "mcx": 24,
+            "measure": 8,
+            "x": 2
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.126953125,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 0,
+          "shots": 512,
+          "theoretical_success": 0.12500000000000003,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 323,
+          "width": 5,
+          "rounds": 1,
+          "wrong_low": 0,
+          "success": 392,
+          "sample_pairs": [
+            {
+              "bits": "0111 0110",
+              "p": 13,
+              "q": 15,
+              "count": 5
+            },
+            {
+              "bits": "1100 1101",
+              "p": 27,
+              "q": 25,
+              "count": 10
+            },
+            {
+              "bits": "1001 1000",
+              "p": 17,
+              "q": 19,
+              "count": 196
+            },
+            {
+              "bits": "0100 0101",
+              "p": 11,
+              "q": 9,
+              "count": 4
+            },
+            {
+              "bits": "0011 0010",
+              "p": 5,
+              "q": 7,
+              "count": 9
+            },
+            {
+              "bits": "0000 0001",
+              "p": 3,
+              "q": 1,
+              "count": 13
+            },
+            {
+              "bits": "1101 1100",
+              "p": 25,
+              "q": 27,
+              "count": 11
+            },
+            {
+              "bits": "0001 0000",
+              "p": 1,
+              "q": 3,
+              "count": 7
+            },
+            {
+              "bits": "0010 0011",
+              "p": 7,
+              "q": 5,
+              "count": 9
+            },
+            {
+              "bits": "0101 0100",
+              "p": 9,
+              "q": 11,
+              "count": 7
+            },
+            {
+              "bits": "1110 1111",
+              "p": 31,
+              "q": 29,
+              "count": 6
+            },
+            {
+              "bits": "1010 1011",
+              "p": 23,
+              "q": 21,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "N": 323,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            17,
+            19
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 392,
+          "exact_factor_pairs": {
+            "17x19": 196,
+            "19x17": 196
+          },
+          "logical_ccx": 70,
+          "logical_depth": 741,
+          "logical_mcx": 628,
+          "logical_operations": {
+            "ccx": 70,
+            "cx": 36,
+            "h": 13,
+            "mcx": 628,
+            "measure": 8,
+            "x": 28
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.765625,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 1,
+          "shots": 512,
+          "theoretical_success": 0.7812500000000001,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 323,
+          "width": 5,
+          "rounds": 2,
+          "wrong_low": 0,
+          "success": 482,
+          "sample_pairs": [
+            {
+              "bits": "0101 0100",
+              "p": 9,
+              "q": 11,
+              "count": 1
+            },
+            {
+              "bits": "1001 1000",
+              "p": 17,
+              "q": 19,
+              "count": 245
+            },
+            {
+              "bits": "1101 1100",
+              "p": 25,
+              "q": 27,
+              "count": 3
+            },
+            {
+              "bits": "1010 1011",
+              "p": 23,
+              "q": 21,
+              "count": 1
+            },
+            {
+              "bits": "1000 1001",
+              "p": 19,
+              "q": 17,
+              "count": 237
+            },
+            {
+              "bits": "0110 0111",
+              "p": 15,
+              "q": 13,
+              "count": 1
+            },
+            {
+              "bits": "0000 0001",
+              "p": 3,
+              "q": 1,
+              "count": 3
+            },
+            {
+              "bits": "0011 0010",
+              "p": 5,
+              "q": 7,
+              "count": 2
+            },
+            {
+              "bits": "1100 1101",
+              "p": 27,
+              "q": 25,
+              "count": 5
+            },
+            {
+              "bits": "0111 0110",
+              "p": 13,
+              "q": 15,
+              "count": 1
+            },
+            {
+              "bits": "0001 0000",
+              "p": 1,
+              "q": 3,
+              "count": 3
+            },
+            {
+              "bits": "0010 0011",
+              "p": 7,
+              "q": 5,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "N": 323,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            17,
+            19
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 482,
+          "exact_factor_pairs": {
+            "17x19": 245,
+            "19x17": 237
+          },
+          "logical_ccx": 124,
+          "logical_depth": 1428,
+          "logical_mcx": 1232,
+          "logical_operations": {
+            "ccx": 124,
+            "cx": 60,
+            "h": 21,
+            "mcx": 1232,
+            "measure": 8,
+            "x": 54
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.94140625,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 2,
+          "shots": 512,
+          "theoretical_success": 0.9453124999999999,
+          "width": 5,
+          "zero_postselection": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": 157966711426,
+      "name": "carry-coherent (667, 5)",
+      "conclusion": "success",
+      "records": [
+        {
+          "event": "coherent_carry_benchmark",
+          "N": 667,
+          "width": 5,
+          "known_factor": null,
+          "classical_trial_division_checks": 11,
+          "phase_marked_only_by_public_N": true,
+          "no_qpu_submissions": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 667,
+          "width": 5,
+          "rounds": 0,
+          "wrong_low": 0,
+          "success": 53,
+          "sample_pairs": [
+            {
+              "bits": "1101 0000",
+              "p": 1,
+              "q": 27,
+              "count": 35
+            },
+            {
+              "bits": "0101 1000",
+              "p": 17,
+              "q": 11,
+              "count": 42
+            },
+            {
+              "bits": "1111 0010",
+              "p": 5,
+              "q": 31,
+              "count": 32
+            },
+            {
+              "bits": "1010 0111",
+              "p": 15,
+              "q": 21,
+              "count": 31
+            },
+            {
+              "bits": "0001 0100",
+              "p": 9,
+              "q": 3,
+              "count": 30
+            },
+            {
+              "bits": "0011 0110",
+              "p": 13,
+              "q": 7,
+              "count": 41
+            },
+            {
+              "bits": "0110 0011",
+              "p": 7,
+              "q": 13,
+              "count": 31
+            },
+            {
+              "bits": "1100 1001",
+              "p": 19,
+              "q": 25,
+              "count": 32
+            },
+            {
+              "bits": "1110 1011",
+              "p": 23,
+              "q": 29,
+              "count": 26
+            },
+            {
+              "bits": "0000 1101",
+              "p": 27,
+              "q": 1,
+              "count": 29
+            },
+            {
+              "bits": "1000 0101",
+              "p": 11,
+              "q": 17,
+              "count": 29
+            },
+            {
+              "bits": "0010 1111",
+              "p": 31,
+              "q": 5,
+              "count": 31
+            }
+          ]
+        },
+        {
+          "N": 667,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            23,
+            29
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 53,
+          "exact_factor_pairs": {
+            "23x29": 26,
+            "29x23": 27
+          },
+          "logical_ccx": 16,
+          "logical_depth": 54,
+          "logical_mcx": 24,
+          "logical_operations": {
+            "ccx": 16,
+            "cx": 12,
+            "h": 5,
+            "mcx": 24,
+            "measure": 8,
+            "x": 4
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.103515625,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 0,
+          "shots": 512,
+          "theoretical_success": 0.12500000000000003,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 667,
+          "width": 5,
+          "rounds": 1,
+          "wrong_low": 0,
+          "success": 403,
+          "sample_pairs": [
+            {
+              "bits": "0111 1010",
+              "p": 21,
+              "q": 15,
+              "count": 5
+            },
+            {
+              "bits": "1100 1001",
+              "p": 19,
+              "q": 25,
+              "count": 6
+            },
+            {
+              "bits": "1011 1110",
+              "p": 29,
+              "q": 23,
+              "count": 202
+            },
+            {
+              "bits": "1110 1011",
+              "p": 23,
+              "q": 29,
+              "count": 201
+            },
+            {
+              "bits": "0101 1000",
+              "p": 17,
+              "q": 11,
+              "count": 7
+            },
+            {
+              "bits": "1000 0101",
+              "p": 11,
+              "q": 17,
+              "count": 8
+            },
+            {
+              "bits": "0000 1101",
+              "p": 27,
+              "q": 1,
+              "count": 13
+            },
+            {
+              "bits": "0110 0011",
+              "p": 7,
+              "q": 13,
+              "count": 5
+            },
+            {
+              "bits": "0011 0110",
+              "p": 13,
+              "q": 7,
+              "count": 9
+            },
+            {
+              "bits": "0001 0100",
+              "p": 9,
+              "q": 3,
+              "count": 7
+            },
+            {
+              "bits": "0100 0001",
+              "p": 3,
+              "q": 9,
+              "count": 4
+            },
+            {
+              "bits": "1010 0111",
+              "p": 15,
+              "q": 21,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "N": 667,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            23,
+            29
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 403,
+          "exact_factor_pairs": {
+            "23x29": 201,
+            "29x23": 202
+          },
+          "logical_ccx": 70,
+          "logical_depth": 740,
+          "logical_mcx": 628,
+          "logical_operations": {
+            "ccx": 70,
+            "cx": 36,
+            "h": 13,
+            "mcx": 628,
+            "measure": 8,
+            "x": 34
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.787109375,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 1,
+          "shots": 512,
+          "theoretical_success": 0.7812500000000001,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 667,
+          "width": 5,
+          "rounds": 2,
+          "wrong_low": 0,
+          "success": 486,
+          "sample_pairs": [
+            {
+              "bits": "0111 1010",
+              "p": 21,
+              "q": 15,
+              "count": 1
+            },
+            {
+              "bits": "1101 0000",
+              "p": 1,
+              "q": 27,
+              "count": 2
+            },
+            {
+              "bits": "0010 1111",
+              "p": 31,
+              "q": 5,
+              "count": 3
+            },
+            {
+              "bits": "1001 1100",
+              "p": 25,
+              "q": 19,
+              "count": 6
+            },
+            {
+              "bits": "1100 1001",
+              "p": 19,
+              "q": 25,
+              "count": 1
+            },
+            {
+              "bits": "0000 1101",
+              "p": 27,
+              "q": 1,
+              "count": 3
+            },
+            {
+              "bits": "0110 0011",
+              "p": 7,
+              "q": 13,
+              "count": 1
+            },
+            {
+              "bits": "0101 1000",
+              "p": 17,
+              "q": 11,
+              "count": 1
+            },
+            {
+              "bits": "0011 0110",
+              "p": 13,
+              "q": 7,
+              "count": 2
+            },
+            {
+              "bits": "0001 0100",
+              "p": 9,
+              "q": 3,
+              "count": 3
+            },
+            {
+              "bits": "1111 0010",
+              "p": 5,
+              "q": 31,
+              "count": 3
+            },
+            {
+              "bits": "1110 1011",
+              "p": 23,
+              "q": 29,
+              "count": 242
+            }
+          ]
+        },
+        {
+          "N": 667,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            23,
+            29
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 486,
+          "exact_factor_pairs": {
+            "23x29": 242,
+            "29x23": 244
+          },
+          "logical_ccx": 124,
+          "logical_depth": 1426,
+          "logical_mcx": 1232,
+          "logical_operations": {
+            "ccx": 124,
+            "cx": 60,
+            "h": 21,
+            "mcx": 1232,
+            "measure": 8,
+            "x": 64
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.94921875,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 2,
+          "shots": 512,
+          "theoretical_success": 0.9453124999999999,
+          "width": 5,
+          "zero_postselection": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": 157966711549,
+      "name": "carry-coherent (209, 5)",
+      "conclusion": "success",
+      "records": [
+        {
+          "event": "coherent_carry_benchmark",
+          "N": 209,
+          "width": 5,
+          "known_factor": null,
+          "classical_trial_division_checks": 5,
+          "phase_marked_only_by_public_N": true,
+          "no_qpu_submissions": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 209,
+          "width": 5,
+          "rounds": 0,
+          "wrong_low": 0,
+          "success": 58,
+          "sample_pairs": [
+            {
+              "bits": "1100 1100",
+              "p": 25,
+              "q": 25,
+              "count": 35
+            },
+            {
+              "bits": "0111 1111",
+              "p": 31,
+              "q": 15,
+              "count": 31
+            },
+            {
+              "bits": "1010 0110",
+              "p": 13,
+              "q": 21,
+              "count": 27
+            },
+            {
+              "bits": "1111 0111",
+              "p": 15,
+              "q": 31,
+              "count": 26
+            },
+            {
+              "bits": "1101 0001",
+              "p": 3,
+              "q": 27,
+              "count": 32
+            },
+            {
+              "bits": "1001 0101",
+              "p": 11,
+              "q": 19,
+              "count": 29
+            },
+            {
+              "bits": "0001 1101",
+              "p": 27,
+              "q": 3,
+              "count": 29
+            },
+            {
+              "bits": "1110 0010",
+              "p": 5,
+              "q": 29,
+              "count": 32
+            },
+            {
+              "bits": "0000 1000",
+              "p": 17,
+              "q": 1,
+              "count": 30
+            },
+            {
+              "bits": "0011 0011",
+              "p": 7,
+              "q": 7,
+              "count": 31
+            },
+            {
+              "bits": "0101 1001",
+              "p": 19,
+              "q": 11,
+              "count": 29
+            },
+            {
+              "bits": "1011 1011",
+              "p": 23,
+              "q": 23,
+              "count": 31
+            }
+          ]
+        },
+        {
+          "N": 209,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            11,
+            19
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 58,
+          "exact_factor_pairs": {
+            "11x19": 29,
+            "19x11": 29
+          },
+          "logical_ccx": 16,
+          "logical_depth": 54,
+          "logical_mcx": 24,
+          "logical_operations": {
+            "ccx": 16,
+            "cx": 12,
+            "h": 5,
+            "mcx": 24,
+            "measure": 8,
+            "x": 2
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.11328125,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 0,
+          "shots": 512,
+          "theoretical_success": 0.12500000000000003,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 209,
+          "width": 5,
+          "rounds": 1,
+          "wrong_low": 0,
+          "success": 389,
+          "sample_pairs": [
+            {
+              "bits": "1110 0010",
+              "p": 5,
+              "q": 29,
+              "count": 10
+            },
+            {
+              "bits": "0000 1000",
+              "p": 17,
+              "q": 1,
+              "count": 7
+            },
+            {
+              "bits": "0011 0011",
+              "p": 7,
+              "q": 7,
+              "count": 7
+            },
+            {
+              "bits": "0101 1001",
+              "p": 19,
+              "q": 11,
+              "count": 217
+            },
+            {
+              "bits": "0001 1101",
+              "p": 27,
+              "q": 3,
+              "count": 9
+            },
+            {
+              "bits": "0111 1111",
+              "p": 31,
+              "q": 15,
+              "count": 6
+            },
+            {
+              "bits": "1010 0110",
+              "p": 13,
+              "q": 21,
+              "count": 9
+            },
+            {
+              "bits": "1001 0101",
+              "p": 11,
+              "q": 19,
+              "count": 172
+            },
+            {
+              "bits": "0100 0100",
+              "p": 9,
+              "q": 9,
+              "count": 7
+            },
+            {
+              "bits": "1000 0000",
+              "p": 1,
+              "q": 17,
+              "count": 11
+            },
+            {
+              "bits": "1011 1011",
+              "p": 23,
+              "q": 23,
+              "count": 12
+            },
+            {
+              "bits": "1100 1100",
+              "p": 25,
+              "q": 25,
+              "count": 12
+            }
+          ]
+        },
+        {
+          "N": 209,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            11,
+            19
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 389,
+          "exact_factor_pairs": {
+            "11x19": 172,
+            "19x11": 217
+          },
+          "logical_ccx": 70,
+          "logical_depth": 741,
+          "logical_mcx": 628,
+          "logical_operations": {
+            "ccx": 70,
+            "cx": 36,
+            "h": 13,
+            "mcx": 628,
+            "measure": 8,
+            "x": 28
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.759765625,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 1,
+          "shots": 512,
+          "theoretical_success": 0.7812500000000001,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 209,
+          "width": 5,
+          "rounds": 2,
+          "wrong_low": 0,
+          "success": 479,
+          "sample_pairs": [
+            {
+              "bits": "0101 1001",
+              "p": 19,
+              "q": 11,
+              "count": 257
+            },
+            {
+              "bits": "0001 1101",
+              "p": 27,
+              "q": 3,
+              "count": 1
+            },
+            {
+              "bits": "1001 0101",
+              "p": 11,
+              "q": 19,
+              "count": 222
+            },
+            {
+              "bits": "1100 1100",
+              "p": 25,
+              "q": 25,
+              "count": 6
+            },
+            {
+              "bits": "0110 1010",
+              "p": 21,
+              "q": 13,
+              "count": 2
+            },
+            {
+              "bits": "1011 1011",
+              "p": 23,
+              "q": 23,
+              "count": 3
+            },
+            {
+              "bits": "1000 0000",
+              "p": 1,
+              "q": 17,
+              "count": 5
+            },
+            {
+              "bits": "0100 0100",
+              "p": 9,
+              "q": 9,
+              "count": 2
+            },
+            {
+              "bits": "1010 0110",
+              "p": 13,
+              "q": 21,
+              "count": 3
+            },
+            {
+              "bits": "0011 0011",
+              "p": 7,
+              "q": 7,
+              "count": 1
+            },
+            {
+              "bits": "1110 0010",
+              "p": 5,
+              "q": 29,
+              "count": 4
+            },
+            {
+              "bits": "0000 1000",
+              "p": 17,
+              "q": 1,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "N": 209,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            11,
+            19
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 479,
+          "exact_factor_pairs": {
+            "11x19": 222,
+            "19x11": 257
+          },
+          "logical_ccx": 124,
+          "logical_depth": 1428,
+          "logical_mcx": 1232,
+          "logical_operations": {
+            "ccx": 124,
+            "cx": 60,
+            "h": 21,
+            "mcx": 1232,
+            "measure": 8,
+            "x": 54
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.935546875,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 2,
+          "shots": 512,
+          "theoretical_success": 0.9453124999999999,
+          "width": 5,
+          "zero_postselection": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": 157966711613,
+      "name": "carry-coherent (899, 5)",
+      "conclusion": "success",
+      "records": [
+        {
+          "event": "coherent_carry_benchmark",
+          "N": 899,
+          "width": 5,
+          "known_factor": null,
+          "classical_trial_division_checks": 14,
+          "phase_marked_only_by_public_N": true,
+          "no_qpu_submissions": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 899,
+          "width": 5,
+          "rounds": 0,
+          "wrong_low": 0,
+          "success": 58,
+          "sample_pairs": [
+            {
+              "bits": "1101 1100",
+              "p": 25,
+              "q": 27,
+              "count": 35
+            },
+            {
+              "bits": "0001 0000",
+              "p": 1,
+              "q": 3,
+              "count": 30
+            },
+            {
+              "bits": "0101 0100",
+              "p": 9,
+              "q": 11,
+              "count": 42
+            },
+            {
+              "bits": "0010 0011",
+              "p": 7,
+              "q": 5,
+              "count": 31
+            },
+            {
+              "bits": "1010 1011",
+              "p": 23,
+              "q": 21,
+              "count": 31
+            },
+            {
+              "bits": "1110 1111",
+              "p": 31,
+              "q": 29,
+              "count": 26
+            },
+            {
+              "bits": "0111 0110",
+              "p": 13,
+              "q": 15,
+              "count": 31
+            },
+            {
+              "bits": "1100 1101",
+              "p": 27,
+              "q": 25,
+              "count": 32
+            },
+            {
+              "bits": "0110 0111",
+              "p": 15,
+              "q": 13,
+              "count": 31
+            },
+            {
+              "bits": "1000 1001",
+              "p": 19,
+              "q": 17,
+              "count": 29
+            },
+            {
+              "bits": "1111 1110",
+              "p": 29,
+              "q": 31,
+              "count": 32
+            },
+            {
+              "bits": "1011 1010",
+              "p": 21,
+              "q": 23,
+              "count": 27
+            }
+          ]
+        },
+        {
+          "N": 899,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            29,
+            31
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 58,
+          "exact_factor_pairs": {
+            "29x31": 32,
+            "31x29": 26
+          },
+          "logical_ccx": 16,
+          "logical_depth": 54,
+          "logical_mcx": 24,
+          "logical_operations": {
+            "ccx": 16,
+            "cx": 12,
+            "h": 5,
+            "mcx": 24,
+            "measure": 8,
+            "x": 2
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.11328125,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 0,
+          "shots": 512,
+          "theoretical_success": 0.12500000000000003,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 899,
+          "width": 5,
+          "rounds": 1,
+          "wrong_low": 0,
+          "success": 407,
+          "sample_pairs": [
+            {
+              "bits": "0111 0110",
+              "p": 13,
+              "q": 15,
+              "count": 5
+            },
+            {
+              "bits": "1100 1101",
+              "p": 27,
+              "q": 25,
+              "count": 6
+            },
+            {
+              "bits": "0011 0010",
+              "p": 5,
+              "q": 7,
+              "count": 9
+            },
+            {
+              "bits": "0000 0001",
+              "p": 3,
+              "q": 1,
+              "count": 13
+            },
+            {
+              "bits": "1101 1100",
+              "p": 25,
+              "q": 27,
+              "count": 9
+            },
+            {
+              "bits": "1111 1110",
+              "p": 29,
+              "q": 31,
+              "count": 206
+            },
+            {
+              "bits": "1011 1010",
+              "p": 21,
+              "q": 23,
+              "count": 8
+            },
+            {
+              "bits": "0001 0000",
+              "p": 1,
+              "q": 3,
+              "count": 7
+            },
+            {
+              "bits": "0010 0011",
+              "p": 7,
+              "q": 5,
+              "count": 9
+            },
+            {
+              "bits": "0101 0100",
+              "p": 9,
+              "q": 11,
+              "count": 7
+            },
+            {
+              "bits": "0100 0101",
+              "p": 11,
+              "q": 9,
+              "count": 4
+            },
+            {
+              "bits": "1001 1000",
+              "p": 17,
+              "q": 19,
+              "count": 11
+            }
+          ]
+        },
+        {
+          "N": 899,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            29,
+            31
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 407,
+          "exact_factor_pairs": {
+            "29x31": 206,
+            "31x29": 201
+          },
+          "logical_ccx": 70,
+          "logical_depth": 740,
+          "logical_mcx": 628,
+          "logical_operations": {
+            "ccx": 70,
+            "cx": 36,
+            "h": 13,
+            "mcx": 628,
+            "measure": 8,
+            "x": 26
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.794921875,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 1,
+          "shots": 512,
+          "theoretical_success": 0.7812500000000001,
+          "width": 5,
+          "zero_postselection": true
+        },
+        {
+          "event": "coherent_carry_debug",
+          "N": 899,
+          "width": 5,
+          "rounds": 2,
+          "wrong_low": 0,
+          "success": 488,
+          "sample_pairs": [
+            {
+              "bits": "1001 1000",
+              "p": 17,
+              "q": 19,
+              "count": 6
+            },
+            {
+              "bits": "0101 0100",
+              "p": 9,
+              "q": 11,
+              "count": 1
+            },
+            {
+              "bits": "0010 0011",
+              "p": 7,
+              "q": 5,
+              "count": 3
+            },
+            {
+              "bits": "0001 0000",
+              "p": 1,
+              "q": 3,
+              "count": 3
+            },
+            {
+              "bits": "1011 1010",
+              "p": 21,
+              "q": 23,
+              "count": 1
+            },
+            {
+              "bits": "1101 1100",
+              "p": 25,
+              "q": 27,
+              "count": 2
+            },
+            {
+              "bits": "0000 0001",
+              "p": 3,
+              "q": 1,
+              "count": 3
+            },
+            {
+              "bits": "0110 0111",
+              "p": 15,
+              "q": 13,
+              "count": 1
+            },
+            {
+              "bits": "0011 0010",
+              "p": 5,
+              "q": 7,
+              "count": 2
+            },
+            {
+              "bits": "0111 0110",
+              "p": 13,
+              "q": 15,
+              "count": 1
+            },
+            {
+              "bits": "1100 1101",
+              "p": 27,
+              "q": 25,
+              "count": 1
+            },
+            {
+              "bits": "1110 1111",
+              "p": 31,
+              "q": 29,
+              "count": 242
+            }
+          ]
+        },
+        {
+          "N": 899,
+          "candidates": 16,
+          "carry_scratch_reset_coherently": true,
+          "complete_product_checked": true,
+          "correct_p": [
+            29,
+            31
+          ],
+          "event": "coherent_carry_factor_readout",
+          "exact_factor_candidates": 2,
+          "exact_factor_hits": 488,
+          "exact_factor_pairs": {
+            "29x31": 246,
+            "31x29": 242
+          },
+          "logical_ccx": 124,
+          "logical_depth": 1426,
+          "logical_mcx": 1232,
+          "logical_operations": {
+            "ccx": 124,
+            "cx": 60,
+            "h": 21,
+            "mcx": 1232,
+            "measure": 8,
+            "x": 50
+          },
+          "logical_qubits": 15,
+          "low_product_coherently_fixed": true,
+          "observed_success": 0.953125,
+          "one_final_readout": true,
+          "quantum_speedup_claimed": false,
+          "rounds": 2,
+          "shots": 512,
+          "theoretical_success": 0.9453124999999999,
+          "width": 5,
+          "zero_postselection": true
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}
