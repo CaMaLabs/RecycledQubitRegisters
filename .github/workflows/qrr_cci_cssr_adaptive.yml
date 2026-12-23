@@ -1,0 +1,22 @@
+name: CCI CSSR adaptive scaling
+on:
+  push:
+    branches: [experiment/cci-cssr-adaptive]
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy sympy qiskit
+      - run: |
+          set -o pipefail
+          OPENBLAS_NUM_THREADS=1 python -u hardware/qrr_cci_cssr_adaptive.py | tee results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cssr-adaptive-results
+          path: results.jsonl
