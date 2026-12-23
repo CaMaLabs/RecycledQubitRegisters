@@ -1,0 +1,22 @@
+name: CCI incremental carry retention
+on:
+  push:
+    branches: [experiment/cci-incremental-retention]
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy qiskit
+      - run: |
+          set -o pipefail
+          OPENBLAS_NUM_THREADS=1 python -u hardware/qrr_cci_incremental_retention.py | tee results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: incremental-retention
+          path: results.jsonl
