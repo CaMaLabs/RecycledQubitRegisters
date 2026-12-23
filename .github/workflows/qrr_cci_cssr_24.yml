@@ -1,0 +1,26 @@
+name: CCI CSSR 22-24 scaling
+on:
+  push:
+    branches: [experiment/cci-cssr-24]
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [22, 24]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy sympy qiskit
+      - run: |
+          set -o pipefail
+          WIDTH=${{ matrix.width }} OPENBLAS_NUM_THREADS=1 python -u hardware/qrr_cci_cssr_24.py | tee results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cssr-results-${{ matrix.width }}
+          path: results.jsonl
