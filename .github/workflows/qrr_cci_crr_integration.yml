@@ -1,0 +1,19 @@
+name: CCI CRR integration
+on:
+  push:
+    branches: [experiment/cci-crr-integration]
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [20, 24, 28, 32]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy sympy qiskit
+      - run: WIDTH=${{ matrix.width }} OPENBLAS_NUM_THREADS=1 python -u hardware/qrr_cci_crr_integration.py
