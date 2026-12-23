@@ -1,0 +1,28 @@
+name: CCI 24 bit transfer
+on:
+  push:
+    branches: [experiment/cci-24bit]
+    paths: ['hardware/qrr_cci_24bit.py', '.github/workflows/qrr_cci_24bit.yml']
+  workflow_dispatch:
+jobs:
+  scaling:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [20, 22, 24]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy
+      - shell: bash
+        run: |
+          set -o pipefail
+          OPENBLAS_NUM_THREADS=1 python hardware/qrr_cci_24bit.py ${{ matrix.width }} | tee result.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cci-width-${{ matrix.width }}
+          path: result.jsonl
