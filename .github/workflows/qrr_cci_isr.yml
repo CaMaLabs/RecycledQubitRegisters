@@ -1,0 +1,26 @@
+name: CCI ISR first-shot feasibility
+on:
+  push:
+    branches: [experiment/cci-inverse-square-root]
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [8, 12, 16, 20, 24, 32]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install sympy
+      - run: |
+          set -o pipefail
+          WIDTH=${{ matrix.width }} python -u hardware/qrr_cci_isr.py | tee results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isr-${{ matrix.width }}
+          path: results.jsonl
