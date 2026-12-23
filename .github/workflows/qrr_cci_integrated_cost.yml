@@ -1,0 +1,24 @@
+name: CCI integrated resource accounting
+on:
+  push:
+    branches: [experiment/cci-integrated-cost]
+    paths: ['hardware/qrr_cci_integrated_cost.py', '.github/workflows/qrr_cci_integrated_cost.yml']
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy qiskit
+      - shell: bash
+        run: |
+          set -o pipefail
+          python hardware/qrr_cci_integrated_cost.py | tee results.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: progressive-results
+          path: results.jsonl
