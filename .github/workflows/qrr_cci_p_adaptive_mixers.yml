@@ -1,0 +1,15 @@
+name: CCI-P adaptive mixers
+on:
+  push:
+    branches: [experiment/cci-p-adaptive-mixers]
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy sympy
+      - run: python -u hardware/qrr_cci_p_adaptive_mixers.py
