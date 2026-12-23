@@ -23,7 +23,7 @@ def instance(w,N,e,mode):
  return r,good,edges,len(seen)/len(idx)
 def evaluate(inst,x):
  r,g,edges,bound=inst;a=np.ones(len(r),complex)/np.sqrt(len(r))
- h=np.array([int(v).bit_count() for v in r])
+ h=np.array([abs(int(v)).bit_count() for v in r])
  for gamma,beta in np.reshape(x,(-1,2)):
   a*=np.exp(-1j*gamma*h)
   for i,j in edges:
@@ -31,7 +31,14 @@ def evaluate(inst,x):
  return float(np.sum(abs(a[g])**2))
 for w in (8,10,12,14):
  rng=np.random.default_rng(91273+w);pr=np.array(list(primerange(1<<(w-1),1<<w)));rng.shuffle(pr)
- ns=[int(pr[2*i])*int(pr[2*i+1]) for i in range(16)]
+ from itertools import combinations
+ train_pool=pr[:len(pr)//2];test_pool=pr[len(pr)//2:]
+ def products(pool,count):
+  pairs=list(combinations(map(int,pool),2))
+  return [pairs[i][0]*pairs[i][1] for i in rng.choice(len(pairs),count,replace=False)]
+ ns=products(train_pool,4)+products(test_pool,12)
+ assert not set(train_pool)&set(test_pool)
+ assert len(set(ns))==16
  for e in (2,4,6):
   for mode in ('single','overlap'):
    ins=[instance(w,N,e,mode) for N in ns];tr=ins[:4];te=ins[4:]
