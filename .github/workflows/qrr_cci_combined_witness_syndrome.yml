@@ -1,0 +1,34 @@
+name: CCI combined witness syndrome Fez (Open Plan)
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/qrr_cci_combined_witness_syndrome.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -o pipefail
+          python -u hardware/qrr_cci_combined_witness_syndrome.py | tee combined-witness-hardware.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-witness-fez-receipt
+          path: |
+            results/real_qpu/cci_combined_witness_syndrome/
+            combined-witness-hardware.jsonl
