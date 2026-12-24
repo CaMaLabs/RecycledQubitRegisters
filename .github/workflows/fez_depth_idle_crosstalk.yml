@@ -1,0 +1,36 @@
+name: Fez depth idle concurrency (Open Plan)
+on:
+  push:
+    branches: [experiment/fez-depth-idle-crosstalk]
+    paths:
+      - '.github/workflows/fez_depth_idle_crosstalk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0"
+      - name: One guarded fixed-edge physical survey
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -euo pipefail
+          python -u hardware/fez_depth_idle_crosstalk.py | tee depth-survey.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fez-depth-idle-crosstalk
+          path: |
+            results/real_qpu/fez_depth_idle_crosstalk/
+            depth-survey.jsonl
