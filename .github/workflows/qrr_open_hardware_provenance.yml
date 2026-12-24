@@ -1,0 +1,39 @@
+name: QRR Open Plan hardware provenance
+on:
+  push:
+    branches: [experiment/qrr-open-hardware-provenance]
+    paths:
+      - '.github/workflows/qrr_open_hardware_provenance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Execute one strict open-only batch
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_open_hardware_provenance.py | tee hardware-provenance.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qrr-open-hardware-provenance
+          path: |
+            results/real_qpu/qrr_open_hardware_provenance/
+            hardware-provenance.jsonl
