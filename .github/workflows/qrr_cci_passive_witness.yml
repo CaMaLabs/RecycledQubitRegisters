@@ -2,7 +2,7 @@ name: CCI passive witness and active syndrome
 on:
   push:
     branches: [experiment/cci-passive-noise-witness]
-    paths: ['hardware/qrr_cci_passive_witness_model.py', '.github/workflows/qrr_cci_passive_witness.yml']
+    paths: ['hardware/qrr_cci_passive_witness_model.py', 'hardware/qrr_cci_local_phase_witness.py', '.github/workflows/qrr_cci_passive_witness.yml']
   workflow_dispatch:
 jobs:
   benchmark:
@@ -19,7 +19,11 @@ jobs:
           set -o pipefail
           python -u hardware/qrr_cci_passive_witness_model.py | tee results.jsonl
           test "$(wc -l < results.jsonl)" -eq 12
+          python -u hardware/qrr_cci_local_phase_witness.py | tee local-phase.jsonl
+          test "$(wc -l < local-phase.jsonl)" -eq 16
       - uses: actions/upload-artifact@v4
         with:
           name: passive-witness-results
-          path: results.jsonl
+          path: |
+            results.jsonl
+            local-phase.jsonl
