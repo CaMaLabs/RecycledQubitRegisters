@@ -1,0 +1,64 @@
+name: GSC forward arithmetic hardware witness (Open Plan)
+on:
+  push:
+    branches: [experiment/gsc-forward-hardware]
+    paths:
+      - '.github/workflows/qrr_gsc_forward_hardware.yml'
+permissions:
+  contents: write
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm preceding hardware batch closed before any new submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin experiment/cci-hardware-dd-provenance
+          git show FETCH_HEAD:results/real_qpu/cci_dd_provenance/receipt.json > previous-dd-receipt.json
+          python - <<'PY'
+          import json
+          d=json.load(open('previous-dd-receipt.json'))
+          assert d['status']=='MEASURED_MATCHED_REAL_QPU', 'Prior QPU jobs not both resolved; stop.'
+          assert len(d['jobs'])==2 and all(j['status']=='MEASURED_REAL_QPU' for j in d['jobs'])
+          print('Both prior DD jobs resolved.')
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Execute guarded forward arithmetic witness
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_gsc_forward_hardware.py | tee gsc-forward.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gsc-forward-hardware-provenance
+          path: |
+            previous-dd-receipt.json
+            results/real_qpu/gsc_forward/
+            gsc-forward.jsonl
+      - name: Archive calibration and measurement receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d results/real_qpu/gsc_forward ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -f results/real_qpu/gsc_forward/*.json
+            if ! git diff --cached --quiet; then
+              git commit -m "results: archive GSC forward physical measurement and calibration"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
+          fi
