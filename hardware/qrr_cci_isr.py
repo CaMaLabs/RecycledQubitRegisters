@@ -39,5 +39,27 @@ def run(w,mode):
    # Classical sieve setup cost is explicit; quantum uniform preparation over
    # allowed residues and unequal-length progressions is NOT yet implemented.
    print(json.dumps(dict(width=w,mode=mode,trial=trial,modulus=m,domain=hi+1,support=size,residue_count=len(allowed),initial=prob,one_round=amplify(prob,1),uniform_initial=1/(hi+1),uniform_one=amplify(1/(hi+1),1),sieve_setup_iterations=m,ideal_state_preparation=True)),flush=True)
+
+# Independent finite-domain checks: arbitrary synthetic odd constants, both
+# passing and failing predicates, and windows spanning partial modular periods.
+def audit_modular_constraints():
+    cases=0
+    for N in (3, 11, 21, 35, 55, 77, 101):
+        for m in (1, 4, 16, 32, 64):
+            allowed=residues(N,m)
+            for lo,hi in ((0,0),(0,17),(3,33),(5,129)):
+                # Direct existential square witness, independent of the set
+                # construction and periodic interval formula used above.
+                direct=[d for d in range(lo,hi+1)
+                        if any((x*x-N-d*d)%m==0 for x in range(m))]
+                predicted=[d for d in range(lo,hi+1) if d%m in allowed]
+                assert direct==predicted
+                assert count(lo,hi,m,allowed)==len(direct)
+                cases+=1
+    print(json.dumps(dict(audit='modular_constraint_count',cases=cases,
+        passed=True,quantum_preparation_verified=False)),flush=True)
+
+audit_modular_constraints()
+
 w=int(os.environ.get('WIDTH','16'))
 for mode in ('close','random','wide'):run(w,mode)
