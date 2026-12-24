@@ -415,3 +415,45 @@ def cci_gsc_toy_oracle(w,N,block):
 if __name__=='__main__':
     for w,N,b in [(4,143,2),(5,209,4),(8,59989,8)]:
         cci_gsc_toy_oracle(w,N,b)
+
+
+# Toy CCI diagnostic: measure a live carry nonselectively at each boundary
+# checkpoint. No new factoring algorithm; test existing oracle's coherence.
+def cci_carry_control(w,N,block):
+    M=1<<w
+    labels=[(p,N*pow(p,-1,M)%M) for p in range(1,M,2)]
+    keys=[p|(q<<w) for p,q in labels]
+    g,pos,n=product_program(w,block)
+    link=2*w+2*w+(w+1)*2*w
+    checkpoints=[i for i,t in enumerate(g) if t[-1]==link]
+    histories=[[] for _ in checkpoints]
+    raw=compile_gates(g)
+    for x in keys:
+        y=x;j=0
+        for i,(mask,target) in enumerate(raw):
+            if y&mask==mask:y^=target
+            if j<len(checkpoints) and i==checkpoints[j]:
+                histories[j].append((y>>link)&1);j+=1
+        assert apply(raw[::-1],y)==x
+    marked=[p*q==N for p,q in labels]
+    a=1/math.sqrt(len(keys))
+    phases=[-a if m else a for m in marked]
+    def reflect_prob(v):
+        mean=sum(v)/len(v)
+        return sum((2*mean-x)**2 for x,m in zip(v,marked) if m)
+    base=reflect_prob(phases)
+    for i,history in zip(checkpoints,histories):
+        groups=[[v if bit==outcome else 0. for v,bit in zip(phases,history)]
+                for outcome in (0,1)]
+        probs=[sum(v*v for v in group) for group in groups]
+        fidelity=sum(p*p for p in probs)
+        measured=sum(reflect_prob(group) for group in groups)
+        assert abs(sum(probs)-1)<1e-12 and -1e-12<=measured<=1+1e-12
+        print(json.dumps(dict(audit='CCI_GSC_carry_control',N=N,width=w,block=block,
+            checkpoint=i,outcome_probabilities=probs,phase_state_fidelity=fidelity,
+            coherent_ideal_round=base,measured_ideal_round=measured,
+            no_postselection=True,reflection_modeled=True)),flush=True)
+
+if __name__=='__main__':
+    for w,N,b in [(4,143,2),(5,209,4),(8,59989,8)]:
+        cci_carry_control(w,N,b)
