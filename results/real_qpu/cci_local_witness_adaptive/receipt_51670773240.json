@@ -1,0 +1,6620 @@
+{
+  "experiment": "CCI_T_local_witness_adaptive_phase",
+  "research_lead": "Chase Lunsford / CaMaLabs",
+  "utc": "2026-12-24T21:33:29.860653+00:00",
+  "git_sha": "35e9dd9978d40c34327946aa539684292e884678",
+  "workflow_run": "51670773240",
+  "status": "MEASURED_REAL_QPU",
+  "paid_runtime_authorized": false,
+  "max_jobs": 2,
+  "max_execution_time_seconds_per_job": 30,
+  "shots_per_circuit": 192,
+  "simulator_fallback": false,
+  "no_postselection": true,
+  "no_intentional_witness_entanglement": true,
+  "scope": "independent phase training and heldout X-memory validation; factoring gated separately",
+  "backend": "ibm_fez",
+  "verified_plan": "open",
+  "physical_layouts": {
+    "pinned": [
+      136,
+      142,
+      144,
+      143,
+      123
+    ],
+    "cci_t": [
+      20,
+      22,
+      36,
+      21,
+      23
+    ]
+  },
+  "train_calibration": {
+    "backend": "ibm_fez",
+    "captured_at_utc": "2026-12-24T21:33:33.490284+00:00",
+    "calibration_timestamp": "2026-12-24 21:16:39+00:00",
+    "snapshot": "calibration_train.json",
+    "calibration_sha256": "e6e2bb31b0bb41da46daa22bb76319e74bfb798891dc5eed4aa59aa2bc7cb2fa",
+    "empirical_reference": "results/real_qpu/calibration/fez_empirical_2026-12-24Z.json",
+    "empirical_reference_sha256": "060e5eb21b4fc5f60e3fab8fb2ec03f3a667703f72fec4bab19dc57826f02ac7"
+  },
+  "train_preflight": [
+    {
+      "name": "train_pinned_1_1248_0_X",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_0_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_1_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_0_Y",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_1_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_0_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_0_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_0_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_0_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_1_Y",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_0_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_1_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_0_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_1_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_pinned_1_1248_0_Y",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_1_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_1_1248_1_Y",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_1_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_1_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_0_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_1_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_0_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_0_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_1_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_1_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_1_X",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_1_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_1_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_0_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_0_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_pinned_1_1248_1_X",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_0_X",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    }
+  ],
+  "circuit_sha256": {
+    "train_pinned_1_1248_1_X_native.qpy": "843048029c5c658da204d26bceeb67371746dedd02ef7b68f40c3be6ee653740",
+    "train_pinned_0_0_1_Y_native.qpy": "96692e2affe6ed98a3b36cc6955ecc6ae583cc79032503f89f6138ed483763a0",
+    "train_cci_t_0_1248_0_X_logical.qpy": "f2c8a68bc396f9bd0d44aa7537dbf9caed67fe10c5c229b2b0317f9bcb260ace",
+    "validate_pinned_0_1_mean_native.qpy": "81e678a0320b09e66ae0121dbde484586a4c11a199a5913f74e42570755e21b2",
+    "train_cci_t_0_1248_0_Y_native.qpy": "709b1f0c937c8c1ffc8b53f43167855a6a0f6054f90b1a5dee6714fc02a66ed7",
+    "validate_cci_t_1_0_reversed_native.qpy": "312d93ddf5b33ac0f8f0a3ebf99c59cb7901cebfacf86db9cfb37d00eba633d1",
+    "validate_cci_t_0_0_local_native.qpy": "226bc87b0285e5f54ffcbe621b28382ec595ded18d54207ccbb725e13ba49a94",
+    "train_pinned_1_1248_1_Y_logical.qpy": "a8db0e5f4bbf2b6f797d7dc04778b0b1222c83f453a2bac48e2c221a81f0f6b3",
+    "train_cci_t_1_1248_1_X_native.qpy": "1726a330e5168990022ed23a234ab9f907bf4e8c8e0cf1179b61f09c5baedffe",
+    "validate_pinned_1_0_reversed_logical.qpy": "d2bdb5a9e18a7118cd2bc3ed9ce8c2ae8978ee06df9817777292b09ec4226bec",
+    "validate_pinned_0_1_identity_logical.qpy": "2f8b9f77bdc3a7891f1b0f3b5141a3241f1db7906f5184ec2877cfa284ac3d16",
+    "validate_pinned_1_0_local_logical.qpy": "9ce88e777bab39ca11bfba9d5a3d84479d70fdc8c7f1e27178b2ce7110502243",
+    "validate_pinned_0_1_local_logical.qpy": "a7a005ef2a908f12eb58095d6d8f881fb349285378f2360f391e3239f9e7f074",
+    "train_pinned_0_1248_1_X_logical.qpy": "707d1bd6168ba81af58937b01a9428fb63f1824133501862709f8e337271bef3",
+    "validate_pinned_1_1_identity_logical.qpy": "a141dac5d733ef2c0f86d0c1a52873bf29e1efd956661339c9c51087aa035f82",
+    "train_pinned_0_624_1_Y_native.qpy": "fea21bf3caf3d68173d175a5f91928c37d6a0b180180c06f809f5e258ed62b96",
+    "validate_cci_t_0_0_identity_native.qpy": "8e76ea17b44865aefd97245e44dce158b8ceead53f08c54e0c9f1e7e479d9d70",
+    "train_pinned_0_0_1_X_logical.qpy": "718a935760bb5371ef87d52cb34c5843055a47a94779294514e7762bb4e0ddb8",
+    "validate_pinned_0_1_fixed_native.qpy": "419164d75aca6f4c1bc8af55b02ad9981865a5e47510b038054521721d8fc7c5",
+    "train_cci_t_1_1248_0_X_logical.qpy": "48d02fa531a3c91ca7b25910c95dc7d43c7cf379b3e32ebac79fbcd383f7ba77",
+    "train_cci_t_0_624_1_X_native.qpy": "41deefb634b0816ec37f4cf886e76e5873ca19a993cca725dd79e4890d79a65a",
+    "validate_cci_t_1_0_fixed_native.qpy": "c265f7b9612fd58ce463de6a8ef18a73f6a5283ff3fa0b3557865ab1c60d91cd",
+    "train_cci_t_1_1248_1_Y_native.qpy": "552244f0ca0830bf4c984b8a87f964993930e5cd13902b6d8fd65552811f0a2f",
+    "train_pinned_0_0_1_Y_logical.qpy": "7d0b131f8b8f29d21d356d58f15c98077f2316410c0feb57863b0cae103f6bf3",
+    "train_cci_t_0_0_0_Y_native.qpy": "fca5bce2c9276617ee2d5f9146bdc2a4dedf437890b6db5089e396fcecbc4b1b",
+    "train_cci_t_0_0_0_Y_logical.qpy": "c697463ac901759a4d7a561bf3a4595aec8b445aa373a69b6cf7d0aec7b36b40",
+    "train_pinned_0_624_0_Y_logical.qpy": "4a00bc4efbacb8914de96c8d2827f4ec48e17bd35ffb43e3e45225e7d3dbf328",
+    "validate_pinned_0_0_reversed_logical.qpy": "bfd22c787438ee7231da727ca04f9ac5e20154c2153ec55f32c9894b0da4ac90",
+    "validate_cci_t_1_0_mean_logical.qpy": "7da028e042673aad0b1d1a82fe5d3b814a4c1268c1a18c1e5e372533906180d0",
+    "validate_cci_t_0_1_reversed_native.qpy": "99f03686f071f333cad91cca4eaec488a76dc6c78ef8fa76aff928f20475aa09",
+    "validate_cci_t_0_0_fixed_native.qpy": "264d8adc2aacc1a7c78e29395605429a9c262c66086dad1a75879c3f3aff79b1",
+    "validate_pinned_1_1_reversed_native.qpy": "02459b70d6d6a76002a2a18a0ca03f3f8b17a82d3da1b62f32ebd88704f52b2e",
+    "validate_pinned_1_1_reversed_logical.qpy": "4f73dad2fd780d34efc3c2ca73ae8581f06bc9ba7ac7541a414ae7c6f0ea25e1",
+    "validate_cci_t_1_1_identity_native.qpy": "43f89760798b8bfab2034d0fff202f8e559a15db932a7c9683f0c3ea01ad9dd9",
+    "validate_pinned_0_0_identity_logical.qpy": "babc9b312c4f3a69f6a8647c02455d7966113b343c6da5abc8565ae48908509c",
+    "validate_pinned_0_1_mean_logical.qpy": "d37f0291e0c054a691af71f9ed9aad3523d28d9c4ca2540800a659f83e4b50cb",
+    "validate_pinned_1_0_identity_native.qpy": "044aa64cf478b58c2dd127cf33642bf460ce7b86d50d22bf1ef213d9ddbeef21",
+    "train_cci_t_0_624_1_Y_native.qpy": "d8fe65ef6d9fa67e1bfe08825daa4925b5ff581f484f5d2f8108df5f199de8ad",
+    "train_cci_t_1_1248_0_Y_native.qpy": "1ffe0e10594976aebac2f46bbdddd1108d52cffb20d8f2d92917385f93e50db2",
+    "validate_pinned_1_1_fixed_native.qpy": "7a68b2709e492c0ad317dbcd7eeb83786577b1e3c033c3e4e5f4089c34fa87cb",
+    "validate_cci_t_0_0_local_logical.qpy": "96ec46de1416845414654d142cac8efd023b7d704bda9dca331117172451a24f",
+    "validate_cci_t_1_1_local_native.qpy": "5210cad3f79cb8b7bd4eebcdb0bd5c8059aed7cf5ec7487ac682617a50ca1391",
+    "train_cci_t_0_624_0_X_logical.qpy": "78f9fc92d22293ca38daf6ccaff8f98a4c0cd721b283329e11641a0d63b796ac",
+    "train_cci_t_0_0_1_X_native.qpy": "4c4a6f92d22e96c8cd66d330825a0189f3fe8e9fdd95f569f0fd543b3e11f1f7",
+    "train_pinned_0_624_0_X_native.qpy": "64fd57603d9403cfbacf74b033f027d8d795cebdb93a3e677e4c5e52e1a4f7af",
+    "train_cci_t_0_0_0_X_native.qpy": "6207c583caf456f6df678833f6589fbebe29d1b0c01dc5f94bb84294d4c05328",
+    "validate_pinned_0_1_reversed_logical.qpy": "77151ed0a7e01b1654e2a5b219a6ce7b472144461bfee0cdaece5364dfc1b3fb",
+    "validate_cci_t_0_1_fixed_logical.qpy": "256ad77764f618d4c2ab8503817326a1df3a2916fc6d2b91fa13caea6e07697b",
+    "validate_cci_t_1_1_fixed_native.qpy": "27a7d3f76f29ce0a3614e79487493381d63483d11826ea2b3a4a146a0a26dc26",
+    "train_cci_t_0_0_1_Y_logical.qpy": "2920bb2d29a284fceb4b5ad17d425b52502ce23db2e4cf2ac30f944d17d1dbe4",
+    "validate_cci_t_0_1_fixed_native.qpy": "6f0c751c21567ea31e17b79a92c116cbeb9eab4f2afd326c272112a166ce0761",
+    "train_cci_t_0_0_1_X_logical.qpy": "531cb22174004c5bae5ca615cfc48304839912b694a54127dcc571ff2cc48892",
+    "train_pinned_0_1248_0_Y_native.qpy": "52ba0a4150768e3b6de384a012247cfa05a9282be93cef520a411e564f03878e",
+    "validate_pinned_0_0_local_native.qpy": "38010113d7d95080b80ccb291674c764bb365b1b7b1821e0a491d2f16fd43ec2",
+    "validate_cci_t_0_0_reversed_native.qpy": "60c5a22614d532d9866a244960ea5d7c0e204eba41703f26dfe06f8a67fa6763",
+    "validate_pinned_1_1_identity_native.qpy": "69d2c13e4d1f83422aa82316a1120d438e6f615d5c32ccacb3be11660d51c58e",
+    "train_pinned_1_1248_0_X_native.qpy": "43b8b5e4de19eab8e0baed0addc0b6db673c2f2f657fbcb09de20db59f16edba",
+    "validate_pinned_0_1_local_native.qpy": "e1a30cf239a2b82ab0a15eff80032b227797b9d987fd164da9bde247f99bba80",
+    "validate_cci_t_0_0_mean_logical.qpy": "ac8dce34e61678575d5c0fab8c21fdef0855611f9514a9536eabe8b675cd91cd",
+    "train_pinned_1_1248_1_X_logical.qpy": "4cf1fad9a92a9f4501d39b08c018bacc5ae9cb87ff5b7c5de6b67bb1ef8a6281",
+    "train_pinned_0_0_1_X_native.qpy": "8c1d1508ee04b9ebe960e48ec7c1a67b0fff3cd7b1d51a9b471507cc5157c54e",
+    "validate_pinned_0_0_mean_native.qpy": "469c49bc049db995935c6f3e7c8a52efd6b1eb47a3f9a5489d897a305602597a",
+    "validate_cci_t_1_1_mean_logical.qpy": "83038bad13eabd553097ba65960fcf82e2ba8b38a74dc71908a10b7eb6a916aa",
+    "validate_pinned_0_0_identity_native.qpy": "34c761bd4cf49cad6c12ce10205ac89493e01365bd559203cab728cba549cd53",
+    "train_cci_t_0_1248_0_X_native.qpy": "bd09d9300759941d6b4c4d32f86191e34b23016e7d7ac7bb52f802607835101a",
+    "train_pinned_0_0_0_Y_native.qpy": "8114127199c2614408da2735deba5c74f799199c9e2dcd3298f2d525fe391917",
+    "validate_cci_t_1_0_identity_native.qpy": "c52fc325829d34f283aab2dcff79746f4efcbfd34cff0b2e5d055766b2f646c8",
+    "validate_cci_t_1_1_mean_native.qpy": "6792b154d2c839b3fbd479e1df30bef929ebd5cb37fde7fd3ea2a181735ec877",
+    "validate_cci_t_1_1_local_logical.qpy": "7e55c27f3187a3c43d0d3339c77b39b92a68e1ea0e6df6aa9ab4ca04b5f77477",
+    "validate_pinned_0_1_fixed_logical.qpy": "94e777da37f9c3b77007fbc40a5c90e1acd044b42e861471e09fc107e55db43f",
+    "validate_cci_t_0_1_mean_native.qpy": "80ee93a254c3505ff5632fc503e440d521bd90dd825e0f7f576c6a561ad0b718",
+    "train_pinned_0_624_0_X_logical.qpy": "69384e77301c03a1d39a0d35f715e79bcf5c4d4dc5c456275ad62364380b0453",
+    "train_cci_t_0_0_0_X_logical.qpy": "7462ccaea3727a3bd008d417a685dfc6bf1bdad5997056ede153f4bd4c3cb2b8",
+    "train_cci_t_0_624_0_Y_logical.qpy": "7583c8575475f0ae1e6f40a33cafb191a92abea95ef5376f4dcee5478c4c0f40",
+    "validate_pinned_0_0_reversed_native.qpy": "a9dc78951605bb35ac5c0d174ad7630536c5228851666c37e1743bbc5881f7e6",
+    "train_cci_t_0_624_0_X_native.qpy": "e1a605dcad22800bfcd2f17539f94be8f6c035dbe2b80bb00468cc4d3f566dca",
+    "train_pinned_0_1248_1_Y_native.qpy": "a83083ff2345157676b98b45fe6dab3df79c9f963caafe05a358dcd956847cd7",
+    "train_pinned_0_624_0_Y_native.qpy": "96650b9217020fd57d7db31463d876d4a39872a6f9a29763413d0b7e48c9cc60",
+    "train_cci_t_1_1248_1_X_logical.qpy": "cd104a2d650b7f9e45a8bb6050baac18d95095a0967d7b31d5c18132356c09ef",
+    "validate_pinned_1_0_local_native.qpy": "8b82c7e6fa283c20974cb37af900b60f9b5e49eaf673df3747a54ab7284f0f53",
+    "train_pinned_0_0_0_X_logical.qpy": "bb298febf69ccd0ed860a11dd8803c38aed480e3d25a633f2f373ec52f740b3e",
+    "validate_pinned_1_0_mean_logical.qpy": "e3d56043606ae08885d748ac12cffbed6816494702cd942f451ae95eca404521",
+    "train_cci_t_0_1248_1_Y_native.qpy": "844fe24b87a558507b81aac6350fe139f20365dc1190d5b178de3893609fb5ce",
+    "train_pinned_0_0_0_X_native.qpy": "925a529f388b5fac96995c4a7b3b333fdb5e0ec7e4b364aa8b0969ac09b0479b",
+    "train_pinned_1_1248_0_Y_logical.qpy": "892bdac1f0775694fab559c2aeb910764b9acf96a0339d294723adf79f5445bd",
+    "validate_pinned_1_0_identity_logical.qpy": "831b4fcf84bd57067603872a32cac51bd4760404c0120e4e72d51f3efa7431c9",
+    "validate_cci_t_1_1_identity_logical.qpy": "2654949d431eb760c27ab0e54a02e1fc415293b64e9fd25acf68a7e816298826",
+    "train_pinned_0_624_1_X_native.qpy": "65364b05eb6f3e1ce036044d2ed928884f8f220c8a7735b9b7e5e5f77c229739",
+    "validate_cci_t_0_1_identity_logical.qpy": "dc40dedc10dba9f0cd42ce77f149c9b87738e4a6fb94b83ddb8e9ce19a1090a1",
+    "validate_pinned_1_0_reversed_native.qpy": "8df48799bffe3ae17eebb182badd447a1cdea036054f650a1b3efc026e07dc7f",
+    "validate_cci_t_1_1_fixed_logical.qpy": "4827850d5e7e6c71f585e28ce13083425e162f41a6b52c8db785b17e24e0f9b5",
+    "validate_cci_t_1_0_local_logical.qpy": "b1fcec1924dd5f41145052d8a45eda36627d17ec2cde7ea91d12962d2d02a795",
+    "validate_cci_t_1_0_fixed_logical.qpy": "41f9acaef34482721da10749fac885100664fa3ed7d7265e4e19d2dbffd2d581",
+    "validate_cci_t_1_0_mean_native.qpy": "ead7a8cf083a855340b4c7a8a843fe0e27838c26cebcd7d710ea04e0f009456d",
+    "validate_cci_t_1_1_reversed_native.qpy": "c002dc049a03c4decfb057c1ac0a4566f78131835b901a864cb18e9992652198",
+    "train_cci_t_0_624_1_X_logical.qpy": "2239a78fd30ec5785bfcbaddd819cd5368f509a6550bc0e02619d35b2365af63",
+    "validate_cci_t_0_1_local_logical.qpy": "d03c94ceca4e27eda4226f9a0bc4dd26aef53693e7df6bddbe22cebadb5586a0",
+    "validate_cci_t_1_0_local_native.qpy": "5000f275488d9c6d9a43fbd0c8e69e44f3b476c40c24f18d74b2cff3a615209a",
+    "validate_cci_t_0_0_identity_logical.qpy": "d5a1495c74947d063467870354f3c0fe684b83a2c91a5b6099cabda58c288d4f",
+    "validate_cci_t_1_0_identity_logical.qpy": "3d95ab1e6fcd36baea6c231a1dfb41086abee1776a4d345bdb52bec88c7f0c3e",
+    "train_cci_t_0_1248_1_X_logical.qpy": "ba02c39fe6b429fdd1860a0a11e0145ce806dcbeee50e01fa7032ebea2ae093a",
+    "train_pinned_0_1248_1_X_native.qpy": "127d5f9a3277f7be33ca5fd63bdc9f66a281a44ab553f56a83fd336d29816585",
+    "validate_cci_t_0_1_identity_native.qpy": "eef8eb2d57942fc84ef86dad407d4b164e0d52955b33bad3d4d7c96a05c125d6",
+    "train_pinned_1_1248_1_Y_native.qpy": "abf48f43a3fb3d274765209bdf4b01154a399122ef0cba5f0ce370f8a7ec6143",
+    "validate_pinned_0_0_mean_logical.qpy": "fa104714558cf505238178793394467241f34b928c24e703e3866473a3ab2380",
+    "train_cci_t_0_624_1_Y_logical.qpy": "69cc5b5a9bf0331a11ae573d692ecaed480aed7dade83ef87b34baa83a7f31e2",
+    "train_pinned_0_1248_0_X_logical.qpy": "74cc8206a9c8aa3733d1d7cfaafbf2ae9c1a6558aa9ce2ed23b76e2395ab3d17",
+    "train_pinned_0_1248_0_Y_logical.qpy": "2628e46bfb8e9be0278ccfa06276108a075ab4350a3a9e1a8509ae067e3c533d",
+    "train_cci_t_0_1248_1_Y_logical.qpy": "f10deebd1f40f820a9b1f93b2a7567b838b1017c0cd5759209cbf8c5e9365bbb",
+    "validate_pinned_1_1_mean_logical.qpy": "956460673d51f127f28f7e12e00440f29eb43205f6edae74811785e164600286",
+    "train_cci_t_1_1248_0_X_native.qpy": "108d4512a5d093897a822dcc46ac2e16ab5850b77abfe2c3dbb3789ac48b232e",
+    "train_pinned_0_624_1_Y_logical.qpy": "00fb0d5a4c82362b01a0252c433d413748a426d5d4fd4b59fa209b277d461ef6",
+    "validate_pinned_1_1_local_logical.qpy": "6c959a71c81c09d4f7a08593c5f5a6e2f2de32434e738ce06b2b11590f0d9857",
+    "train_pinned_1_1248_0_X_logical.qpy": "392858d2c3913ddb152d012787a06a97a13409e3e3ddc9525d147c5850c7c96f",
+    "validate_cci_t_0_1_mean_logical.qpy": "f7b68d52c9d9fc1c0c4b7edeab3170749727588933b3cf5aec0bdae5b485aeca",
+    "validate_pinned_1_1_fixed_logical.qpy": "c365d98303ae952837d9b3994b0359eb2fa6827793839504df0ec307d700bebc",
+    "validate_pinned_1_1_local_native.qpy": "c9e8aba09b3fbdf4c6f5b110e80a8a67ebf2f37c98ad3b2540937dd36050d2a0",
+    "validate_cci_t_0_1_local_native.qpy": "ac72c87cb55863519ad45de31381e59f4a5258edf06330519b176de8e387653c",
+    "validate_cci_t_1_0_reversed_logical.qpy": "0591fdb86b52566a8867b9cc312892f6adf6929f212ce828e3fc63ee5f830239",
+    "train_pinned_0_1248_1_Y_logical.qpy": "ee16e7f101bbb17a13ce9b8f6ffd80b1d5c390b01a378fb659cb5d000dadf9e8",
+    "train_cci_t_0_1248_0_Y_logical.qpy": "6baa0da8b2a4444350053a54e63be31783c77ff9555905b05231c18690b7b80a",
+    "train_cci_t_1_1248_0_Y_logical.qpy": "a0311e4d9501a7f1b08680810611254c4ec10b7655818e89cdcac3d576f1a8fe",
+    "validate_cci_t_0_0_reversed_logical.qpy": "76b8aa79a0aeb9a10ee25d2670d8a572017a56adb9f49678fb20ffe7470a105d",
+    "train_pinned_1_1248_0_Y_native.qpy": "bf2c37d4da169c33e1a4e53fe7e2297069bff6ee13bc40448d9ae4de4a6c07f9",
+    "validate_pinned_0_1_reversed_native.qpy": "494add0e9b31de13e54336c4095ad96d18a97cb5a53312e07f0c55cb4a97b598",
+    "validate_cci_t_0_0_mean_native.qpy": "188f706b2a71813b2cf3f020c192bf4bc94ebb06ba5b325b7c3de75f2327c0e1",
+    "train_cci_t_0_0_1_Y_native.qpy": "0094d3b1b0529277265fa4c80735419d5bc94a5fe51cdaaa7b2aba87c798e1fe",
+    "train_pinned_0_1248_0_X_native.qpy": "45e5e66c3a79911a31b1659feb2de4cde718b252f61a18fd00eaa9adfa4e25e5",
+    "train_cci_t_1_1248_1_Y_logical.qpy": "ab62b08d26eb30ca87b032a2cca5165f12d9d889f6f258835857b8bb640c50c1",
+    "train_pinned_0_0_0_Y_logical.qpy": "716e443f89ce4e5e58e4a7f6da3d564755afb27dd1cdc5cd81e7da25d71b6355",
+    "validate_pinned_0_0_fixed_native.qpy": "e9c327e62fba3ea8a2221256deee0e815a918bad0271120327bbfd7b8350bcaf",
+    "validate_pinned_1_0_mean_native.qpy": "a90aa4bac903d9db7093cdcf4b95a9d6f8648b79ebe087e9390f3788347a773f",
+    "train_cci_t_0_1248_1_X_native.qpy": "617622ecd5b94130ff37af6a61760e84b201451900183077fbb796c5b1b53eb7",
+    "validate_pinned_0_0_fixed_logical.qpy": "a498833e4aa8b7663fcc7314a9159d62712e7f389c27d8592bb4824bc831ea5b",
+    "train_cci_t_0_624_0_Y_native.qpy": "c090797ac80cb44cb5ceed47f0fc7973db5f1bd22e64c34bc3ad0970de168c36",
+    "validate_pinned_1_0_fixed_native.qpy": "b30a01960673e729c9b82183d18c95b45b093848a1fdcaa973ee2e6451c9762f",
+    "validate_cci_t_0_1_reversed_logical.qpy": "36f5f30ae8dc3b8c4f5303bcf93a9e499bf54d13dc3261681bcaffa8b336b669",
+    "validate_pinned_0_0_local_logical.qpy": "fc6c12e0bec5ed026f01f165a8419845ec13dd87d71e40f1788dacfdb60d4914",
+    "validate_pinned_1_0_fixed_logical.qpy": "5258446a3e6f259715ef14aca6d29d8e027073355ef1a9c74d5495ade84a9094",
+    "validate_cci_t_0_0_fixed_logical.qpy": "1c76d02f43ada7cc012533be387333fc44b1538bde2cabb36a84993b526fb33a",
+    "train_pinned_0_624_1_X_logical.qpy": "37287293ba8680aae120545956cb1e3856634fd55b600e83958533267074dc0d",
+    "validate_pinned_0_1_identity_native.qpy": "f42aec0ff3ebae7ac3296fcdf58d15cf34224f6710c507ac6b861acc6cf60b3f",
+    "validate_pinned_1_1_mean_native.qpy": "854ab7063c5ffbf0be206e1851e2d891ca3a2e0eaeef18d93214266441f03d5a",
+    "validate_cci_t_1_1_reversed_logical.qpy": "0af135816d63b7ba6283ad8f9b2891fb744fc19f01d5ecc1d5d0d64fb70e8941"
+  },
+  "train_job_id": "dcmovbhkg2os73epndl0",
+  "train_results": [
+    {
+      "name": "train_pinned_1_1248_0_X",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 124,
+        "1:000": 18,
+        "0:100": 13,
+        "0:010": 2,
+        "0:111": 6,
+        "0:011": 3,
+        "1:001": 5,
+        "0:001": 6,
+        "1:111": 3,
+        "0:101": 1,
+        "1:100": 2,
+        "1:110": 2,
+        "1:010": 2,
+        "0:110": 5
+      },
+      "majority": 0.8958333333333334,
+      "exact": 0.7395833333333334,
+      "bit_success": [
+        0.875,
+        0.8802083333333334,
+        0.8333333333333334
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_0_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:011": 27,
+        "0:111": 67,
+        "0:010": 9,
+        "0:011": 29,
+        "1:111": 37,
+        "0:110": 16,
+        "0:001": 1,
+        "0:101": 3,
+        "1:101": 1,
+        "1:110": 1,
+        "1:100": 1
+      },
+      "majority": 0.057291666666666664,
+      "exact": 0,
+      "bit_success": [
+        0.140625,
+        0.03125,
+        0.34375
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_1_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 88,
+        "0:011": 2,
+        "0:101": 6,
+        "0:111": 81,
+        "1:110": 2,
+        "0:100": 1,
+        "1:101": 6,
+        "0:110": 5,
+        "1:011": 1
+      },
+      "majority": 0.9947916666666666,
+      "exact": 0.8802083333333334,
+      "bit_success": [
+        0.9583333333333334,
+        0.9322916666666666,
+        0.984375
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_0_Y",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:000": 33,
+        "1:100": 20,
+        "1:111": 13,
+        "0:011": 2,
+        "1:010": 27,
+        "1:011": 20,
+        "0:101": 3,
+        "1:101": 21,
+        "1:001": 21,
+        "0:000": 3,
+        "1:110": 19,
+        "0:111": 3,
+        "0:010": 3,
+        "0:100": 2,
+        "0:110": 2
+      },
+      "majority": 0.5677083333333334,
+      "exact": 0.1875,
+      "bit_success": [
+        0.5677083333333334,
+        0.5364583333333334,
+        0.5677083333333334
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_1_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 84,
+        "1:110": 17,
+        "0:111": 59,
+        "1:101": 5,
+        "1:011": 6,
+        "0:011": 7,
+        "0:010": 1,
+        "1:010": 2,
+        "0:101": 3,
+        "0:110": 8
+      },
+      "majority": 0.984375,
+      "exact": 0.7447916666666666,
+      "bit_success": [
+        0.8541666666666666,
+        0.9583333333333334,
+        0.9166666666666666
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_0_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:010": 37,
+        "0:110": 17,
+        "1:011": 8,
+        "0:000": 32,
+        "1:100": 8,
+        "0:111": 3,
+        "0:001": 10,
+        "1:001": 7,
+        "1:010": 18,
+        "1:101": 2,
+        "1:000": 18,
+        "0:100": 10,
+        "1:110": 3,
+        "0:011": 13,
+        "1:111": 3,
+        "0:101": 3
+      },
+      "majority": 0.7291666666666666,
+      "exact": 0.2604166666666667,
+      "bit_success": [
+        0.7447916666666666,
+        0.46875,
+        0.7447916666666666
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_0_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:011": 9,
+        "0:111": 10,
+        "1:110": 16,
+        "1:000": 13,
+        "1:111": 12,
+        "1:100": 14,
+        "0:010": 18,
+        "0:100": 11,
+        "0:000": 23,
+        "1:010": 16,
+        "0:101": 5,
+        "1:101": 10,
+        "0:110": 11,
+        "1:001": 6,
+        "1:011": 12,
+        "0:001": 6
+      },
+      "majority": 0.5572916666666666,
+      "exact": 0.1875,
+      "bit_success": [
+        0.6354166666666666,
+        0.4583333333333333,
+        0.5364583333333334
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_0_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:010": 39,
+        "1:000": 50,
+        "0:000": 16,
+        "0:101": 2,
+        "0:010": 18,
+        "0:100": 7,
+        "0:001": 3,
+        "1:011": 10,
+        "1:100": 21,
+        "1:101": 1,
+        "0:111": 1,
+        "0:110": 6,
+        "1:110": 12,
+        "0:011": 2,
+        "1:001": 4
+      },
+      "majority": 0.8229166666666666,
+      "exact": 0.34375,
+      "bit_success": [
+        0.8802083333333334,
+        0.5416666666666666,
+        0.7395833333333334
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_0_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:011": 28,
+        "1:100": 3,
+        "0:111": 42,
+        "1:111": 34,
+        "0:110": 16,
+        "1:101": 4,
+        "0:101": 1,
+        "1:110": 10,
+        "0:010": 13,
+        "1:010": 8,
+        "1:011": 25,
+        "0:001": 3,
+        "0:100": 1,
+        "0:000": 2,
+        "1:001": 2
+      },
+      "majority": 0.16666666666666666,
+      "exact": 0.010416666666666666,
+      "bit_success": [
+        0.2760416666666667,
+        0.08333333333333333,
+        0.421875
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_1_Y",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:100": 21,
+        "1:000": 28,
+        "1:110": 21,
+        "1:010": 12,
+        "0:000": 4,
+        "1:101": 27,
+        "0:010": 3,
+        "1:111": 17,
+        "1:011": 28,
+        "0:110": 6,
+        "0:100": 5,
+        "1:001": 14,
+        "0:111": 3,
+        "0:101": 1,
+        "0:011": 2
+      },
+      "majority": 0.546875,
+      "exact": 0.10416666666666667,
+      "bit_success": [
+        0.4791666666666667,
+        0.4791666666666667,
+        0.5260416666666666
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_0_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:001": 22,
+        "1:000": 61,
+        "0:000": 32,
+        "1:010": 16,
+        "1:001": 33,
+        "1:100": 12,
+        "0:100": 5,
+        "0:010": 3,
+        "1:101": 4,
+        "0:101": 2,
+        "1:011": 2
+      },
+      "majority": 0.9583333333333334,
+      "exact": 0.484375,
+      "bit_success": [
+        0.671875,
+        0.890625,
+        0.8802083333333334
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_1_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:111": 4,
+        "0:001": 16,
+        "1:100": 25,
+        "1:000": 13,
+        "0:000": 16,
+        "1:001": 20,
+        "0:101": 12,
+        "0:010": 11,
+        "0:011": 11,
+        "1:110": 10,
+        "1:010": 7,
+        "0:111": 10,
+        "1:011": 9,
+        "1:101": 5,
+        "0:100": 13,
+        "0:110": 10
+      },
+      "majority": 0.3697916666666667,
+      "exact": 0.07291666666666667,
+      "bit_success": [
+        0.453125,
+        0.375,
+        0.4635416666666667
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_0_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:000": 90,
+        "0:000": 60,
+        "1:001": 13,
+        "0:001": 12,
+        "1:100": 3,
+        "0:100": 5,
+        "1:110": 1,
+        "1:010": 5,
+        "0:101": 1,
+        "1:011": 1,
+        "0:010": 1
+      },
+      "majority": 0.984375,
+      "exact": 0.78125,
+      "bit_success": [
+        0.859375,
+        0.9583333333333334,
+        0.9479166666666666
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_1_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 72,
+        "1:100": 20,
+        "0:100": 36,
+        "1:000": 28,
+        "1:010": 5,
+        "0:010": 2,
+        "0:001": 8,
+        "0:011": 1,
+        "0:110": 3,
+        "0:101": 3,
+        "1:001": 10,
+        "1:110": 3,
+        "1:111": 1
+      },
+      "majority": 0.057291666666666664,
+      "exact": 0.005208333333333333,
+      "bit_success": [
+        0.11979166666666667,
+        0.078125,
+        0.34375
+      ]
+    },
+    {
+      "name": "train_pinned_1_1248_0_Y",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:010": 25,
+        "1:110": 5,
+        "1:000": 2,
+        "0:011": 32,
+        "0:001": 16,
+        "0:111": 28,
+        "0:110": 29,
+        "0:000": 17,
+        "1:001": 6,
+        "1:101": 4,
+        "1:100": 2,
+        "0:101": 9,
+        "1:111": 6,
+        "0:100": 9,
+        "1:011": 2
+      },
+      "majority": 0.4010416666666667,
+      "exact": 0.09895833333333333,
+      "bit_success": [
+        0.4635416666666667,
+        0.3385416666666667,
+        0.5208333333333334
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_1_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:111": 13,
+        "1:111": 48,
+        "1:101": 45,
+        "0:001": 6,
+        "1:010": 2,
+        "1:011": 13,
+        "0:101": 21,
+        "0:011": 8,
+        "1:100": 4,
+        "0:010": 2,
+        "1:110": 8,
+        "1:001": 16,
+        "0:100": 4,
+        "0:110": 2
+      },
+      "majority": 0.8229166666666666,
+      "exact": 0.3177083333333333,
+      "bit_success": [
+        0.8854166666666666,
+        0.5,
+        0.7552083333333334
+      ]
+    },
+    {
+      "name": "train_pinned_1_1248_1_Y",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 56,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 28,
+        "1:011": 10,
+        "0:110": 22,
+        "0:001": 24,
+        "0:101": 14,
+        "0:011": 19,
+        "0:111": 10,
+        "0:010": 18,
+        "1:111": 3,
+        "1:010": 3,
+        "0:100": 14,
+        "1:110": 6,
+        "1:100": 6,
+        "1:101": 6,
+        "1:001": 5,
+        "1:000": 4
+      },
+      "majority": 0.46875,
+      "exact": 0.06770833333333333,
+      "bit_success": [
+        0.4739583333333333,
+        0.4739583333333333,
+        0.421875
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_1_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:110": 7,
+        "0:011": 13,
+        "1:000": 12,
+        "0:001": 15,
+        "1:111": 16,
+        "1:001": 15,
+        "0:111": 17,
+        "1:010": 9,
+        "0:000": 11,
+        "0:101": 17,
+        "1:101": 15,
+        "1:011": 13,
+        "0:010": 8,
+        "0:100": 11,
+        "1:110": 9,
+        "1:100": 4
+      },
+      "majority": 0.5572916666666666,
+      "exact": 0.171875,
+      "bit_success": [
+        0.6302083333333334,
+        0.4791666666666667,
+        0.5
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_1_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:101": 24,
+        "0:001": 5,
+        "1:001": 15,
+        "1:111": 27,
+        "1:010": 8,
+        "1:101": 31,
+        "0:110": 10,
+        "1:100": 7,
+        "0:111": 20,
+        "0:011": 7,
+        "1:000": 6,
+        "0:100": 8,
+        "1:011": 11,
+        "1:110": 9,
+        "0:000": 2,
+        "0:010": 2
+      },
+      "majority": 0.7239583333333334,
+      "exact": 0.24479166666666666,
+      "bit_success": [
+        0.7291666666666666,
+        0.4895833333333333,
+        0.7083333333333334
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_0_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:000": 44,
+        "0:000": 68,
+        "0:001": 11,
+        "1:001": 8,
+        "0:010": 14,
+        "0:100": 12,
+        "1:110": 6,
+        "1:010": 9,
+        "1:100": 8,
+        "1:011": 3,
+        "0:011": 6,
+        "1:101": 1,
+        "0:110": 2
+      },
+      "majority": 0.90625,
+      "exact": 0.5833333333333334,
+      "bit_success": [
+        0.8489583333333334,
+        0.7916666666666666,
+        0.8489583333333334
+      ]
+    },
+    {
+      "name": "train_pinned_0_1248_1_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:111": 42,
+        "1:001": 4,
+        "1:101": 15,
+        "0:100": 17,
+        "1:011": 9,
+        "0:011": 10,
+        "1:000": 3,
+        "0:101": 35,
+        "0:110": 14,
+        "0:001": 9,
+        "0:000": 3,
+        "1:111": 19,
+        "1:110": 4,
+        "1:100": 4,
+        "1:010": 2,
+        "0:010": 2
+      },
+      "majority": 0.7708333333333334,
+      "exact": 0.3177083333333333,
+      "bit_success": [
+        0.7447916666666666,
+        0.53125,
+        0.78125
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_0_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 10,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:011": 25,
+        "0:110": 10,
+        "1:111": 26,
+        "1:110": 10,
+        "0:001": 7,
+        "0:111": 19,
+        "0:010": 10,
+        "1:101": 8,
+        "1:001": 13,
+        "1:010": 10,
+        "1:100": 4,
+        "0:000": 5,
+        "1:000": 9,
+        "0:101": 10,
+        "0:100": 9,
+        "1:011": 17
+      },
+      "majority": 0.3489583333333333,
+      "exact": 0.07291666666666667,
+      "bit_success": [
+        0.3489583333333333,
+        0.3385416666666667,
+        0.5
+      ]
+    },
+    {
+      "name": "train_cci_t_0_0_0_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:000": 93,
+        "0:000": 83,
+        "0:001": 7,
+        "1:010": 3,
+        "0:100": 2,
+        "1:001": 2,
+        "0:011": 1,
+        "0:010": 1
+      },
+      "majority": 0.9947916666666666,
+      "exact": 0.9166666666666666,
+      "bit_success": [
+        0.9479166666666666,
+        0.9739583333333334,
+        0.9895833333333334
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_1_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:111": 73,
+        "1:111": 46,
+        "0:101": 23,
+        "1:101": 12,
+        "0:011": 7,
+        "1:001": 2,
+        "1:011": 9,
+        "1:110": 7,
+        "1:100": 2,
+        "0:110": 3,
+        "0:100": 5,
+        "0:001": 3
+      },
+      "majority": 0.9375,
+      "exact": 0.6197916666666666,
+      "bit_success": [
+        0.9114583333333334,
+        0.7552083333333334,
+        0.890625
+      ]
+    },
+    {
+      "name": "train_pinned_0_624_1_Y",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 624,
+      "bit": 1,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:100": 27,
+        "0:000": 42,
+        "1:001": 14,
+        "0:111": 1,
+        "0:011": 3,
+        "0:001": 15,
+        "1:100": 22,
+        "1:011": 1,
+        "1:000": 36,
+        "1:010": 4,
+        "0:110": 7,
+        "0:010": 9,
+        "0:101": 6,
+        "1:101": 4,
+        "1:110": 1
+      },
+      "majority": 0.11979166666666667,
+      "exact": 0.005208333333333333,
+      "bit_success": [
+        0.22916666666666666,
+        0.13541666666666666,
+        0.3541666666666667
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_1_X",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:000": 25,
+        "0:101": 8,
+        "1:110": 25,
+        "1:111": 63,
+        "1:100": 7,
+        "1:011": 17,
+        "1:010": 9,
+        "1:101": 7,
+        "0:011": 5,
+        "0:001": 3,
+        "1:001": 12,
+        "0:111": 6,
+        "0:110": 2,
+        "0:010": 1,
+        "0:000": 1,
+        "0:100": 1
+      },
+      "majority": 0.6927083333333334,
+      "exact": 0.359375,
+      "bit_success": [
+        0.6302083333333334,
+        0.6666666666666666,
+        0.6197916666666666
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_1_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:111": 78,
+        "1:111": 79,
+        "1:011": 9,
+        "1:101": 7,
+        "0:011": 8,
+        "1:010": 1,
+        "1:110": 4,
+        "0:101": 4,
+        "0:110": 2
+      },
+      "majority": 0.9947916666666666,
+      "exact": 0.8177083333333334,
+      "bit_success": [
+        0.9635416666666666,
+        0.9427083333333334,
+        0.90625
+      ]
+    },
+    {
+      "name": "train_cci_t_0_1248_1_X",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 66,
+        "0:110": 11,
+        "0:011": 7,
+        "0:111": 30,
+        "0:101": 7,
+        "1:110": 33,
+        "1:011": 14,
+        "1:101": 8,
+        "0:001": 1,
+        "0:010": 2,
+        "1:100": 2,
+        "0:100": 2,
+        "1:010": 7,
+        "1:001": 1,
+        "1:000": 1
+      },
+      "majority": 0.9166666666666666,
+      "exact": 0.5,
+      "bit_success": [
+        0.6979166666666666,
+        0.8854166666666666,
+        0.828125
+      ]
+    },
+    {
+      "name": "train_cci_t_0_624_0_Y",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 624,
+      "bit": 0,
+      "axis": "Y",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 12,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:001": 8,
+        "1:011": 8,
+        "1:100": 5,
+        "0:101": 6,
+        "0:000": 18,
+        "0:110": 11,
+        "1:000": 35,
+        "1:010": 29,
+        "0:100": 14,
+        "1:110": 17,
+        "0:010": 13,
+        "0:001": 8,
+        "0:011": 11,
+        "1:101": 5,
+        "1:111": 3,
+        "0:111": 1
+      },
+      "majority": 0.6770833333333334,
+      "exact": 0.2760416666666667,
+      "bit_success": [
+        0.7395833333333334,
+        0.515625,
+        0.6770833333333334
+      ]
+    },
+    {
+      "name": "train_pinned_0_0_0_X",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 0,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 11,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:000": 85,
+        "0:000": 85,
+        "1:010": 5,
+        "0:001": 5,
+        "0:010": 3,
+        "0:100": 4,
+        "1:001": 3,
+        "1:100": 2
+      },
+      "majority": 1,
+      "exact": 0.8854166666666666,
+      "bit_success": [
+        0.9583333333333334,
+        0.9583333333333334,
+        0.96875
+      ]
+    },
+    {
+      "name": "train_pinned_1_1248_1_X",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:000": 6,
+        "1:111": 33,
+        "0:111": 73,
+        "0:011": 20,
+        "0:010": 5,
+        "0:101": 5,
+        "1:010": 1,
+        "1:011": 9,
+        "0:100": 7,
+        "0:000": 18,
+        "0:110": 8,
+        "0:001": 4,
+        "1:110": 2,
+        "1:001": 1
+      },
+      "majority": 0.78125,
+      "exact": 0.5520833333333334,
+      "bit_success": [
+        0.7552083333333334,
+        0.7864583333333334,
+        0.6666666666666666
+      ]
+    },
+    {
+      "name": "train_cci_t_1_1248_0_X",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "training",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:000": 10,
+        "1:101": 11,
+        "1:010": 16,
+        "1:100": 33,
+        "1:000": 72,
+        "1:011": 4,
+        "0:110": 1,
+        "1:111": 11,
+        "1:001": 21,
+        "0:100": 4,
+        "1:110": 8,
+        "0:010": 1
+      },
+      "majority": 0.8177083333333334,
+      "exact": 0.4270833333333333,
+      "bit_success": [
+        0.7552083333333334,
+        0.7864583333333334,
+        0.6458333333333334
+      ]
+    }
+  ],
+  "train_usage": {
+    "quantum_seconds": 0,
+    "seconds": 0,
+    "status": "pending"
+  },
+  "phase_fits": {
+    "pinned_0": {
+      "pooled": [
+        {
+          "angle": 0.986051040717335,
+          "x": 0.4895833333333333,
+          "y": -0.7395833333333334,
+          "magnitude": 0.8869472065586668,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": 1.5707963267948966,
+          "x": 0,
+          "y": -0.890625,
+          "magnitude": 0.890625,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": 0.5360399662272892,
+          "x": 0.5260416666666666,
+          "y": -0.3125,
+          "magnitude": 0.6118627992200902,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        }
+      ],
+      "conditional": [
+        [
+          {
+            "angle": 0.9587717580983826,
+            "x": 0.49416342412451364,
+            "y": -0.704,
+            "magnitude": 0.8601241129874594,
+            "nx": 257,
+            "ny": 250,
+            "reliable": true
+          },
+          {
+            "angle": 1.6172862356453788,
+            "x": -0.042801556420233464,
+            "y": -0.92,
+            "magnitude": 0.9209950994614436,
+            "nx": 257,
+            "ny": 250,
+            "reliable": true
+          },
+          {
+            "angle": 0.5640568135308058,
+            "x": 0.556420233463035,
+            "y": -0.352,
+            "magnitude": 0.6584128463259648,
+            "nx": 257,
+            "ny": 250,
+            "reliable": true
+          }
+        ],
+        [
+          {
+            "angle": 1.0333627900244042,
+            "x": 0.48031496062992124,
+            "y": -0.8059701492537313,
+            "magnitude": 0.9382378924840996,
+            "nx": 127,
+            "ny": 134,
+            "reliable": true
+          },
+          {
+            "angle": 1.4675372253377994,
+            "x": 0.08661417322834646,
+            "y": -0.835820895522388,
+            "magnitude": 0.8402967240182938,
+            "nx": 127,
+            "ny": 134,
+            "reliable": true
+          },
+          {
+            "angle": 0.47481639391896113,
+            "x": 0.4645669291338583,
+            "y": -0.23880597014925373,
+            "magnitude": 0.5223511491552302,
+            "nx": 127,
+            "ny": 134,
+            "reliable": true
+          }
+        ]
+      ]
+    },
+    "pinned_1": {
+      "pooled": [
+        {
+          "angle": 0.09885032206826641,
+          "x": 0.6302083333333334,
+          "y": -0.0625,
+          "magnitude": 0.6332999237350165,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": 0.2741674511196588,
+          "x": 0.6666666666666666,
+          "y": -0.1875,
+          "magnitude": 0.6925320891081108,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": 0.11408577916815948,
+          "x": 0.5,
+          "y": -0.057291666666666664,
+          "magnitude": 0.5032716314967937,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        }
+      ],
+      "conditional": [
+        [
+          {
+            "angle": 0.09919565292060288,
+            "x": 0.64,
+            "y": -0.06369426751592357,
+            "magnitude": 0.6431616901793747,
+            "nx": 300,
+            "ny": 314,
+            "reliable": true
+          },
+          {
+            "angle": 0.3397922813012021,
+            "x": 0.6666666666666666,
+            "y": -0.2356687898089172,
+            "magnitude": 0.7070956250284992,
+            "nx": 300,
+            "ny": 314,
+            "reliable": true
+          },
+          {
+            "angle": 0.08553308689665218,
+            "x": 0.52,
+            "y": -0.044585987261146494,
+            "magnitude": 0.5219079519034474,
+            "nx": 300,
+            "ny": 314,
+            "reliable": true
+          }
+        ],
+        [
+          {
+            "angle": 0.09570670808680372,
+            "x": 0.5952380952380952,
+            "y": -0.05714285714285714,
+            "magnitude": 0.5979746617918895,
+            "nx": 84,
+            "ny": 70,
+            "reliable": true
+          },
+          {
+            "angle": -0.042830932668727326,
+            "x": 0.6666666666666666,
+            "y": 0.02857142857142857,
+            "magnitude": 0.6672786306896518,
+            "nx": 84,
+            "ny": 70,
+            "reliable": true
+          },
+          {
+            "angle": 0.260602391747341,
+            "x": 0.42857142857142855,
+            "y": -0.11428571428571428,
+            "magnitude": 0.44354784846457207,
+            "nx": 84,
+            "ny": 70,
+            "reliable": true
+          }
+        ]
+      ]
+    },
+    "cci_t_0": {
+      "pooled": [
+        {
+          "angle": -1.1208464911669562,
+          "x": 0.3697916666666667,
+          "y": 0.765625,
+          "magnitude": 0.8502514436101306,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": -0.053639771326815085,
+          "x": 0.7760416666666666,
+          "y": 0.041666666666666664,
+          "magnitude": 0.777159429920199,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": -0.6097383103893602,
+          "x": 0.7083333333333334,
+          "y": 0.4947916666666667,
+          "magnitude": 0.8640340875879198,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        }
+      ],
+      "conditional": [
+        [
+          {
+            "angle": -1.0903068412606916,
+            "x": 0.3709677419354839,
+            "y": 0.7117117117117117,
+            "magnitude": 0.8025899489429994,
+            "nx": 124,
+            "ny": 111,
+            "reliable": true
+          },
+          {
+            "angle": 0.05693417403492974,
+            "x": 0.7903225806451613,
+            "y": -0.04504504504504504,
+            "magnitude": 0.7916052283561154,
+            "nx": 124,
+            "ny": 111,
+            "reliable": true
+          },
+          {
+            "angle": -0.5281117906554245,
+            "x": 0.7258064516129032,
+            "y": 0.42342342342342343,
+            "magnitude": 0.8402870942163312,
+            "nx": 124,
+            "ny": 111,
+            "reliable": true
+          }
+        ],
+        [
+          {
+            "angle": -1.1323882702735715,
+            "x": 0.36923076923076925,
+            "y": 0.7875457875457875,
+            "magnitude": 0.8698044196414848,
+            "nx": 260,
+            "ny": 273,
+            "reliable": true
+          },
+          {
+            "angle": -0.09966865249116202,
+            "x": 0.7692307692307693,
+            "y": 0.07692307692307693,
+            "magnitude": 0.7730673554708377,
+            "nx": 260,
+            "ny": 273,
+            "reliable": true
+          },
+          {
+            "angle": -0.6424117846054221,
+            "x": 0.7,
+            "y": 0.5238095238095238,
+            "magnitude": 0.8742862330115693,
+            "nx": 260,
+            "ny": 273,
+            "reliable": true
+          }
+        ]
+      ]
+    },
+    "cci_t_1": {
+      "pooled": [
+        {
+          "angle": -0.121027219809205,
+          "x": 0.3854166666666667,
+          "y": 0.046875,
+          "magnitude": 0.3882567096257893,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": -0.034469100999508014,
+          "x": 0.453125,
+          "y": 0.015625,
+          "magnitude": 0.4533943165170909,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        },
+        {
+          "angle": -0.3392926144540447,
+          "x": 0.265625,
+          "y": 0.09375,
+          "magnitude": 0.28168369339562416,
+          "nx": 384,
+          "ny": 384,
+          "reliable": true
+        }
+      ],
+      "conditional": [
+        [
+          {
+            "angle": -0.121027219809205,
+            "x": 0.7674418604651163,
+            "y": -0.23809523809523808,
+            "magnitude": 0.8035274429649476,
+            "nx": 43,
+            "ny": 42,
+            "reliable": false
+          },
+          {
+            "angle": -0.034469100999508014,
+            "x": 0.3023255813953488,
+            "y": 0.047619047619047616,
+            "magnitude": 0.30605282364680253,
+            "nx": 43,
+            "ny": 42,
+            "reliable": false
+          },
+          {
+            "angle": -0.3392926144540447,
+            "x": 0.3023255813953488,
+            "y": 0.09523809523809523,
+            "magnitude": 0.3169716895096724,
+            "nx": 43,
+            "ny": 42,
+            "reliable": false
+          }
+        ],
+        [
+          {
+            "angle": -0.23815900712318822,
+            "x": 0.33724340175953077,
+            "y": 0.08187134502923976,
+            "magnitude": 0.34703894474141816,
+            "nx": 341,
+            "ny": 342,
+            "reliable": true
+          },
+          {
+            "angle": -0.024767009805130327,
+            "x": 0.47214076246334313,
+            "y": 0.011695906432748537,
+            "magnitude": 0.47228560618205445,
+            "nx": 341,
+            "ny": 342,
+            "reliable": true
+          },
+          {
+            "angle": -0.34422637300005565,
+            "x": 0.26099706744868034,
+            "y": 0.0935672514619883,
+            "magnitude": 0.27726214989241127,
+            "nx": 341,
+            "ny": 342,
+            "reliable": true
+          }
+        ]
+      ]
+    }
+  },
+  "validate_calibration": {
+    "backend": "ibm_fez",
+    "captured_at_utc": "2026-12-24T21:33:41.816850+00:00",
+    "calibration_timestamp": "2026-12-24 21:16:39+00:00",
+    "snapshot": "calibration_validate.json",
+    "calibration_sha256": "2511f11a88f40a4085916f17505797ed9027de86e0307a65f035443c4f472074",
+    "empirical_reference": "results/real_qpu/calibration/fez_empirical_2026-12-24Z.json",
+    "empirical_reference_sha256": "060e5eb21b4fc5f60e3fab8fb2ec03f3a667703f72fec4bab19dc57826f02ac7"
+  },
+  "validate_preflight": [
+    {
+      "name": "validate_pinned_1_0_fixed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_local",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_fixed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_reversed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ],
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_identity",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_identity",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_local",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ],
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_identity",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_mean",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -1.1208464911669562,
+          -0.053639771326815085,
+          -0.6097383103893602
+        ],
+        [
+          5.16233881601263,
+          6.229545535852771,
+          5.673446996790226
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_identity",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_mean",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -1.1208464911669562,
+          -0.053639771326815085,
+          -0.6097383103893602
+        ],
+        [
+          5.16233881601263,
+          6.229545535852771,
+          5.673446996790226
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_local",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_fixed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_mean",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          6.162158087370381,
+          6.248716206180078,
+          5.943892692725542
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_mean",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.09885032206826641,
+          0.2741674511196588,
+          0.11408577916815948
+        ],
+        [
+          6.382035629247853,
+          6.5573527582992455,
+          6.397271086347746
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_reversed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ],
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_local",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ],
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_fixed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_fixed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_local",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ],
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_identity",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_reversed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ],
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_mean",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          6.162158087370381,
+          6.248716206180078,
+          5.943892692725542
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_local",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ],
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_mean",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.09885032206826641,
+          0.2741674511196588,
+          0.11408577916815948
+        ],
+        [
+          6.382035629247853,
+          6.5573527582992455,
+          6.397271086347746
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_reversed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ],
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_identity",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_local",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ],
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_reversed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ],
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_fixed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_fixed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_local",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ],
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_identity",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_fixed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_reversed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ],
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_identity",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_mean",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.986051040717335,
+          1.5707963267948966,
+          0.5360399662272892
+        ],
+        [
+          7.269236347896921,
+          7.853981633974483,
+          6.819225273406875
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_reversed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ],
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_reversed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ],
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_mean",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.986051040717335,
+          1.5707963267948966,
+          0.5360399662272892
+        ],
+        [
+          7.269236347896921,
+          7.853981633974483,
+          6.819225273406875
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ]
+    }
+  ],
+  "validate_job_id": "dcmovdkf4m3s73cjiqs0",
+  "validate_results": [
+    {
+      "name": "validate_pinned_1_0_fixed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 93,
+        "0:010": 20,
+        "0:111": 7,
+        "0:001": 9,
+        "1:000": 19,
+        "1:011": 2,
+        "0:101": 4,
+        "0:100": 20,
+        "0:110": 6,
+        "1:100": 4,
+        "1:111": 3,
+        "0:011": 2,
+        "1:010": 1,
+        "1:001": 2
+      },
+      "majority": 0.875,
+      "exact": 0.5833333333333334,
+      "bit_success": [
+        0.8489583333333334,
+        0.7864583333333334,
+        0.7708333333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_local",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:010": 1,
+        "1:001": 37,
+        "1:100": 25,
+        "0:011": 2,
+        "0:001": 2,
+        "1:000": 68,
+        "0:000": 6,
+        "1:011": 8,
+        "1:110": 10,
+        "0:110": 2,
+        "1:010": 11,
+        "1:111": 9,
+        "0:100": 2,
+        "1:101": 8,
+        "0:111": 1
+      },
+      "majority": 0.7916666666666666,
+      "exact": 0.3854166666666667,
+      "bit_success": [
+        0.6510416666666666,
+        0.7708333333333334,
+        0.703125
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_fixed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:000": 37,
+        "1:010": 9,
+        "1:000": 82,
+        "1:001": 16,
+        "0:001": 5,
+        "1:100": 20,
+        "1:101": 7,
+        "0:010": 7,
+        "1:011": 1,
+        "0:100": 3,
+        "1:110": 3,
+        "1:111": 2
+      },
+      "majority": 0.9322916666666666,
+      "exact": 0.6197916666666666,
+      "bit_success": [
+        0.8385416666666666,
+        0.8854166666666666,
+        0.8177083333333334
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_reversed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ],
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:111": 43,
+        "0:111": 78,
+        "1:011": 16,
+        "0:011": 26,
+        "0:110": 6,
+        "1:110": 5,
+        "0:100": 1,
+        "0:101": 8,
+        "1:101": 4,
+        "0:010": 3,
+        "0:001": 1,
+        "1:010": 1
+      },
+      "majority": 0.96875,
+      "exact": 0.6302083333333334,
+      "bit_success": [
+        0.9166666666666666,
+        0.9270833333333334,
+        0.7552083333333334
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_identity",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 20,
+        "0:111": 77,
+        "1:111": 35,
+        "0:011": 22,
+        "1:110": 4,
+        "0:101": 3,
+        "0:100": 3,
+        "1:001": 1,
+        "1:010": 1,
+        "1:000": 4,
+        "0:001": 4,
+        "0:110": 10,
+        "1:011": 5,
+        "0:010": 1,
+        "1:101": 1,
+        "1:100": 1
+      },
+      "majority": 0.8177083333333334,
+      "exact": 0.5833333333333334,
+      "bit_success": [
+        0.7708333333333334,
+        0.8072916666666666,
+        0.6979166666666666
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_identity",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:110": 9,
+        "0:001": 11,
+        "1:001": 7,
+        "0:101": 45,
+        "1:011": 5,
+        "0:100": 9,
+        "0:111": 32,
+        "0:010": 6,
+        "1:010": 5,
+        "0:011": 11,
+        "1:101": 13,
+        "1:000": 4,
+        "1:111": 16,
+        "0:110": 9,
+        "0:000": 2,
+        "1:100": 8
+      },
+      "majority": 0.7291666666666666,
+      "exact": 0.25,
+      "bit_success": [
+        0.7291666666666666,
+        0.484375,
+        0.734375
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_local",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ],
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:011": 2,
+        "1:000": 76,
+        "1:001": 38,
+        "1:010": 14,
+        "0:010": 4,
+        "0:000": 34,
+        "1:100": 8,
+        "0:001": 9,
+        "0:100": 3,
+        "1:101": 3,
+        "1:111": 1
+      },
+      "majority": 0.96875,
+      "exact": 0.5729166666666666,
+      "bit_success": [
+        0.7239583333333334,
+        0.890625,
+        0.921875
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_identity",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:000": 92,
+        "0:011": 1,
+        "1:100": 24,
+        "0:100": 5,
+        "0:000": 28,
+        "1:001": 14,
+        "1:010": 13,
+        "0:001": 7,
+        "1:110": 3,
+        "0:010": 1,
+        "1:101": 1,
+        "1:111": 1,
+        "0:101": 2
+      },
+      "majority": 0.9583333333333334,
+      "exact": 0.625,
+      "bit_success": [
+        0.8645833333333334,
+        0.9010416666666666,
+        0.8125
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_mean",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -1.1208464911669562,
+          -0.053639771326815085,
+          -0.6097383103893602
+        ],
+        [
+          5.16233881601263,
+          6.229545535852771,
+          5.673446996790226
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:000": 81,
+        "1:011": 2,
+        "1:001": 38,
+        "0:000": 28,
+        "0:100": 4,
+        "1:100": 6,
+        "1:110": 3,
+        "0:010": 7,
+        "1:010": 3,
+        "0:001": 16,
+        "0:011": 1,
+        "1:101": 2,
+        "0:101": 1
+      },
+      "majority": 0.953125,
+      "exact": 0.5677083333333334,
+      "bit_success": [
+        0.6875,
+        0.9166666666666666,
+        0.9166666666666666
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_identity",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 130,
+        "1:000": 17,
+        "0:001": 7,
+        "0:100": 9,
+        "1:111": 2,
+        "1:110": 1,
+        "0:011": 6,
+        "0:110": 2,
+        "1:010": 2,
+        "0:111": 9,
+        "1:100": 2,
+        "0:010": 3,
+        "1:001": 1,
+        "1:101": 1
+      },
+      "majority": 0.890625,
+      "exact": 0.765625,
+      "bit_success": [
+        0.8645833333333334,
+        0.8697916666666666,
+        0.8645833333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_mean",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -1.1208464911669562,
+          -0.053639771326815085,
+          -0.6097383103893602
+        ],
+        [
+          5.16233881601263,
+          6.229545535852771,
+          5.673446996790226
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 82,
+        "1:101": 15,
+        "0:111": 31,
+        "1:110": 25,
+        "0:110": 17,
+        "1:011": 6,
+        "1:010": 5,
+        "0:101": 2,
+        "1:100": 2,
+        "0:100": 3,
+        "0:011": 3,
+        "0:010": 1
+      },
+      "majority": 0.9427083333333334,
+      "exact": 0.5885416666666666,
+      "bit_success": [
+        0.7239583333333334,
+        0.8854166666666666,
+        0.921875
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_local",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:001": 12,
+        "1:011": 23,
+        "1:000": 19,
+        "1:100": 11,
+        "1:111": 61,
+        "1:110": 26,
+        "0:110": 3,
+        "0:111": 10,
+        "1:010": 7,
+        "0:000": 3,
+        "0:010": 4,
+        "1:101": 10,
+        "0:001": 2,
+        "0:011": 1
+      },
+      "majority": 0.6979166666666666,
+      "exact": 0.3697916666666667,
+      "bit_success": [
+        0.6197916666666666,
+        0.703125,
+        0.6302083333333334
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_fixed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:000": 32,
+        "0:010": 30,
+        "0:110": 13,
+        "0:011": 19,
+        "0:000": 22,
+        "0:001": 17,
+        "1:001": 3,
+        "1:100": 6,
+        "0:111": 12,
+        "1:111": 2,
+        "1:010": 18,
+        "1:011": 4,
+        "0:100": 6,
+        "0:101": 4,
+        "1:110": 4
+      },
+      "majority": 0.6979166666666666,
+      "exact": 0.28125,
+      "bit_success": [
+        0.6822916666666666,
+        0.46875,
+        0.7552083333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_mean",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          6.162158087370381,
+          6.248716206180078,
+          5.943892692725542
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:110": 12,
+        "1:000": 74,
+        "0:000": 10,
+        "1:001": 28,
+        "1:111": 11,
+        "1:100": 24,
+        "0:001": 3,
+        "1:010": 8,
+        "0:010": 1,
+        "1:011": 7,
+        "0:110": 2,
+        "1:101": 7,
+        "0:100": 4,
+        "0:111": 1
+      },
+      "majority": 0.7916666666666666,
+      "exact": 0.4375,
+      "bit_success": [
+        0.703125,
+        0.78125,
+        0.6822916666666666
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_mean",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.09885032206826641,
+          0.2741674511196588,
+          0.11408577916815948
+        ],
+        [
+          6.382035629247853,
+          6.5573527582992455,
+          6.397271086347746
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:111": 9,
+        "0:000": 122,
+        "1:000": 25,
+        "0:100": 11,
+        "0:011": 3,
+        "1:001": 1,
+        "1:111": 4,
+        "1:100": 5,
+        "0:001": 5,
+        "1:010": 1,
+        "0:010": 2,
+        "0:110": 1,
+        "0:101": 1,
+        "1:011": 1,
+        "1:110": 1
+      },
+      "majority": 0.8958333333333334,
+      "exact": 0.765625,
+      "bit_success": [
+        0.875,
+        0.8854166666666666,
+        0.8333333333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_reversed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ],
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 65,
+        "1:011": 18,
+        "1:101": 9,
+        "1:110": 19,
+        "0:001": 2,
+        "1:001": 15,
+        "1:000": 15,
+        "1:100": 15,
+        "1:010": 8,
+        "0:011": 4,
+        "0:111": 10,
+        "0:110": 6,
+        "0:100": 1,
+        "0:010": 2,
+        "0:000": 3
+      },
+      "majority": 0.6822916666666666,
+      "exact": 0.390625,
+      "bit_success": [
+        0.640625,
+        0.6875,
+        0.6510416666666666
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_local",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ],
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:011": 37,
+        "0:111": 76,
+        "1:011": 6,
+        "1:111": 52,
+        "0:101": 7,
+        "1:101": 1,
+        "1:010": 1,
+        "0:001": 2,
+        "0:110": 4,
+        "1:001": 1,
+        "0:010": 3,
+        "1:110": 2
+      },
+      "majority": 0.9635416666666666,
+      "exact": 0.6666666666666666,
+      "bit_success": [
+        0.9479166666666666,
+        0.9427083333333334,
+        0.7395833333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_fixed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 72,
+        "1:110": 8,
+        "1:010": 5,
+        "1:011": 27,
+        "0:110": 7,
+        "0:111": 40,
+        "0:101": 6,
+        "0:011": 5,
+        "1:101": 10,
+        "1:001": 4,
+        "0:001": 1,
+        "1:000": 1,
+        "1:100": 4,
+        "0:010": 1,
+        "0:000": 1
+      },
+      "majority": 0.9114583333333334,
+      "exact": 0.5833333333333334,
+      "bit_success": [
+        0.859375,
+        0.859375,
+        0.765625
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_fixed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:111": 18,
+        "0:100": 25,
+        "1:101": 17,
+        "0:001": 14,
+        "1:001": 4,
+        "0:101": 37,
+        "0:000": 7,
+        "1:011": 5,
+        "1:110": 6,
+        "0:010": 4,
+        "0:011": 14,
+        "1:111": 27,
+        "1:000": 1,
+        "1:010": 2,
+        "1:100": 4,
+        "0:110": 7
+      },
+      "majority": 0.6822916666666666,
+      "exact": 0.234375,
+      "bit_success": [
+        0.7083333333333334,
+        0.4322916666666667,
+        0.734375
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_local",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ],
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 140,
+        "0:111": 7,
+        "1:000": 16,
+        "1:010": 1,
+        "0:100": 9,
+        "0:110": 3,
+        "0:011": 3,
+        "0:001": 5,
+        "1:111": 4,
+        "1:100": 1,
+        "1:011": 2,
+        "0:010": 1
+      },
+      "majority": 0.9010416666666666,
+      "exact": 0.8125,
+      "bit_success": [
+        0.890625,
+        0.890625,
+        0.875
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_identity",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:100": 14,
+        "0:000": 31,
+        "1:000": 22,
+        "0:001": 10,
+        "1:010": 22,
+        "0:010": 41,
+        "0:011": 14,
+        "1:011": 7,
+        "0:110": 8,
+        "0:111": 3,
+        "1:100": 8,
+        "1:111": 3,
+        "1:110": 4,
+        "1:101": 1,
+        "1:001": 2,
+        "0:101": 2
+      },
+      "majority": 0.78125,
+      "exact": 0.2760416666666667,
+      "bit_success": [
+        0.78125,
+        0.46875,
+        0.7760416666666666
+      ]
+    },
+    {
+      "name": "validate_pinned_1_0_reversed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ],
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 116,
+        "0:100": 15,
+        "0:001": 2,
+        "1:000": 19,
+        "0:010": 7,
+        "0:111": 16,
+        "1:100": 5,
+        "0:110": 3,
+        "1:111": 2,
+        "1:010": 2,
+        "0:011": 1,
+        "0:101": 3,
+        "1:001": 1
+      },
+      "majority": 0.8697916666666666,
+      "exact": 0.703125,
+      "bit_success": [
+        0.8697916666666666,
+        0.8385416666666666,
+        0.7708333333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_mean",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ],
+        [
+          6.162158087370381,
+          6.248716206180078,
+          5.943892692725542
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 48,
+        "0:111": 10,
+        "1:011": 22,
+        "1:100": 11,
+        "1:110": 28,
+        "0:001": 2,
+        "1:001": 13,
+        "1:000": 21,
+        "0:101": 2,
+        "0:011": 3,
+        "1:101": 11,
+        "1:010": 11,
+        "0:110": 4,
+        "0:010": 2,
+        "0:100": 1,
+        "0:000": 3
+      },
+      "majority": 0.6666666666666666,
+      "exact": 0.3020833333333333,
+      "bit_success": [
+        0.578125,
+        0.6666666666666666,
+        0.5989583333333334
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_local",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ],
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:000": 47,
+        "0:000": 83,
+        "0:101": 3,
+        "1:100": 10,
+        "1:010": 4,
+        "1:001": 5,
+        "0:001": 8,
+        "0:110": 2,
+        "0:100": 22,
+        "1:110": 2,
+        "0:010": 4,
+        "1:101": 2
+      },
+      "majority": 0.953125,
+      "exact": 0.6770833333333334,
+      "bit_success": [
+        0.90625,
+        0.9375,
+        0.7864583333333334
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_mean",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.09885032206826641,
+          0.2741674511196588,
+          0.11408577916815948
+        ],
+        [
+          6.382035629247853,
+          6.5573527582992455,
+          6.397271086347746
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:111": 35,
+        "0:111": 83,
+        "0:011": 20,
+        "1:001": 1,
+        "1:101": 3,
+        "0:000": 16,
+        "0:101": 4,
+        "0:001": 5,
+        "0:110": 5,
+        "0:100": 5,
+        "0:010": 1,
+        "1:000": 3,
+        "1:110": 5,
+        "1:011": 4,
+        "1:010": 2
+      },
+      "majority": 0.828125,
+      "exact": 0.6145833333333334,
+      "bit_success": [
+        0.8072916666666666,
+        0.8072916666666666,
+        0.7291666666666666
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_reversed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ],
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:111": 74,
+        "0:111": 40,
+        "1:110": 32,
+        "0:110": 13,
+        "1:010": 4,
+        "1:101": 10,
+        "1:011": 7,
+        "0:100": 1,
+        "0:010": 3,
+        "0:101": 3,
+        "0:011": 1,
+        "0:001": 1,
+        "1:100": 3
+      },
+      "majority": 0.9375,
+      "exact": 0.59375,
+      "bit_success": [
+        0.7083333333333334,
+        0.90625,
+        0.9166666666666666
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_identity",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:100": 27,
+        "1:000": 76,
+        "1:111": 9,
+        "1:001": 23,
+        "0:110": 2,
+        "0:000": 13,
+        "1:110": 12,
+        "0:010": 2,
+        "0:100": 2,
+        "1:101": 8,
+        "1:011": 2,
+        "1:010": 10,
+        "0:101": 1,
+        "0:001": 3,
+        "0:011": 1,
+        "0:111": 1
+      },
+      "majority": 0.8125,
+      "exact": 0.4635416666666667,
+      "bit_success": [
+        0.75,
+        0.796875,
+        0.6770833333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_local",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ],
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:111": 34,
+        "1:111": 76,
+        "0:001": 1,
+        "1:010": 2,
+        "1:110": 31,
+        "0:100": 1,
+        "1:011": 7,
+        "1:001": 3,
+        "0:110": 20,
+        "0:101": 3,
+        "1:101": 8,
+        "0:010": 3,
+        "1:100": 3
+      },
+      "majority": 0.9322916666666666,
+      "exact": 0.5729166666666666,
+      "bit_success": [
+        0.6875,
+        0.9010416666666666,
+        0.9166666666666666
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_reversed",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          1.0333627900244042,
+          1.4675372253377994,
+          0.47481639391896113
+        ],
+        [
+          0.9587717580983826,
+          1.6172862356453788,
+          0.5640568135308058
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 87,
+        "1:100": 17,
+        "1:000": 49,
+        "0:010": 2,
+        "0:101": 3,
+        "0:100": 17,
+        "1:001": 6,
+        "1:110": 1,
+        "0:001": 6,
+        "0:110": 1,
+        "1:101": 3
+      },
+      "majority": 0.9583333333333334,
+      "exact": 0.7083333333333334,
+      "bit_success": [
+        0.90625,
+        0.9791666666666666,
+        0.78125
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_fixed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:110": 20,
+        "1:011": 22,
+        "1:010": 11,
+        "1:001": 19,
+        "1:101": 17,
+        "1:000": 17,
+        "1:100": 12,
+        "1:111": 52,
+        "0:000": 2,
+        "0:011": 3,
+        "0:010": 3,
+        "0:111": 6,
+        "0:110": 6,
+        "0:101": 2
+      },
+      "majority": 0.6666666666666666,
+      "exact": 0.3020833333333333,
+      "bit_success": [
+        0.6302083333333334,
+        0.640625,
+        0.5989583333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_fixed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:001": 20,
+        "1:000": 64,
+        "0:110": 4,
+        "0:001": 3,
+        "1:010": 15,
+        "1:110": 17,
+        "1:100": 35,
+        "0:000": 10,
+        "1:111": 10,
+        "1:011": 5,
+        "0:100": 2,
+        "0:010": 2,
+        "1:101": 4,
+        "0:011": 1
+      },
+      "majority": 0.7864583333333334,
+      "exact": 0.3854166666666667,
+      "bit_success": [
+        0.7760416666666666,
+        0.71875,
+        0.625
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_local",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "local",
+      "angles": [
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ],
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:011": 7,
+        "0:000": 10,
+        "1:111": 33,
+        "1:010": 2,
+        "0:111": 92,
+        "0:011": 14,
+        "1:101": 3,
+        "0:101": 3,
+        "0:110": 7,
+        "0:010": 4,
+        "1:110": 2,
+        "1:000": 4,
+        "0:100": 5,
+        "0:001": 6
+      },
+      "majority": 0.8385416666666666,
+      "exact": 0.6510416666666666,
+      "bit_success": [
+        0.8229166666666666,
+        0.8385416666666666,
+        0.7552083333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_1_identity",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:111": 38,
+        "0:011": 10,
+        "1:011": 19,
+        "1:111": 82,
+        "1:001": 4,
+        "0:101": 6,
+        "1:110": 14,
+        "1:100": 1,
+        "0:010": 2,
+        "1:101": 6,
+        "0:001": 1,
+        "0:110": 6,
+        "0:100": 1,
+        "1:010": 2
+      },
+      "majority": 0.9427083333333334,
+      "exact": 0.625,
+      "bit_success": [
+        0.8645833333333334,
+        0.9010416666666666,
+        0.8020833333333334
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_fixed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "fixed",
+      "angles": [
+        [
+          -0.33,
+          -0.33,
+          -0.33
+        ],
+        [
+          0.33,
+          0.33,
+          0.33
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:111": 75,
+        "1:111": 32,
+        "0:011": 20,
+        "0:110": 10,
+        "0:010": 5,
+        "0:101": 11,
+        "1:101": 3,
+        "1:100": 1,
+        "0:001": 8,
+        "0:100": 3,
+        "1:000": 5,
+        "1:011": 6,
+        "1:110": 3,
+        "0:000": 9,
+        "1:001": 1
+      },
+      "majority": 0.8333333333333334,
+      "exact": 0.5572916666666666,
+      "bit_success": [
+        0.8125,
+        0.7864583333333334,
+        0.71875
+      ]
+    },
+    {
+      "name": "validate_pinned_1_1_reversed",
+      "placement": "pinned",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          0.09570670808680372,
+          -0.042830932668727326,
+          0.260602391747341
+        ],
+        [
+          0.09919565292060288,
+          0.3397922813012021,
+          0.08553308689665218
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:011": 17,
+        "0:111": 82,
+        "0:000": 13,
+        "0:101": 9,
+        "1:111": 31,
+        "0:110": 12,
+        "0:010": 4,
+        "1:110": 4,
+        "1:000": 4,
+        "0:100": 1,
+        "1:101": 1,
+        "0:001": 5,
+        "1:011": 5,
+        "1:010": 2,
+        "1:100": 2
+      },
+      "majority": 0.8385416666666666,
+      "exact": 0.5885416666666666,
+      "bit_success": [
+        0.78125,
+        0.8177083333333334,
+        0.7395833333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_1_identity",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "identity",
+      "angles": [
+        [
+          6.283185307179586,
+          6.283185307179586,
+          6.283185307179586
+        ],
+        [
+          -6.283185307179586,
+          -6.283185307179586,
+          -6.283185307179586
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "0:011": 4,
+        "1:111": 58,
+        "1:110": 26,
+        "1:001": 13,
+        "0:110": 3,
+        "0:111": 16,
+        "1:011": 21,
+        "0:101": 6,
+        "1:101": 6,
+        "1:100": 11,
+        "1:000": 18,
+        "0:000": 4,
+        "1:010": 5,
+        "0:001": 1
+      },
+      "majority": 0.7291666666666666,
+      "exact": 0.3854166666666667,
+      "bit_success": [
+        0.6510416666666666,
+        0.6927083333333334,
+        0.65625
+      ]
+    },
+    {
+      "name": "validate_pinned_0_1_mean",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 1,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.986051040717335,
+          1.5707963267948966,
+          0.5360399662272892
+        ],
+        [
+          7.269236347896921,
+          7.853981633974483,
+          6.819225273406875
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "1:111": 46,
+        "1:110": 2,
+        "0:001": 4,
+        "0:011": 28,
+        "0:111": 86,
+        "0:000": 2,
+        "1:011": 9,
+        "0:101": 3,
+        "1:001": 4,
+        "0:110": 3,
+        "1:101": 3,
+        "1:100": 1,
+        "0:010": 1
+      },
+      "majority": 0.9375,
+      "exact": 0.6875,
+      "bit_success": [
+        0.953125,
+        0.9114583333333334,
+        0.75
+      ]
+    },
+    {
+      "name": "validate_cci_t_0_0_reversed",
+      "placement": "cci_t",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -1.1323882702735715,
+          -0.09966865249116202,
+          -0.6424117846054221
+        ],
+        [
+          -1.0903068412606916,
+          0.05693417403492974,
+          -0.5281117906554245
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:000": 84,
+        "0:000": 25,
+        "0:001": 16,
+        "1:001": 47,
+        "1:100": 4,
+        "1:010": 5,
+        "0:010": 3,
+        "1:011": 3,
+        "1:101": 3,
+        "0:011": 1,
+        "1:110": 1
+      },
+      "majority": 0.9583333333333334,
+      "exact": 0.5677083333333334,
+      "bit_success": [
+        0.6354166666666666,
+        0.9322916666666666,
+        0.9583333333333334
+      ]
+    },
+    {
+      "name": "validate_cci_t_1_0_reversed",
+      "placement": "cci_t",
+      "active": true,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "reversed",
+      "angles": [
+        [
+          -0.23815900712318822,
+          -0.024767009805130327,
+          -0.34422637300005565
+        ],
+        [
+          -0.121027219809205,
+          -0.034469100999508014,
+          -0.3392926144540447
+        ]
+      ],
+      "native_twoq": 8,
+      "depth": 57,
+      "physical": [
+        20,
+        22,
+        36,
+        21,
+        23
+      ],
+      "joint_counts": {
+        "1:011": 7,
+        "1:000": 56,
+        "0:000": 11,
+        "1:010": 18,
+        "1:110": 15,
+        "0:001": 4,
+        "1:100": 37,
+        "1:101": 10,
+        "1:111": 5,
+        "1:001": 21,
+        "0:010": 3,
+        "0:110": 2,
+        "0:011": 1,
+        "0:111": 1,
+        "0:100": 1
+      },
+      "majority": 0.7864583333333334,
+      "exact": 0.3489583333333333,
+      "bit_success": [
+        0.7447916666666666,
+        0.7291666666666666,
+        0.6302083333333334
+      ]
+    },
+    {
+      "name": "validate_pinned_0_0_mean",
+      "placement": "pinned",
+      "active": false,
+      "ticks": 1248,
+      "bit": 0,
+      "axis": "X",
+      "arm": "mean",
+      "angles": [
+        [
+          0.986051040717335,
+          1.5707963267948966,
+          0.5360399662272892
+        ],
+        [
+          7.269236347896921,
+          7.853981633974483,
+          6.819225273406875
+        ]
+      ],
+      "native_twoq": 0,
+      "depth": 13,
+      "physical": [
+        136,
+        142,
+        144,
+        143,
+        123
+      ],
+      "joint_counts": {
+        "0:000": 100,
+        "0:100": 36,
+        "1:010": 2,
+        "1:100": 13,
+        "1:000": 30,
+        "0:101": 2,
+        "0:010": 1,
+        "0:001": 4,
+        "1:001": 2,
+        "0:110": 1,
+        "1:101": 1
+      },
+      "majority": 0.9791666666666666,
+      "exact": 0.6770833333333334,
+      "bit_success": [
+        0.953125,
+        0.9791666666666666,
+        0.7239583333333334
+      ]
+    }
+  ],
+  "validate_usage": {
+    "quantum_seconds": 0,
+    "seconds": 0,
+    "status": "pending"
+  },
+  "summary": {
+    "pinned_0_fixed": {
+      "exact": 0.2578125,
+      "majority": 0.6901041666666666
+    },
+    "pinned_0_mean": {
+      "exact": 0.6822916666666667,
+      "majority": 0.9583333333333333
+    },
+    "pinned_0_local": {
+      "exact": 0.671875,
+      "majority": 0.9583333333333333
+    },
+    "pinned_0_reversed": {
+      "exact": 0.6692708333333334,
+      "majority": 0.9635416666666667
+    },
+    "pinned_0_identity": {
+      "exact": 0.26302083333333337,
+      "majority": 0.7552083333333333
+    },
+    "pinned_1_fixed": {
+      "exact": 0.5703125,
+      "majority": 0.8541666666666667
+    },
+    "pinned_1_mean": {
+      "exact": 0.6901041666666667,
+      "majority": 0.8619791666666667
+    },
+    "pinned_1_local": {
+      "exact": 0.7317708333333333,
+      "majority": 0.8697916666666666
+    },
+    "pinned_1_reversed": {
+      "exact": 0.6458333333333333,
+      "majority": 0.8541666666666666
+    },
+    "pinned_1_identity": {
+      "exact": 0.6744791666666667,
+      "majority": 0.8541666666666667
+    },
+    "cci_t_0_fixed": {
+      "exact": 0.6015625,
+      "majority": 0.921875
+    },
+    "cci_t_0_mean": {
+      "exact": 0.578125,
+      "majority": 0.9479166666666667
+    },
+    "cci_t_0_local": {
+      "exact": 0.5729166666666666,
+      "majority": 0.9505208333333333
+    },
+    "cci_t_0_reversed": {
+      "exact": 0.5807291666666667,
+      "majority": 0.9479166666666667
+    },
+    "cci_t_0_identity": {
+      "exact": 0.625,
+      "majority": 0.9505208333333334
+    },
+    "cci_t_1_fixed": {
+      "exact": 0.34375,
+      "majority": 0.7265625
+    },
+    "cci_t_1_mean": {
+      "exact": 0.36979166666666663,
+      "majority": 0.7291666666666666
+    },
+    "cci_t_1_local": {
+      "exact": 0.3776041666666667,
+      "majority": 0.7447916666666666
+    },
+    "cci_t_1_reversed": {
+      "exact": 0.36979166666666663,
+      "majority": 0.734375
+    },
+    "cci_t_1_identity": {
+      "exact": 0.4244791666666667,
+      "majority": 0.7708333333333333
+    }
+  },
+  "factor_transfer": "Pending independent validation review; no factoring claim"
+}
