@@ -1,0 +1,24 @@
+name: QRR stitched reference audit
+on:
+  push:
+    branches: [experiment/qrr-stitched-reference-audit]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy qiskit
+      - run: python -u hardware/qrr_stitched_reference_audit.py | tee stitched-reference-audit.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stitched-reference-audit
+          path: stitched-reference-audit.jsonl
