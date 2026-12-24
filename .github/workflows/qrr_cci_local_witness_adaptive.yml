@@ -35,6 +35,26 @@ jobs:
           assert abs(f['conditional'][0][0]['angle']+math.pi/2)<1e-9
           assert abs(f['conditional'][1][0]['angle']-math.pi/2)<1e-9
           PY
+      - name: Test topology selection with missing T2
+        run: |
+          PYTHONPATH=hardware python - <<'PY'
+          from qrr_cci_local_witness_adaptive import layouts,PIN
+          from types import SimpleNamespace
+          class BackendPropertyError(Exception):pass
+          class Props:
+              def readout_error(self,i):return .01
+              def t2(self,i):
+                  if i==72:raise BackendPropertyError('missing T2')
+                  return 100e-6
+              def is_qubit_operational(self,i):return True
+          edges=[(143,136),(143,142),(143,144),(136,123),(5,6),(5,7),(5,8),(6,9),(71,72),(71,73),(71,74),(72,75)]
+          class Backend:
+              num_qubits=145
+              coupling_map=SimpleNamespace(get_edges=lambda:edges)
+              target={'cz':{e:SimpleNamespace(error=.01) for e in edges}}
+              def properties(self,refresh=False):return Props()
+          assert layouts(Backend())=={'pinned':PIN,'cci_t':[6,7,8,5,9]}
+          PY
       - shell: bash
         env:
           IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
