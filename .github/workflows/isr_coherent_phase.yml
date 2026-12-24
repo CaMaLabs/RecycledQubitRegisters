@@ -1,7 +1,7 @@
-name: ISR coherent phase
+name: ISR coherent phase strict audit
 on:
   push:
-    branches: [experiment/isr-coherent-phase]
+    branches: [experiment/isr-coherent-phase-strict]
   workflow_dispatch:
 jobs:
   sweep:
@@ -20,7 +20,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install numpy qiskit
-      - run: python -u hardware/qrr_isr_coherent_phase.py --width ${{ matrix.size }} | tee results.jsonl
+      - shell: bash
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_isr_coherent_phase.py --width ${{ matrix.size }} | tee results.jsonl
+          test "$(grep -c '\"audit\": \"ISR_coherent_phase\"' results.jsonl)" -eq 18
       - uses: actions/upload-artifact@v4
         if: always()
         with:
