@@ -34,12 +34,14 @@ def layouts(b):
                     e=b.target[name][edge].error
                     if e is not None:return float(e)
                 except (KeyError,TypeError,AttributeError):pass
-        return .1
+        raise ValueError(f'Missing native entangler error for {s}-{i}')
+    props=b.properties(refresh=True)
+    if props is None:raise RuntimeError('No current backend calibration')
     def rank(p):
         data,s,w=p[:3],p[3],p[4]
-        props=b.properties()
+        if not all(props.is_qubit_operational(i) for i in p):raise ValueError('Nonoperational qubit')
         return sum(2*error(s,i)+float(props.readout_error(i))+10e-6/max(float(props.t2(i)),1e-9) for i in data)+float(props.readout_error(w))+10e-6/max(float(props.t2(w)),1e-9)
-    candidates=[]
+    candidates=[];skipped=Counter()
     for s,ns in g.items():
         if len(ns)!=3:continue
         data=sorted(ns)
@@ -47,7 +49,13 @@ def layouts(b):
             p=data+[s,w]
             if not set(p)&set(PIN):
                 try:candidates.append((rank(p),p))
-                except (TypeError,ValueError,KeyError,AttributeError):continue
+                except Exception as exc:
+                    # IBM BackendPropertyError is not a ValueError. Reject only
+                    # incomplete candidate records, not unknown programming errors.
+                    if not isinstance(exc,(TypeError,ValueError,KeyError,AttributeError)) and type(exc).__name__!='BackendPropertyError':raise
+                    skipped[type(exc).__name__+': '+str(exc)[:120]]+=1
+                    continue
+    print(json.dumps(dict(placement_candidates=len(candidates),rejected_calibration_candidates=dict(skipped))),flush=True)
     if not candidates:raise RuntimeError('No independent calibrated star')
     assert set(PIN[:3])<=g[PIN[3]]
     return {'pinned':PIN,'cci_t':min(candidates)[1]}
