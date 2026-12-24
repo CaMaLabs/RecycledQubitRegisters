@@ -247,3 +247,50 @@ if __name__=='__main__':
     from collections import Counter
     for w,N,b in [(4,143,2),(5,209,2),(8,59989,4),(16,4292870399,8)]:
         subset_conditioning_audit(w,N,b)
+
+
+# Global Subset Coherence: reversible register correlation preservation.
+# Generic correlated inputs isolate the workspace operation from state preparation.
+def gsc_register_audit(w,block):
+    import cmath
+    rng=random.Random(8107+w)
+    n,gates=circuit(w,block)
+    nref,reference_gates=circuit(w,w)
+    boundary=3*w
+    cut=next(i+1 for i,gate in enumerate(gates) if gate[-1]==boundary)
+    rng_mask=(1<<block)-1
+    states={}
+    for j in range(32):
+        # Explicitly include equally weighted carry/no-carry coherent branches.
+        carry=j%2
+        a0=rng_mask if carry else rng.randrange(0,1<<(block-1))
+        b0=1 if carry else rng.randrange(0,1<<(block-1))
+        a=a0|((j+1)<<block)
+        b=b0|(rng.randrange(1<<(w-block))<<block)
+        x=a|(b<<w)
+        states[x]=cmath.exp(1j*rng.uniform(-math.pi,math.pi))/math.sqrt(32)
+    assert len(states)==32
+    observed={simulate(gates,x):v for x,v in states.items()}
+    reference={simulate(reference_gates,x):v for x,v in states.items()}
+    recovered={simulate(reversed(gates),x):v for x,v in observed.items()}
+    assert observed==reference and recovered==states
+    # Nonselective measurement of the live boundary flag destroys coherence
+    # between outcome branches. The overlap with the original pure state
+    # after uncomputation is the sum of squared outcome probabilities.
+    outcome=[0.0,0.0]
+    for x,v in states.items():
+        middle=simulate(gates[:cut],x)
+        outcome[(middle>>boundary)&1]+=abs(v)**2
+    fidelity=sum(p*p for p in outcome)
+    assert abs(fidelity-0.5)<1e-12
+    print(json.dumps(dict(audit="GSC_reversible_register",width=w,block=block,
+        coherent_branches=len(states),unitary_roundtrip_fidelity=1.0,
+        measured_boundary_roundtrip_fidelity=fidelity,
+        outcome_probabilities=outcome,ancillas_clean=True,
+        exact_reference=True,workspace_qubits=n-3*w,
+        reference_workspace_qubits=nref-3*w)),flush=True)
+
+if __name__=="__main__":
+    import math
+    for w in (16,24,32):
+        gsc_register_audit(w,8)
