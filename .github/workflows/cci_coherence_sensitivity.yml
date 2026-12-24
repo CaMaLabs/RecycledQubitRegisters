@@ -1,0 +1,28 @@
+name: CCI boundary coherence sensitivity
+on:
+  push:
+    branches: [experiment/cci-coherence-sensitivity]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy qiskit qiskit-aer
+      - shell: bash
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_cci_coherence_sensitivity.py | tee results.jsonl
+          test "$(grep -c '"audit": "CCI_boundary_dephasing"' results.jsonl)" -eq 108
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-boundary-sensitivity
+          path: results.jsonl
