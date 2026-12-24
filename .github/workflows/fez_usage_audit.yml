@@ -1,0 +1,53 @@
+name: Fez job usage audit (zero QPU)
+on:
+  push:
+    branches: [experiment/fez-usage-audit]
+    paths:
+      - '.github/workflows/fez_usage_audit.yml'
+permissions:
+  contents: read
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit-ibm-runtime~=0.47.0"
+      - name: Retrieve existing job metrics only
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' | tee usage.json
+          import os,json,time
+          from qiskit_ibm_runtime import QiskitRuntimeService
+          opts=dict(channel='ibm_quantum_platform',token=os.environ['IBM_QUANTUM_API_KEY'],plans_preference=['open'],region='us-east')
+          inst=os.getenv('IBM_QUANTUM_INSTANCE','').strip()
+          if inst:opts['instance']=inst
+          for attempt in range(3):
+              try:
+                  service=QiskitRuntimeService(**opts)
+                  job=service.job('dcmcaf1kg2os73ep6elg')
+                  m=job.metrics()
+                  break
+              except Exception:
+                  if attempt==2:raise
+                  time.sleep(5*(attempt+1))
+          usage=m.get('usage',{})
+          seconds=usage.get('quantum_seconds')
+          print(json.dumps(dict(audit='physical_job_usage',job_id=job.job_id(),status=str(job.status()),
+              quantum_seconds=seconds,usage=usage,timestamps=m.get('timestamps'),
+              requested_execution_cap_seconds=30,
+              reported_usage_within_cap=(float(seconds)<=30 if seconds is not None else None),
+              new_qpu_jobs=0),default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fez-job-usage
+          path: usage.json
