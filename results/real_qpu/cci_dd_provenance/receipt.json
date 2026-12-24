@@ -1,0 +1,257 @@
+{
+  "experiment": "CCI_existing_preparation_matched_DD_hardware",
+  "research_lead": "Chase Lunsford / CaMaLabs",
+  "utc": "2026-12-24T07:27:38.717880+00:00",
+  "git_sha": "75bba3a377d861499bfaaa67044131057c8e76ee",
+  "workflow_run": "51535975182",
+  "status": "PARTIAL_OR_PENDING",
+  "paid_runtime_authorized": false,
+  "shots_per_circuit": 256,
+  "max_jobs": 2,
+  "max_execution_time_seconds_per_job": 15,
+  "aggregate_requested_cap_seconds": 30,
+  "max_native_twoq": 800,
+  "max_depth": 2000,
+  "simulator_fallback": false,
+  "jobs": [
+    {
+      "arm": "dd_off",
+      "dd_enabled": false,
+      "status": "SUBMITTED_RESULT_PENDING_OR_ERROR",
+      "job_id": "dcmcis1kg2os73ep6ra0",
+      "calibration": {
+        "backend": "ibm_fez",
+        "captured_at_utc": "2026-12-24T07:27:44.592670+00:00",
+        "calibration_timestamp": "2026-12-24 06:53:59+00:00",
+        "snapshot": "calibration_dd_off.json",
+        "calibration_sha256": "1706b892c47d160e2e017e2c80410cc40b2824373f4bb03f8337d9f7d9026bc5",
+        "empirical_reference": "results/real_qpu/calibration/fez_empirical_2026-12-24Z.json",
+        "empirical_reference_sha256": "060e5eb21b4fc5f60e3fab8fb2ec03f3a667703f72fec4bab19dc57826f02ac7"
+      },
+      "final_open_plan_proof": true,
+      "reason": "RuntimeJobTimeoutError"
+    },
+    {
+      "arm": "dd_XX",
+      "dd_enabled": true,
+      "status": "MEASURED_REAL_QPU",
+      "job_id": "dcmcis9kg2os73ep6rag",
+      "calibration": {
+        "backend": "ibm_fez",
+        "captured_at_utc": "2026-12-24T07:27:45.154025+00:00",
+        "calibration_timestamp": "2026-12-24 06:53:59+00:00",
+        "snapshot": "calibration_dd_XX.json",
+        "calibration_sha256": "0811407dff50d8bdc9aa618d2e19a54a891afb1c2d84b726ba83ed145fc1e768",
+        "empirical_reference": "results/real_qpu/calibration/fez_empirical_2026-12-24Z.json",
+        "empirical_reference_sha256": "060e5eb21b4fc5f60e3fab8fb2ec03f3a667703f72fec4bab19dc57826f02ac7"
+      },
+      "final_open_plan_proof": true,
+      "measurements": [
+        {
+          "name": "cci_143_preparation",
+          "N": 143,
+          "width": 4,
+          "ideal": {
+            "success_probability": 0.24999999999999983,
+            "low_constraint_probability": 0.9999999999999993
+          },
+          "native_twoq": 115,
+          "depth": 284,
+          "physical_layout": [
+            24,
+            25,
+            3,
+            22,
+            16,
+            21,
+            23,
+            93,
+            146,
+            115,
+            1,
+            6
+          ],
+          "eligible": true,
+          "calibration_sha256": "4e4e3ba2f1b5d24f3ceda71c1f8b795efd312c819e24d422b2c98a25ce0597f2",
+          "shots": 256,
+          "joint_counts": {
+            "15x1": 12,
+            "5x3": 13,
+            "11x15": 3,
+            "11x5": 12,
+            "1x11": 2,
+            "3x5": 23,
+            "7x1": 7,
+            "7x9": 8,
+            "11x13": 6,
+            "7x3": 3,
+            "3x13": 7,
+            "1x7": 13,
+            "13x3": 9,
+            "5x15": 6,
+            "9x5": 4,
+            "11x1": 6,
+            "1x5": 3,
+            "1x3": 6,
+            "13x11": 9,
+            "15x5": 4,
+            "9x9": 1,
+            "3x1": 4,
+            "13x5": 2,
+            "5x5": 2,
+            "15x11": 3,
+            "5x1": 5,
+            "1x15": 11,
+            "13x1": 6,
+            "9x15": 4,
+            "15x13": 3,
+            "15x3": 3,
+            "15x9": 4,
+            "13x7": 3,
+            "9x7": 10,
+            "3x11": 2,
+            "9x3": 5,
+            "9x1": 3,
+            "5x11": 4,
+            "9x13": 2,
+            "3x9": 3,
+            "5x9": 2,
+            "3x3": 2,
+            "7x5": 2,
+            "5x7": 4,
+            "13x13": 1,
+            "11x11": 1,
+            "9x11": 1,
+            "11x7": 1,
+            "11x9": 3,
+            "5x13": 2,
+            "3x7": 1
+          },
+          "success_probability": 0.05859375,
+          "low_constraint_probability": 0.359375
+        },
+        {
+          "name": "bell_10us_control",
+          "N": null,
+          "width": null,
+          "ideal": {
+            "positive_xx_parity": 1.0
+          },
+          "native_twoq": 1,
+          "depth": 11,
+          "physical_layout": [
+            136,
+            143
+          ],
+          "eligible": true,
+          "calibration_sha256": "4e4e3ba2f1b5d24f3ceda71c1f8b795efd312c819e24d422b2c98a25ce0597f2",
+          "shots": 256,
+          "counts": {
+            "00": 105,
+            "10": 37,
+            "11": 87,
+            "01": 27
+          },
+          "positive_xx_parity": 0.75
+        }
+      ],
+      "usage": {
+        "quantum_seconds": 0,
+        "seconds": 0,
+        "status": "pending"
+      }
+    }
+  ],
+  "backend": "ibm_fez",
+  "verified_plan": "open",
+  "compile_calibration": {
+    "backend": "ibm_fez",
+    "captured_at_utc": "2026-12-24T07:27:43.562574+00:00",
+    "calibration_timestamp": "2026-12-24 06:53:59+00:00",
+    "snapshot": "calibration_compile.json",
+    "calibration_sha256": "4e4e3ba2f1b5d24f3ceda71c1f8b795efd312c819e24d422b2c98a25ce0597f2",
+    "empirical_reference": "results/real_qpu/calibration/fez_empirical_2026-12-24Z.json",
+    "empirical_reference_sha256": "060e5eb21b4fc5f60e3fab8fb2ec03f3a667703f72fec4bab19dc57826f02ac7"
+  },
+  "preflight": [
+    {
+      "name": "cci_143_preparation",
+      "N": 143,
+      "width": 4,
+      "ideal": {
+        "success_probability": 0.24999999999999983,
+        "low_constraint_probability": 0.9999999999999993
+      },
+      "native_twoq": 115,
+      "depth": 284,
+      "physical_layout": [
+        24,
+        25,
+        3,
+        22,
+        16,
+        21,
+        23,
+        93,
+        146,
+        115,
+        1,
+        6
+      ],
+      "eligible": true,
+      "calibration_sha256": "4e4e3ba2f1b5d24f3ceda71c1f8b795efd312c819e24d422b2c98a25ce0597f2"
+    },
+    {
+      "name": "cci_209_preparation",
+      "N": 209,
+      "width": 5,
+      "ideal": {
+        "success_probability": 0.12499999999999911,
+        "low_constraint_probability": 0.9999999999999944
+      },
+      "native_twoq": 781,
+      "depth": 2008,
+      "physical_layout": [
+        111,
+        108,
+        98,
+        97,
+        109,
+        118,
+        107,
+        106,
+        110,
+        129,
+        77,
+        83,
+        72,
+        58,
+        6
+      ],
+      "eligible": false,
+      "calibration_sha256": "4e4e3ba2f1b5d24f3ceda71c1f8b795efd312c819e24d422b2c98a25ce0597f2"
+    },
+    {
+      "name": "bell_10us_control",
+      "N": null,
+      "width": null,
+      "ideal": {
+        "positive_xx_parity": 1.0
+      },
+      "native_twoq": 1,
+      "depth": 11,
+      "physical_layout": [
+        136,
+        143
+      ],
+      "eligible": true,
+      "calibration_sha256": "4e4e3ba2f1b5d24f3ceda71c1f8b795efd312c819e24d422b2c98a25ce0597f2"
+    }
+  ],
+  "circuit_sha256": {
+    "cci_143_preparation_native.qpy": "5702da58f4729b327622dec753d2f4d76240b663cf0fdc13cf69dbc9473dd33c",
+    "bell_10us_control_native.qpy": "cae0d738f9801f0bb62368f116f825ecd665e908796664d8f2a354b4855d408c",
+    "bell_10us_control_logical.qpy": "d685880c540f25128460713188f336f97ae40a8c684914dcc5562694edc05921",
+    "cci_143_preparation_logical.qpy": "5d6434a405704f04ebe98075ea66de800d107baa3e09d3c8f7e4799cf0f2958b"
+  }
+}
