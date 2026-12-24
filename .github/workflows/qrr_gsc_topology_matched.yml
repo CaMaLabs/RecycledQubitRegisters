@@ -1,0 +1,63 @@
+name: GSC matched topology and recursive phase witness (Open Plan)
+on:
+  push:
+    branches: [experiment/gsc-forward-hardware]
+    paths: ['.github/workflows/qrr_gsc_topology_matched.yml']
+permissions:
+  contents: write
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact independent recursive phase interference test (no QPU)
+        run: |
+          set -euo pipefail
+          mkdir -p results/real_qpu/gsc_topology_matched
+          python -u hardware/qrr_recursive_phase_witness.py | tee results/real_qpu/gsc_topology_matched/recursive_phase_witness.jsonl
+      - name: Confirm previous physical batch completed
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('results/real_qpu/gsc_forward_w2_corrected/receipt.json'))
+          assert d['status']=='MEASURED_REAL_QPU'
+          assert d['job_id']=='dcmndcpkg2os73epl5ug'
+          assert len(d['results'])==8 and d['paid_runtime_authorized'] is False
+          PY
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Compare placements under frozen caps
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_gsc_topology_matched_hardware.py | tee topology.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gsc-topology-matched-provenance
+          path: |
+            results/real_qpu/gsc_topology_matched/
+            topology.jsonl
+      - name: Archive calibration and receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=results/real_qpu/gsc_topology_matched
+          if [ -d "$dir" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            find "$dir" -maxdepth 1 -type f \( -name '*.json' -o -name '*.jsonl' \) -exec git add -f {} +
+            if ! git diff --cached --quiet; then
+              git commit -m "results: matched GSC topology and recursive phase witnesses"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
+          fi
