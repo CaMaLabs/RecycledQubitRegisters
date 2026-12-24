@@ -186,3 +186,64 @@ if __name__=='__main__':
         assert a['one_round']==b['one_round']
         print(json.dumps(dict(audit='toy_oracle_equivalence',monolithic=a,
                               stitched=b,probability_difference=0.0)),flush=True)
+
+
+# Exact sparse-state correlation audit of existing CCI preparation.
+# Unlike the arithmetic gate audit, this is not a gate synthesis.
+from collections import defaultdict
+import math
+import json
+
+def subset_conditioning_audit(w,N,b):
+    M=1<<w
+    B=1<<b
+    H=M//B
+    low=defaultdict(set)
+    high_count=Counter()
+    sites=0
+    marked=0
+    # Existing monolithic conditioned state, partitioned into paired factor blocks.
+    for p in range(1,M,2):
+        q=N*pow(p,-1,M)%M
+        pl,ph=p%B,p//B
+        ql,qh=q%B,q//B
+        # Explicit independently evaluated cross-block consistency check.
+        assert (pl*ql-N)%B==0
+        assert (pl*ql+B*(pl*qh+ph*ql)+B*B*ph*qh-N)%M==0
+        low[(pl,ql)].add((ph,qh))
+        high_count[(ph,qh)]+=1
+        sites+=1
+        marked+=int(p*q==N)
+    # Pure state reduced-density purity across paired low/high factor blocks.
+    groups=list(low.values())
+    purity=sum(len(a&b)**2 for a in groups for b in groups)/(sites*sites)
+    # Independent block control: tensor product of the original reduced states.
+    # Diagonal probabilities factor, while each marginal is unchanged.
+    independent_consistent=0
+    independent_marked=0
+    for (pl,ql),partners in low.items():
+        for (ph,qh),count in high_count.items():
+            p=pl+B*ph
+            q=ql+B*qh
+            multiplicity=len(partners)*count
+            if (p*q-N)%M==0:
+                independent_consistent+=multiplicity
+            if p*q==N:
+                independent_marked+=multiplicity
+    # Independent control has same local marginals, but no inter-block correlation.
+    initial=marked/sites
+    print(json.dumps(dict(audit='factor_subset_conditioning',width=w,N=N,
+                          blocks=[b,w-b],basis_support=sites,
+                          boundary_consistency=1.0,
+                          independent_boundary_consistency=independent_consistent/(sites*sites),
+                          reduced_purity=purity,
+                          effective_schmidt_rank=1/purity,
+                          initial=initial,
+                          independent_initial=independent_marked/(sites*sites),
+                          ideal_one_round=math.sin(3*math.asin(math.sqrt(initial)))**2,
+                          state_model_only=True)),flush=True)
+
+if __name__=='__main__':
+    from collections import Counter
+    for w,N,b in [(4,143,2),(5,209,2),(8,59989,4),(16,4292870399,8)]:
+        subset_conditioning_audit(w,N,b)
