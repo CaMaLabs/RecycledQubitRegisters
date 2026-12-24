@@ -1,0 +1,36 @@
+name: Fez Bell Ramsey sweep (Open Plan)
+on:
+  push:
+    branches: [experiment/fez-bell-ramsey-sweep]
+    paths:
+      - '.github/workflows/fez_bell_ramsey_sweep.yml'
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0"
+      - name: Run one guarded physical phase sweep
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -euo pipefail
+          python -u hardware/fez_bell_ramsey_sweep.py | tee ramsey-provenance.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fez-bell-ramsey-sweep
+          path: |
+            results/real_qpu/fez_bell_ramsey_sweep/
+            ramsey-provenance.jsonl
