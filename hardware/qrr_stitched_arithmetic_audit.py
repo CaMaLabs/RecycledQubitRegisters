@@ -294,3 +294,48 @@ if __name__=="__main__":
     import math
     for w in (16,24,32):
         gsc_register_audit(w,8)
+
+
+# Repeated reversible arithmetic on permuted logical registers.
+def gsc_lifetime_audit(w,block,steps):
+    import cmath
+    rng=random.Random(9207+w+steps)
+    n,g=circuit(w,block)
+    nr,rg=circuit(w,w)
+    work=n-3*w
+    refwork=nr-3*w
+    mask=(1<<w)-1
+    states={rng.randrange(1<<(3*w)):cmath.exp(1j*rng.uniform(-math.pi,math.pi))
+            for _ in range(32)}
+    scale=math.sqrt(len(states))
+    states={x:v/scale for x,v in states.items()}
+    reuse=states.copy();fresh=states.copy();reference=states.copy()
+    operations=[]
+    for t in range(steps):
+        # Cycle the roles; each operation actually consumes the previous output.
+        ids=[(t+i)%3 for i in range(3)]
+        data=[ids[i]*w+j for i in range(3) for j in range(w)]
+        def remap(gs,mp):
+            return [tuple(mp[i] for i in gate) for gate in gs]
+        a=remap(g,data+list(range(3*w,3*w+work)))
+        b=remap(g,data+list(range(3*w+t*work,3*w+(t+1)*work)))
+        c=remap(rg,data+list(range(3*w,3*w+refwork)))
+        def run(gs,ss):
+            gs=tuple(gs)
+            return {simulate(gs,x):v for x,v in ss.items()}
+        reuse=run(a,reuse);fresh=run(b,fresh);reference=run(c,reference)
+        assert reuse==fresh==reference
+        assert all(x>>(3*w)==0 for x in reuse)
+        operations.extend(a)
+    assert run(reversed(operations),reuse)==states
+    print(json.dumps(dict(audit="GSC_workspace_lifetime",width=w,block=block,
+        operations=steps,coherent_branches=len(states),
+        exact_stage_equivalence=True,clean_after_each_stage=True,
+        roundtrip_fidelity=1.0,reused_workspace=work,
+        fresh_workspace=steps*work,monolithic_reused_workspace=refwork,
+        logical_gates=len(operations))),flush=True)
+
+if __name__=="__main__":
+    for w in (16,24,32):
+        for steps in (4,8):
+            gsc_lifetime_audit(w,8,steps)
