@@ -370,3 +370,48 @@ def gsc_block_sweep(w):
 if __name__=="__main__":
     for w in (16,32,64,128):
         gsc_block_sweep(w)
+
+
+# Small-instance gate audit on the existing ideal conditioned state.
+# Preparation and reflection remain state-model operations; the arithmetic
+# compute/uncompute is evaluated on every nonzero basis branch.
+def cci_gsc_toy_oracle(w,N,block):
+    import cmath
+    M=1<<w
+    labels=[(p,N*pow(p,-1,M)%M) for p in range(1,M,2)]
+    rng=random.Random(5113+w)
+    for phase_type in ('uniform','random_complex'):
+        phases=[1.0 if phase_type=='uniform' else cmath.exp(1j*rng.uniform(-math.pi,math.pi))
+                for p,q in labels]
+        inputs={p|(q<<w):v/math.sqrt(len(labels)) for (p,q),v in zip(labels,phases)}
+        def run(b):
+            g,pos,n=product_program(w,b)
+            step=compile_gates(g);back=step[::-1]
+            out={}
+            for x,v in inputs.items():
+                y=apply(step,x)
+                p=x&(M-1);q=(x>>w)&(M-1)
+                product=(y>>pos)&((1<<(2*w))-1)
+                assert product==p*q
+                recovered=apply(back,y)
+                assert recovered==x
+                out[recovered]=(-v if product==N else v)
+            return out,n
+        ref,nref=run(2*w)
+        stitched,n=run(block)
+        assert ref==stitched
+        initial=sum(abs(v)**2 for x,v in inputs.items() if (x&(M-1))*((x>>w)&(M-1))==N)
+        dot=sum(inputs[x].conjugate()*v for x,v in stitched.items())
+        amplified={x:2*inputs[x]*dot-v for x,v in stitched.items()}
+        prob=sum(abs(v)**2 for x,v in amplified.items() if (x&(M-1))*((x>>w)&(M-1))==N)
+        expected_prob=math.sin(3*math.asin(math.sqrt(initial)))**2
+        assert abs(prob-expected_prob)<1e-12
+        print(json.dumps(dict(audit='CCI_GSC_toy_oracle',width=w,N=N,block=block,
+            state=phase_type,branches=len(inputs),initial_probability=initial,
+            ideal_one_round=prob,phase_equivalence=True,ancillas_clean=True,
+            stitched_product_qubits=n,monolithic_product_qubits=nref,
+            state_preparation_and_reflection_modeled=True)),flush=True)
+
+if __name__=='__main__':
+    for w,N,b in [(4,143,2),(5,209,4),(8,59989,8)]:
+        cci_gsc_toy_oracle(w,N,b)
