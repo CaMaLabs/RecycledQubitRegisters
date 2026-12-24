@@ -1,0 +1,32 @@
+name: ISR shared parity
+on:
+  push:
+    branches: [experiment/isr-shared-parity]
+  workflow_dispatch:
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [4, 6, 8, 10]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy qiskit
+      - shell: bash
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_isr_shared_parity.py --width ${{ matrix.width }} | tee results.jsonl
+          test "$(grep -c '"audit": "ISR_shared_parity"' results.jsonl)" -eq 24
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-parity-${{ matrix.width }}
+          path: results.jsonl
