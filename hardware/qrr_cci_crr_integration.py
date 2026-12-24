@@ -429,6 +429,47 @@ def orbit_prob(w,N,factors,masks,x):
   for idx in perm:a=np.cos(x[1])*a-1j*np.sin(x[1])*a[idx]
   prob+=float(np.sum(abs(a[r==0])**2))
  return prob
+
+# Independent small-register reflection audit, using arbitrary synthetic odd
+# constants and full complex amplitudes rather than a factor-recovery score.
+def audit_reflection():
+    rng = np.random.default_rng(371)
+    max_error = 0.0
+    cases = 0
+    for w, N in [(4, 101), (4, 137), (5, 301)]:
+        n = 6*w+1
+        ps = list(range((1<<(w-1))+1, 1<<w, 2))
+        keys = [encoded(w,N,p) for p in ps]
+        for masks in ([1], [1,2,3]):
+            for gamma,beta in [(0.27,-0.41), (1.13,0.32)]:
+                # Independent dense ideal reflection in the encoded subspace.
+                phase = np.array([np.exp(1j*gamma) if
+                    ((p*(N*pow(p,-1,1<<w)%(1<<w))-N)//(1<<w))%4==0
+                    else 1 for p in ps])
+                target = phase/np.sqrt(len(ps))
+                idx = np.arange(len(ps))
+                for mask in masks:
+                    target = np.cos(beta)*target-1j*np.sin(beta)*target[idx^mask]
+                vec = rng.normal(size=len(ps))+1j*rng.normal(size=len(ps))
+                vec /= np.linalg.norm(vec)
+                expected = vec-2*target*np.vdot(target,vec)
+                for label, circuit in [
+                    ('reference',reflection(w,N,masks,gamma,beta,False)),
+                    ('decoded',decoded_reflection(w,N,masks,gamma,beta))]:
+                    observed = sim(expand(circuit),dict(zip(keys,vec)))
+                    actual = np.array([observed.get(k,0) for k in keys])
+                    leakage = sum(abs(v)**2 for k,v in observed.items() if k not in keys)
+                    err = float(np.linalg.norm(actual-expected))
+                    max_error = max(max_error,err)
+                    cases += 1
+                    print(json.dumps(dict(audit='reflection',implementation=label,
+                        width=w,N=N,error=err,leakage=float(leakage))),flush=True)
+                    assert err < 1e-8 and leakage < 1e-12
+    print(json.dumps(dict(audit='reflection_summary',cases=cases,
+        max_error=max_error)),flush=True)
+
+audit_reflection()
+
 rng=np.random.default_rng(8217)
 for w in (8,):
  for _ in range(8):
