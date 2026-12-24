@@ -1,0 +1,39 @@
+name: CCI-T Open Plan hardware placement
+on:
+  push:
+    branches: [experiment/cci-t-open-hardware-placement]
+    paths:
+      - '.github/workflows/qrr_cci_t_open_hardware_placement.yml'
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Execute one strict open-only placement batch
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_cci_t_open_hardware_placement.py | tee placement-provenance.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-t-open-hardware-placement
+          path: |
+            results/real_qpu/cci_t_open_hardware_placement/
+            placement-provenance.jsonl
