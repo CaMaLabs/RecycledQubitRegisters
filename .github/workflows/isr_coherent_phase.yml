@@ -1,0 +1,28 @@
+name: ISR coherent phase
+on:
+  push:
+    branches: [experiment/isr-coherent-phase]
+  workflow_dispatch:
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [4, 6, 8]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy qiskit
+      - run: python -u hardware/qrr_isr_coherent_phase.py --width ${{ matrix.size }} | tee results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isr-phase-${{ matrix.size }}
+          path: results.jsonl
