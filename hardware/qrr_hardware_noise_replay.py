@@ -1,15 +1,15 @@
 """Replay the immutable, physically submitted QPY circuits under calibrated Aer noise.
 Read-only IBM calibration access; this script has no Runtime submission path.
 """
-import argparse,hashlib,json,math,os
+import argparse,hashlib,json,math,os,time
 from datetime import datetime,timezone
 from pathlib import Path
 from collections import Counter
 import numpy as np
 from qiskit import qpy
-from qiskit.quantum_info import Statevector
+from qiskit.quantum_info import Statevector,average_gate_fidelity
 from qiskit_aer import AerSimulator
-from qiskit_aer.noise import NoiseModel
+from qiskit_aer.noise import NoiseModel,thermal_relaxation_error,depolarizing_error
 from qiskit_ibm_runtime import QiskitRuntimeService
 
 def log(**d):
@@ -62,6 +62,39 @@ def exact_logical(qc,name):
         out[decode_key(' '.join(vals),qc,name)]+=float(probs[x])
     return dict(out)
 
+def historical_zero_temperature_model(props,backend,native,gate_error,readout):
+    # Explicit ground-state thermal model: no frequency value is required
+    # at zero excited-state population. All lifetimes and gate lengths are
+    # measured historical properties; absent nonvirtual values fail closed.
+    model=NoiseModel.from_backend_properties(props,gate_error=False,
+        readout_error=readout,thermal_relaxation=False)
+    used={(i.operation.name,tuple(native.find_bit(q).index for q in i.qubits))
+        for i in native.data if i.operation.name not in ('barrier','measure','rz')}
+    clipped=0;entries=[]
+    for name,qs in sorted(used):
+        duration=float(props.gate_length(name,list(qs)))
+        terms=[]
+        for q in qs:
+            t1=float(props.t1(q));t2=min(float(props.t2(q)),2*t1)
+            assert t1>0 and t2>0 and duration>=0
+            terms.append(thermal_relaxation_error(t1,t2,duration,excited_state_population=0.))
+        thermal=terms[0]
+        for other in terms[1:]:thermal=other.tensor(thermal)
+        error=thermal
+        dp=0.
+        if gate_error:
+            dim=2**len(qs)
+            f=float(average_gate_fidelity(thermal.to_quantumchannel()))
+            target=1-float(props.gate_error(name,list(qs)))
+            raw=(f-target)/max(f-1/dim,1e-12)
+            dp=min(max(raw,0.),dim*dim/(dim*dim-1))
+            clipped+=int(dp!=raw)
+            error=depolarizing_error(dp,len(qs)).compose(thermal)
+        model.add_quantum_error(error,name,list(qs))
+        entries.append(dict(gate=name,qubits=qs,gate_seconds=duration,depolarizing_parameter=dp))
+    return model,dict(thermal_assumption='zero excited-state population; virtual RZ treated as duration-free',
+                      includes_idle_delay_relaxation=False,clipped_gate_models=clipped,active_gate_models=len(entries))
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--input',required=True)
@@ -96,8 +129,14 @@ def main():
     opts=dict(channel='ibm_quantum_platform',token=token,plans_preference=['open'],region='us-east')
     inst=os.getenv('IBM_QUANTUM_INSTANCE','').strip()
     if inst:opts['instance']=inst
-    service=QiskitRuntimeService(**opts)
-    backend=service.backend(data['backend'])
+    for attempt in range(3):
+        try:
+            service=QiskitRuntimeService(**opts)
+            backend=service.backend(data['backend'])
+            break
+        except Exception:
+            if attempt==2:raise
+            time.sleep(5*(attempt+1))
     requested=datetime.fromisoformat(data['utc'])
     # Historical lookup may not be available for this credential / platform.
     # Never label a current snapshot as the run-time calibration.
@@ -123,10 +162,12 @@ def main():
            ('relaxation_only',False,False,True,512),
            ('combined',True,True,True,512)]
     for i,(mode,g,r,t,shots) in enumerate(modes):
-        model=None
+        model=None;model_detail={}
         if mode!='ideal_native':
             kwargs=dict(gate_error=g,readout_error=r,thermal_relaxation=t)
-            if props is not None:
+            if props is not None and t:
+                model,model_detail=historical_zero_temperature_model(props,backend,native,g,r)
+            elif props is not None:
                 model=NoiseModel.from_backend_properties(props,dt=backend.dt,**kwargs)
             else:model=NoiseModel.from_backend(backend,**kwargs)
         sim=AerSimulator(method='matrix_product_state',enable_truncation=True,max_parallel_threads=2,
@@ -141,7 +182,7 @@ def main():
         record=dict(audit='QRR_hardware_noise_replay',name=name,mode=mode,shots=shots,
            metrics=metrics(counts,name),hardware_metrics=metrics(actual,name),ideal_metrics=metrics(ideal,name),
            tv_vs_hardware=tv(counts,actual),tv_vs_ideal=tv(counts,ideal),historical_calibration=historical,
-           calibration_timestamp=updated,new_qpu_jobs=0)
+           calibration_timestamp=updated,new_qpu_jobs=0,**model_detail)
         if model is not None:
             record['noise_instructions']=model.noise_instructions
             record['noise_qubit_count']=len(model.noise_qubits)
