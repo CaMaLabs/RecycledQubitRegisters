@@ -457,3 +457,54 @@ def cci_carry_control(w,N,block):
 if __name__=='__main__':
     for w,N,b in [(4,143,2),(5,209,4),(8,59989,8)]:
         cci_carry_control(w,N,b)
+
+
+# Identify live boundary flags and their nonselective measurement disturbance.
+# Diagnostic on the existing small CCI arithmetic states and generic adder.
+def gsc_boundary_map(gates,flags,keys,kind,meta,stride=None):
+    points=[(i,t[-1]) for i,t in enumerate(gates) if t[-1] in flags]
+    histories=[[] for _ in points]
+    compiled=compile_gates(gates)
+    for x in keys:
+        y=x;j=0
+        for i,(mask,target) in enumerate(compiled):
+            if y&mask==mask:y^=target
+            if j<len(points) and i==points[j][0]:
+                histories[j].append((y>>points[j][1])&1);j+=1
+        assert all((y>>f)&1==0 for f in flags)
+    for (i,flag),h in zip(points,histories):
+        p=sum(h)/len(h)
+        entropy=-sum(x*math.log2(x) for x in (p,1-p) if x>0)
+        fid=p*p+(1-p)*(1-p)
+        print(json.dumps(dict(audit='GSC_boundary_liveness',kind=kind,**meta,
+            boundary=flags.index(flag),gate_index=i,
+            arithmetic_row=None if stride is None else i//stride,
+            p_one=p,entropy_bits=entropy,nonselective_fidelity=fid,
+            correlation_sensitive=0<p<1)),flush=True)
+
+if __name__=='__main__':
+    for w in (16,32,64):
+        b=8
+        n,g=circuit(w,b)
+        flags=list(range(3*w,3*w+(w+b-1)//b-1))
+        rng=random.Random(2107+w)
+        for family in ('random','no_carry'):
+            if family=='random':keys=[rng.randrange(1<<(3*w)) for _ in range(128)]
+            else:
+                # Disjoint operand bits, hence no generated carries.
+                keys=[]
+                for _ in range(128):
+                    a=rng.randrange(1<<w)
+                    bval=rng.randrange(1<<w)&~a
+                    keys.append(a|(bval<<w))
+            keys=list(dict.fromkeys(keys))
+            gsc_boundary_map(g,flags,keys,'adder',dict(width=w,block=8,family=family))
+    for w,N,b in [(4,143,2),(5,209,4),(8,59989,8)]:
+        M=1<<w
+        keys=[p|((N*pow(p,-1,M)%M)<<w) for p in range(1,M,2)]
+        g,pos,n=product_program(w,b)
+        start=2*w+2*w+(w+1)*2*w
+        flags=list(range(start,start+(2*w+b-1)//b-1))
+        _,adder=circuit(2*w,b)
+        gsc_boundary_map(g,flags,keys,'CCI_toy',dict(width=w,N=N,block=b),
+                         stride=2*w+len(adder))
