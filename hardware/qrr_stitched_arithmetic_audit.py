@@ -102,3 +102,87 @@ def audit(width,block):
 if __name__=='__main__':
     for w,b in [(4,2),(8,4),(16,8),(24,8),(32,8)]:
         print(json.dumps(audit(w,b)),flush=True)
+
+
+"""Toy product-constraint equivalence audit. No factor labels in preparation."""
+import json
+import math
+from collections import Counter
+
+
+
+def product_program(w, block):
+    k = 2*w
+    add_n, add = circuit(k, block)
+    row = list(range(2*w, 2*w+k))
+    accum = [list(range(2*w+k+i*k,2*w+k+(i+1)*k))
+             for i in range(w+1)]
+    first = 2*w+k+(w+1)*k
+    scratch = list(range(first,first+add_n-3*k))
+    g = []
+    for j in range(w):
+        partial = [(i,w+j,row[i+j]) for i in range(w)]
+        g.extend(partial)
+        mapping = accum[j]+row+accum[j+1]+scratch
+        g.extend(tuple(mapping[t] for t in gate) for gate in add)
+        g.extend(reversed(partial))
+    return g, accum[-1][0], first+len(scratch)
+
+
+def compile_gates(g):
+    return [(sum(1<<c for c in gate[:-1]),1<<gate[-1]) for gate in g]
+
+
+def apply(g,x):
+    for mask,target in g:
+        if x&mask==mask:
+            x ^= target
+    return x
+
+
+def audit_toy_product(w,N,block,high=False):
+    g,pos,n = product_program(w,block)
+    forward=compile_gates(g)
+    backward=forward[::-1]
+    start=(1<<(w-1))+1 if high else 1
+    candidates=range(start,1<<w,2)
+    size=len(candidates)**2
+    phase=[]
+    good=[]
+    mask=(1<<(2*w))-1
+    for p in candidates:
+        for q in candidates:
+            x=p|(q<<w)
+            y=apply(forward,x)
+            product=(y>>pos)&mask
+            assert product==p*q
+            marked=(product==N)
+            assert apply(backward,y)==x
+            phase.append(-1.0 if marked else 1.0)
+            good.append(marked)
+    # Exact ideal Grover diffusion on the prepared candidate subspace.
+    # The oracle was evaluated gate by gate, not from preloaded factors.
+    scale=1/math.sqrt(size)
+    mean=sum(phase)*scale/size
+    prob=sum((2*mean-a*scale)**2 for a,m in zip(phase,good) if m)
+    initial=sum(good)/size
+    expected=math.sin(3*math.asin(math.sqrt(initial)))**2
+    assert abs(prob-expected)<1e-12
+    count=Counter(len(t)-1 for t in g)
+    return dict(width=w,N=N,block=block,candidate_pairs=size,
+                marked_count=sum(good),initial=initial,one_round=prob,
+                product_qubits=n,adder_workspace=n-(2*w+2*w+(w+1)*2*w),
+                compute_uncompute_cx=2*count[1],compute_uncompute_ccx=2*count[2],
+                arithmetic_clean=True,
+                phase_signature=''.join('1' if m else '0' for m in good))
+
+
+if __name__=='__main__':
+    for w,N,block,high in [(4,143,2,False),(5,209,4,False),
+                           (8,59989,8,True)]:
+        a=audit_toy_product(w,N,2*w,high)
+        b=audit_toy_product(w,N,block,high)
+        assert a.pop('phase_signature')==b.pop('phase_signature')
+        assert a['one_round']==b['one_round']
+        print(json.dumps(dict(audit='toy_oracle_equivalence',monolithic=a,
+                              stitched=b,probability_difference=0.0)),flush=True)
