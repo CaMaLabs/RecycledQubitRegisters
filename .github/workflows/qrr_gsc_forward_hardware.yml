@@ -30,7 +30,9 @@ jobs:
           assert {j['job_id'] for j in d['jobs']}=={'dcmcis1kg2os73ep6ra0','dcmcis9kg2os73ep6rag'}
           p=json.load(open('results/real_qpu/gsc_forward/receipt.json'))
           assert p['status']=='PREFLIGHT_BLOCKED' and not p.get('job_id'), 'Prior forward attempt not safely closed.'
-          print('Both prior DD jobs resolved; three-bit witness never submitted.')
+          q=json.load(open('results/real_qpu/gsc_forward_w2/receipt.json'))
+          assert q['status']=='PREFLIGHT_BLOCKED' and not q.get('job_id'), 'Prior two-bit attempt not safely closed.'
+          print('Both prior DD jobs resolved; neither forward witness submitted.')
           PY
       - uses: actions/setup-python@v5
         with:
@@ -43,24 +45,24 @@ jobs:
           IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
         run: |
           set -euo pipefail
-          python -u hardware/qrr_gsc_forward_w2_hardware.py | tee gsc-forward.jsonl
+          python -u hardware/qrr_gsc_forward_w2_corrected_hardware.py | tee gsc-forward.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gsc-forward-w2-hardware-provenance
+          name: gsc-forward-w2-corrected-hardware-provenance
           path: |
             previous-dd-receipt.json
-            results/real_qpu/gsc_forward_w2/
+            results/real_qpu/gsc_forward_w2_corrected/
             gsc-forward.jsonl
       - name: Archive calibration and measurement receipts
         if: always()
         shell: bash
         run: |
           set -euo pipefail
-          if [ -d results/real_qpu/gsc_forward_w2 ]; then
+          if [ -d results/real_qpu/gsc_forward_w2_corrected ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -f results/real_qpu/gsc_forward_w2/*.json
+            git add -f results/real_qpu/gsc_forward_w2_corrected/*.json
             if ! git diff --cached --quiet; then
               git commit -m "results: archive GSC two-bit forward physical measurement and calibration"
               git push origin "HEAD:${GITHUB_REF_NAME}"
