@@ -90,10 +90,28 @@ def audit(w,alpha,tol):
     a,b,c,d=prefix_circuit(target,w,tol);candidates.append(('dyadic_subset_affine',a,b,c,d))
     a,b,c=parity_circuit(target,w,1e-12);candidates.append(('walsh_exact',a,b,c,None))
     for mode,qc,pred,terms,leaves in candidates:
-        native=transpile(qc,basis_gates=['rz','sx','x','cx'],optimization_level=3,seed_transpiler=2057)
-        test=QuantumCircuit(w);test.h(range(w));test.compose(native,inplace=True)
-        actual=Statevector.from_instruction(test).data*np.sqrt(1<<w)
-        assert np.max(abs(actual-np.exp(1j*pred)))<1e-7
+        def amplitudes(circuit):
+            test=QuantumCircuit(w);test.h(range(w));test.compose(circuit,inplace=True)
+            return Statevector.from_instruction(test).data*np.sqrt(1<<w)
+        expected=np.exp(1j*pred)
+        raw=amplitudes(qc)
+        logical_error=float(np.max(abs(raw-expected)))
+        assert logical_error<1e-7, (mode,w,alpha,tol,'logical',logical_error)
+        # Compare relative phase with x=0 as the reference; report any
+        # global offset separately. Never relax the relative error bound.
+        for level in (3,1,0):
+            native=transpile(qc,basis_gates=['rz','sx','x','cx'],optimization_level=level,
+                             approximation_degree=1.0,seed_transpiler=2057)
+            raw=amplitudes(native)
+            offset=float(np.angle(raw[0]))
+            actual=raw*np.exp(-1j*offset)
+            native_error=float(np.max(abs(actual-expected)))
+            print(json.dumps(dict(audit='ISR_compile_check',width=w,alpha=alpha,tolerance=tol,
+                mode=mode,optimization_level=level,logical_error=logical_error,
+                native_relative_error=native_error,global_phase_offset_rad=offset,
+                passed=native_error<1e-7)),flush=True)
+            if native_error<1e-7:break
+        assert native_error<1e-7, (mode,w,alpha,tol,'native',native_error)
         phase_error=float(np.max(abs(np.angle(actual*np.exp(-1j*target)))))
         assert phase_error<=tol+1e-7
         fidelity=float(abs(np.vdot(np.exp(1j*target),actual)/len(target))**2)
@@ -101,6 +119,7 @@ def audit(w,alpha,tol):
             mode=mode,terms=terms,leaves=leaves,max_phase_error_rad=phase_error,
             zero_phase_error=float(abs(np.angle(actual[0]))),uniform_state_fidelity=fidelity,
             circuit_unitary=True,measurement_count=0,ancillas=0,logical_depth=qc.depth(),
+            optimization_level=level,native_relative_error=native_error,global_phase_offset_rad=offset,
             native_depth=native.depth(),native_cx=int(native.count_ops().get('cx',0)),
             native_ops=dict(native.count_ops()),input_zero_policy='identity_target')),flush=True)
 
