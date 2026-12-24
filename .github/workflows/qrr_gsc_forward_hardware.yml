@@ -20,12 +20,14 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags origin experiment/cci-hardware-dd-provenance
-          git show FETCH_HEAD:results/real_qpu/cci_dd_provenance/receipt.json > previous-dd-receipt.json
+          git show FETCH_HEAD:results/real_qpu/cci_dd_provenance/reconciled_receipt.json > previous-dd-receipt.json
           python - <<'PY'
           import json
           d=json.load(open('previous-dd-receipt.json'))
           assert d['status']=='MEASURED_MATCHED_REAL_QPU', 'Prior QPU jobs not both resolved; stop.'
-          assert len(d['jobs'])==2 and all(j['status']=='MEASURED_REAL_QPU' for j in d['jobs'])
+          assert d['read_only'] is True
+          assert len(d['jobs'])==2 and all(j['status']=='MEASURED_REAL_QPU' and j['reconciled_hardware_job_status']=='DONE' for j in d['jobs'])
+          assert {j['job_id'] for j in d['jobs']}=={'dcmcis1kg2os73ep6ra0','dcmcis9kg2os73ep6rag'}
           print('Both prior DD jobs resolved.')
           PY
       - uses: actions/setup-python@v5
