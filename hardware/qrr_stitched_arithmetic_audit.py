@@ -339,3 +339,34 @@ if __name__=="__main__":
     for w in (16,24,32):
         for steps in (4,8):
             gsc_lifetime_audit(w,8,steps)
+
+
+# Compare generic arithmetic block sizes at identical input/output semantics.
+def gsc_block_sweep(w):
+    rng=random.Random(6031+w)
+    inputs=[rng.randrange(1<<(3*w)) for _ in range(32)]
+    # Add long carry cases, not just random short carries.
+    inputs.extend(((1<<i)-1)|(1<<w) for i in range(1,w+1))
+    def logical_depth(gates,n):
+        available=[0]*n
+        for g in gates:
+            d=1+max(available[i] for i in g)
+            for i in g:available[i]=d
+        return max(available)
+    nr,ref=circuit(w,w)
+    target=[expected(w,x) for x in inputs]
+    assert [simulate(ref,x) for x in inputs]==target
+    for b in sorted(set(min(w,k) for k in (4,8,16,32,64,w))):
+        n,g=circuit(w,b)
+        assert [simulate(g,x) for x in inputs]==target
+        inv=tuple(reversed(g))
+        assert [simulate(inv,x) for x in target]==inputs
+        counts=Counter(len(t)-1 for t in g)
+        print(json.dumps(dict(audit="GSC_block_sweep",width=w,block=b,
+            cases=len(inputs),workspace=n-3*w,cx=counts[1],ccx=counts[2],
+            ideal_logical_depth=logical_depth(g,n),exact=True,
+            clean_roundtrip=True)),flush=True)
+
+if __name__=="__main__":
+    for w in (16,32,64,128):
+        gsc_block_sweep(w)
