@@ -1,0 +1,947 @@
+{
+  "experiment": "CCI_combined_passive_phase_reference_active_syndrome",
+  "research_lead": "Chase Lunsford / CaMaLabs",
+  "utc": "2026-12-24T21:19:42.963392+00:00",
+  "git_sha": "5fbce9f7111297b4054e597dfa9908e579c6c5db",
+  "workflow_run": "51668841306",
+  "status": "MEASURED_REAL_QPU",
+  "paid_runtime_authorized": false,
+  "max_jobs": 1,
+  "shots_per_circuit": 256,
+  "max_execution_time_seconds": 30,
+  "simulator_fallback": false,
+  "correction_angle_radians": 0.33,
+  "no_intentional_witness_entanglement": true,
+  "no_postselection": true,
+  "scope": "X-basis repetition memory, not factoring",
+  "backend": "ibm_fez",
+  "verified_plan": "open",
+  "physical_layout": [
+    136,
+    142,
+    144,
+    143,
+    123
+  ],
+  "calibration": {
+    "backend": "ibm_fez",
+    "captured_at_utc": "2026-12-24T21:19:45.958044+00:00",
+    "calibration_timestamp": "2026-12-24 19:58:56+00:00",
+    "snapshot": "calibration_compile.json",
+    "calibration_sha256": "56a06ad5678a7650b43679c212dcd1de1fb0e65076fec789d11bf19cf252ee83",
+    "empirical_reference": "results/real_qpu/calibration/fez_empirical_2026-12-24Z.json",
+    "empirical_reference_sha256": "060e5eb21b4fc5f60e3fab8fb2ec03f3a667703f72fec4bab19dc57826f02ac7"
+  },
+  "preflight": [
+    {
+      "name": "zero_delay_bit0",
+      "arm": "zero_delay",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 0,
+      "native_twoq": 0,
+      "depth": 10
+    },
+    {
+      "name": "zero_delay_bit1",
+      "arm": "zero_delay",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 0,
+      "native_twoq": 0,
+      "depth": 10
+    },
+    {
+      "name": "baseline_bit0",
+      "arm": "baseline",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 12
+    },
+    {
+      "name": "baseline_bit1",
+      "arm": "baseline",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 12
+    },
+    {
+      "name": "passive_bit0",
+      "arm": "passive",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 13
+    },
+    {
+      "name": "passive_bit1",
+      "arm": "passive",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 13
+    },
+    {
+      "name": "extract_only_bit0",
+      "arm": "extract_only",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 52
+    },
+    {
+      "name": "extract_only_bit1",
+      "arm": "extract_only",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 52
+    },
+    {
+      "name": "active_bit0",
+      "arm": "active",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 56
+    },
+    {
+      "name": "active_bit1",
+      "arm": "active",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 56
+    },
+    {
+      "name": "combined_bit0",
+      "arm": "combined",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 57
+    },
+    {
+      "name": "combined_bit1",
+      "arm": "combined",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 57
+    },
+    {
+      "name": "bell_0_XX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 0,
+      "axis": "XX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 11
+    },
+    {
+      "name": "bell_0_YX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 0,
+      "axis": "YX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 11
+    },
+    {
+      "name": "bell_1248_XX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 1248,
+      "axis": "XX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12
+    },
+    {
+      "name": "bell_1248_YX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 1248,
+      "axis": "YX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12
+    },
+    {
+      "name": "bell_2496_XX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "XX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12
+    },
+    {
+      "name": "bell_2496_XX_mid1",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "XX",
+      "mid_witness": true,
+      "native_twoq": 1,
+      "depth": 15
+    },
+    {
+      "name": "bell_2496_YX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "YX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12
+    },
+    {
+      "name": "bell_2496_YX_mid1",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "YX",
+      "mid_witness": true,
+      "native_twoq": 1,
+      "depth": 15
+    }
+  ],
+  "circuit_sha256": {
+    "zero_delay_bit0_logical.qpy": "c95ce6942a1dd401a9a4719358290e0a49925de3dbfd4b4587cd4c58cde08de2",
+    "combined_bit0_native.qpy": "30a55636cfa3abd033802c9e302244196446aefe32950e1efea6d3a78fe8e6bf",
+    "bell_0_XX_mid0_logical.qpy": "6750c3b1f1fb9c52faab21c440f658c2793d96d1a31f54a266a6c694bd16e0e3",
+    "extract_only_bit0_native.qpy": "404477bca631905b3e45b145845ff5b07ae6f8f21dc0bdd9a0819485ecef3c02",
+    "bell_2496_YX_mid1_native.qpy": "87ff682fe01b17d993aaab13eaad1abff4c7d21d6f0091410740385c65256732",
+    "extract_only_bit0_logical.qpy": "b64f6f411d3227665169455035cd80b80fd1ef6535e224ce6fc55ac1796135d4",
+    "baseline_bit0_logical.qpy": "1489cbfe91af03ba5c82fa2c173fd51cd3f0bef2c3b0c6f8a44148c9a7ccc9d2",
+    "combined_bit0_logical.qpy": "89444b80e5b7dad3d84c6708ca2daff0539a1d06cb129d549a88604bc996da17",
+    "active_bit0_native.qpy": "02f7db129a61b7e2e2a563dba3864cf80f1ca995659a1bbb567538cad26fe8f3",
+    "bell_2496_XX_mid0_logical.qpy": "49fb49315bf11163c965c00c0641e4ddb7f87167e52a5bed1365d8af9568ca55",
+    "bell_2496_XX_mid1_native.qpy": "4339ed5a1e7286edcdcac024b060f96a50f1f35d181606ba4d467a746f25b4f0",
+    "active_bit0_logical.qpy": "513968648a60ab6aac94f56b7cd9034f23e8727624ffa6240cf7401ba918675c",
+    "bell_2496_XX_mid0_native.qpy": "e4b3a7c4cb968117379a8151f63c6f55bdbc2c2d6303d0af22f6314d418b8c9a",
+    "extract_only_bit1_native.qpy": "418f0ab9dc5c6c6c12e32f3e52fff7ee7c13663586138015514a1719f5492f57",
+    "baseline_bit1_native.qpy": "93e01415eb993a33cf89050943d39d986a7010b01fbaa280a3c66649074610ce",
+    "baseline_bit0_native.qpy": "863477a0139a96d071ae16de9e233a84db87f045f45b565b6c29d3f92991fc2d",
+    "bell_1248_XX_mid0_logical.qpy": "7a1df2700ebde50171c0d8f151a8531d10017dc4c6ef062a95287ae7834f20c3",
+    "zero_delay_bit1_logical.qpy": "722e3ea0983274a9a568236abd77fe8ba07be8a8207b3b8402b50f1e3f9191b4",
+    "bell_0_XX_mid0_native.qpy": "5ec762d5433c137ccc946ca904a5c851d23c6dce82cd65985d3b941553bc05a3",
+    "passive_bit0_native.qpy": "bcf4f16d555da4baa69fcc395c1f48ec4dd5973a3f544135bceaaf57de1a28fe",
+    "active_bit1_native.qpy": "490f18c2f990b6de38f8ae5292bdcdc375f8273b550a956ed682004f4a5463ca",
+    "bell_2496_XX_mid1_logical.qpy": "36d9f6601b28e10729512143c2ecc0bc43300a5b878e230ea8c1ac16975b3335",
+    "bell_2496_YX_mid1_logical.qpy": "870b8a3b67599b6de79ed86e97d4e63c0001becf8509c03f37f03e94e400adca",
+    "bell_1248_XX_mid0_native.qpy": "8eed10fc64699f8c4f2294b873188a62476b2832828bbc46590acd2c1c7b1aa0",
+    "combined_bit1_logical.qpy": "0f0ff89bcb2e38b00f7da4528cc6f4c159d07e4ed7bbefb4be879e5f92edfed9",
+    "baseline_bit1_logical.qpy": "ac396edda9e69734ca4dd18ec8ecb01c8f79b4fa40324c5646a0094a362a5f12",
+    "bell_2496_YX_mid0_native.qpy": "58c14a6d0295cfc37f2a0621714088ff9ef9ad0891e82c85f443c9f0c4337dd6",
+    "zero_delay_bit0_native.qpy": "a0791994fdf012dfcc12dea01f4430ff3ae2eb2e3c6ec923141dfb0af8c2399b",
+    "bell_2496_YX_mid0_logical.qpy": "39e0b51862644cf6f42843ca7a2cb8c33fae37d6f4ebb985d41158572fbb5063",
+    "active_bit1_logical.qpy": "0702a2d48fccc4d8b1e3b30018df8d96bd4e4a790cb13e3eaf5102a8c37d04cd",
+    "bell_1248_YX_mid0_native.qpy": "221f31afb4620d9a308fb44150973a237605293c9d51e1c91104e5327ba6b67a",
+    "bell_1248_YX_mid0_logical.qpy": "af955d39fb358179bcebf5ca06125d7918ae550ec9b229129ca90d2a5db1c40c",
+    "bell_0_YX_mid0_native.qpy": "4c709f43fb650dab0267d14658530c005871e5cf3babce1646691364688ac1b8",
+    "passive_bit1_logical.qpy": "2ee8d86b6435d6006e6f64df8906406d90272d22c7242d0ead5d342eaf36eda0",
+    "zero_delay_bit1_native.qpy": "a025a33d1925e90459bdcd624ca268428bd2248d52270439e42e04cc509983b7",
+    "combined_bit1_native.qpy": "6406bcddbda747ce6f7359868e739454b02adec93cad54471bb6da6d8fb81907",
+    "bell_0_YX_mid0_logical.qpy": "700a1f4c2cacd89a6a1960c434668edabd6f11bc476b7cd403a721eb60cb2067",
+    "extract_only_bit1_logical.qpy": "15298379f8c468d7dfa9227d9c17954bfcdfcca81a70448484a0c84019fd1327",
+    "passive_bit0_logical.qpy": "48d3dbc1aeb8ef17b8a8ed6fb1b00dc5e005f40a99b1a696cfbfb72ad47c88d2",
+    "passive_bit1_native.qpy": "cdb48d04c064ee2d3a32642fce308c9be3db0a1c19cb66dc1dd611760ff90157"
+  },
+  "final_open_plan_proof": true,
+  "job_id": "dcmooskf4m3s73cjikc0",
+  "results": [
+    {
+      "name": "zero_delay_bit0",
+      "arm": "zero_delay",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 0,
+      "native_twoq": 0,
+      "depth": 10,
+      "logical_majority_success": 1,
+      "all_three_correct": 0.890625,
+      "bit_success": [
+        0.97265625,
+        0.96484375,
+        0.953125
+      ],
+      "witness_one": 0.56640625,
+      "joint_counts": {
+        "1:000": 129,
+        "0:000": 99,
+        "1:010": 5,
+        "0:100": 3,
+        "0:001": 5,
+        "0:010": 4,
+        "1:100": 9,
+        "1:001": 2
+      },
+      "success_given_witness": {
+        "0": 1,
+        "1": 1
+      }
+    },
+    {
+      "name": "zero_delay_bit1",
+      "arm": "zero_delay",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 0,
+      "native_twoq": 0,
+      "depth": 10,
+      "logical_majority_success": 0.9921875,
+      "all_three_correct": 0.90234375,
+      "bit_success": [
+        0.984375,
+        0.96875,
+        0.94140625
+      ],
+      "witness_one": 0.4921875,
+      "joint_counts": {
+        "1:111": 112,
+        "0:111": 119,
+        "1:011": 9,
+        "0:101": 4,
+        "0:011": 4,
+        "1:001": 1,
+        "0:110": 2,
+        "1:101": 2,
+        "1:110": 2,
+        "0:001": 1
+      },
+      "success_given_witness": {
+        "0": 0.9923076923076923,
+        "1": 0.9920634920634921
+      }
+    },
+    {
+      "name": "baseline_bit0",
+      "arm": "baseline",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 12,
+      "logical_majority_success": 0.7109375,
+      "all_three_correct": 0.20703125,
+      "bit_success": [
+        0.76953125,
+        0.390625,
+        0.73828125
+      ],
+      "witness_one": 0.30078125,
+      "joint_counts": {
+        "0:100": 13,
+        "1:000": 20,
+        "0:010": 60,
+        "1:010": 30,
+        "0:110": 23,
+        "1:110": 11,
+        "0:111": 5,
+        "0:001": 15,
+        "0:011": 22,
+        "0:000": 33,
+        "0:101": 8,
+        "1:100": 7,
+        "1:011": 5,
+        "1:001": 4
+      },
+      "success_given_witness": {
+        "0": 0.6759776536312849,
+        "1": 0.7922077922077922
+      }
+    },
+    {
+      "name": "baseline_bit1",
+      "arm": "baseline",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 12,
+      "logical_majority_success": 0.72265625,
+      "all_three_correct": 0.171875,
+      "bit_success": [
+        0.75,
+        0.34375,
+        0.76953125
+      ],
+      "witness_one": 0.34375,
+      "joint_counts": {
+        "1:110": 7,
+        "1:101": 36,
+        "0:001": 17,
+        "1:100": 13,
+        "1:011": 5,
+        "1:001": 7,
+        "0:101": 69,
+        "0:100": 18,
+        "0:010": 6,
+        "1:111": 16,
+        "0:111": 28,
+        "1:010": 2,
+        "0:011": 14,
+        "0:110": 10,
+        "0:000": 6,
+        "1:000": 2
+      },
+      "success_given_witness": {
+        "0": 0.7202380952380952,
+        "1": 0.7272727272727273
+      }
+    },
+    {
+      "name": "passive_bit0",
+      "arm": "passive",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 13,
+      "logical_majority_success": 0.62109375,
+      "all_three_correct": 0.171875,
+      "bit_success": [
+        0.73828125,
+        0.2890625,
+        0.703125
+      ],
+      "witness_one": 0.31640625,
+      "joint_counts": {
+        "1:010": 20,
+        "0:011": 28,
+        "1:110": 10,
+        "1:111": 2,
+        "0:111": 14,
+        "1:000": 28,
+        "1:001": 2,
+        "0:000": 16,
+        "0:010": 69,
+        "0:110": 31,
+        "0:100": 6,
+        "0:101": 2,
+        "1:011": 8,
+        "0:001": 9,
+        "1:100": 9,
+        "1:101": 2
+      },
+      "success_given_witness": {
+        "0": 0.5714285714285714,
+        "1": 0.7283950617283951
+      }
+    },
+    {
+      "name": "passive_bit1",
+      "arm": "passive",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 0,
+      "depth": 13,
+      "logical_majority_success": 0.64453125,
+      "all_three_correct": 0.16796875,
+      "bit_success": [
+        0.71875,
+        0.30078125,
+        0.7265625
+      ],
+      "witness_one": 0.34765625,
+      "joint_counts": {
+        "1:111": 25,
+        "0:111": 18,
+        "0:000": 17,
+        "0:001": 22,
+        "1:101": 30,
+        "0:101": 61,
+        "0:100": 35,
+        "0:011": 5,
+        "0:110": 8,
+        "1:001": 12,
+        "1:011": 11,
+        "1:110": 7,
+        "1:100": 2,
+        "1:010": 2,
+        "0:010": 1
+      },
+      "success_given_witness": {
+        "0": 0.5508982035928144,
+        "1": 0.8202247191011236
+      }
+    },
+    {
+      "name": "extract_only_bit0",
+      "arm": "extract_only",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 52,
+      "logical_majority_success": 0.90234375,
+      "all_three_correct": 0.48046875,
+      "bit_success": [
+        0.859375,
+        0.79296875,
+        0.7265625
+      ],
+      "witness_one": 0.12890625,
+      "joint_counts": {
+        "0:010": 30,
+        "0:100": 45,
+        "1:101": 2,
+        "0:000": 107,
+        "0:110": 12,
+        "1:000": 16,
+        "0:101": 5,
+        "0:001": 20,
+        "1:001": 3,
+        "0:011": 3,
+        "1:100": 5,
+        "1:011": 2,
+        "1:010": 5,
+        "0:111": 1
+      },
+      "success_given_witness": {
+        "0": 0.905829596412556,
+        "1": 0.8787878787878788
+      },
+      "syndrome_counts": [
+        {
+          "10": 39,
+          "11": 23,
+          "00": 175,
+          "01": 19
+        },
+        {
+          "10": 57,
+          "11": 34,
+          "00": 125,
+          "01": 40
+        }
+      ]
+    },
+    {
+      "name": "extract_only_bit1",
+      "arm": "extract_only",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 52,
+      "logical_majority_success": 0.71875,
+      "all_three_correct": 0.22265625,
+      "bit_success": [
+        0.83203125,
+        0.578125,
+        0.50390625
+      ],
+      "witness_one": 0.26953125,
+      "joint_counts": {
+        "0:111": 39,
+        "1:000": 1,
+        "1:101": 12,
+        "0:010": 6,
+        "1:110": 2,
+        "1:011": 16,
+        "0:101": 35,
+        "0:001": 31,
+        "0:011": 48,
+        "1:010": 5,
+        "1:001": 14,
+        "1:111": 18,
+        "0:100": 8,
+        "0:000": 6,
+        "0:110": 14,
+        "1:100": 1
+      },
+      "success_given_witness": {
+        "0": 0.7272727272727273,
+        "1": 0.6956521739130435
+      },
+      "syndrome_counts": [
+        {
+          "10": 53,
+          "11": 41,
+          "00": 147,
+          "01": 15
+        },
+        {
+          "10": 65,
+          "11": 68,
+          "00": 82,
+          "01": 41
+        }
+      ]
+    },
+    {
+      "name": "active_bit0",
+      "arm": "active",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 56,
+      "logical_majority_success": 0.86328125,
+      "all_three_correct": 0.73828125,
+      "bit_success": [
+        0.84765625,
+        0.85546875,
+        0.828125
+      ],
+      "witness_one": 0.1484375,
+      "joint_counts": {
+        "0:000": 165,
+        "0:001": 7,
+        "0:111": 13,
+        "0:011": 7,
+        "0:110": 4,
+        "1:000": 24,
+        "1:011": 3,
+        "0:100": 15,
+        "0:101": 2,
+        "1:111": 5,
+        "1:100": 4,
+        "0:010": 5,
+        "1:101": 1,
+        "1:001": 1
+      },
+      "success_given_witness": {
+        "0": 0.8807339449541285,
+        "1": 0.7631578947368421
+      },
+      "syndrome_counts": [
+        {
+          "10": 44,
+          "11": 28,
+          "00": 171,
+          "01": 13
+        },
+        {
+          "10": 49,
+          "11": 35,
+          "00": 152,
+          "01": 20
+        }
+      ]
+    },
+    {
+      "name": "active_bit1",
+      "arm": "active",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 56,
+      "logical_majority_success": 0.7421875,
+      "all_three_correct": 0.51953125,
+      "bit_success": [
+        0.74609375,
+        0.6875,
+        0.640625
+      ],
+      "witness_one": 0.26171875,
+      "joint_counts": {
+        "0:111": 93,
+        "1:111": 40,
+        "0:000": 41,
+        "0:011": 23,
+        "1:110": 4,
+        "1:011": 7,
+        "0:110": 7,
+        "1:000": 7,
+        "0:001": 7,
+        "1:001": 5,
+        "0:101": 13,
+        "1:101": 3,
+        "0:100": 3,
+        "0:010": 2,
+        "1:100": 1
+      },
+      "success_given_witness": {
+        "0": 0.7195767195767195,
+        "1": 0.8059701492537313
+      },
+      "syndrome_counts": [
+        {
+          "10": 58,
+          "11": 33,
+          "00": 142,
+          "01": 23
+        },
+        {
+          "10": 60,
+          "11": 44,
+          "00": 111,
+          "01": 41
+        }
+      ]
+    },
+    {
+      "name": "combined_bit0",
+      "arm": "combined",
+      "logical_bit": 0,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 57,
+      "logical_majority_success": 0.87109375,
+      "all_three_correct": 0.6171875,
+      "bit_success": [
+        0.84765625,
+        0.796875,
+        0.79296875
+      ],
+      "witness_one": 0.15234375,
+      "joint_counts": {
+        "0:000": 127,
+        "1:000": 31,
+        "1:100": 3,
+        "0:011": 7,
+        "0:101": 5,
+        "0:010": 22,
+        "0:001": 13,
+        "0:100": 25,
+        "0:111": 12,
+        "0:110": 6,
+        "1:111": 1,
+        "1:010": 2,
+        "1:011": 1,
+        "1:110": 1
+      },
+      "success_given_witness": {
+        "0": 0.8617511520737328,
+        "1": 0.9230769230769231
+      },
+      "syndrome_counts": [
+        {
+          "10": 34,
+          "11": 31,
+          "00": 175,
+          "01": 16
+        },
+        {
+          "10": 51,
+          "11": 31,
+          "00": 146,
+          "01": 28
+        }
+      ]
+    },
+    {
+      "name": "combined_bit1",
+      "arm": "combined",
+      "logical_bit": 1,
+      "delay_ticks_per_cycle": 1248,
+      "native_twoq": 8,
+      "depth": 57,
+      "logical_majority_success": 0.796875,
+      "all_three_correct": 0.546875,
+      "bit_success": [
+        0.78125,
+        0.78125,
+        0.66015625
+      ],
+      "witness_one": 0.28125,
+      "joint_counts": {
+        "0:101": 7,
+        "0:011": 29,
+        "0:110": 9,
+        "0:111": 101,
+        "1:011": 12,
+        "0:100": 5,
+        "1:000": 9,
+        "1:111": 39,
+        "1:110": 5,
+        "0:010": 5,
+        "0:001": 6,
+        "0:000": 22,
+        "1:101": 2,
+        "1:001": 4,
+        "1:100": 1
+      },
+      "success_given_witness": {
+        "0": 0.7934782608695652,
+        "1": 0.8055555555555556
+      },
+      "syndrome_counts": [
+        {
+          "10": 44,
+          "11": 31,
+          "00": 158,
+          "01": 23
+        },
+        {
+          "10": 61,
+          "11": 38,
+          "00": 131,
+          "01": 26
+        }
+      ]
+    },
+    {
+      "name": "bell_0_XX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 0,
+      "axis": "XX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 11,
+      "parity": 0.96484375,
+      "expectation": 0.9296875,
+      "witness_one": 0.4453125,
+      "joint_counts": {
+        "1:00": 56,
+        "0:00": 76,
+        "0:11": 60,
+        "1:11": 55,
+        "0:01": 4,
+        "1:10": 1,
+        "0:10": 2,
+        "1:01": 2
+      }
+    },
+    {
+      "name": "bell_0_YX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 0,
+      "axis": "YX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 11,
+      "parity": 0.5,
+      "expectation": 0,
+      "witness_one": 0.546875,
+      "joint_counts": {
+        "1:00": 38,
+        "1:11": 34,
+        "0:00": 28,
+        "1:01": 31,
+        "0:10": 29,
+        "1:10": 37,
+        "0:01": 31,
+        "0:11": 28
+      }
+    },
+    {
+      "name": "bell_1248_XX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 1248,
+      "axis": "XX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12,
+      "parity": 0.54296875,
+      "expectation": 0.0859375,
+      "witness_one": 0.37890625,
+      "joint_counts": {
+        "0:00": 50,
+        "1:10": 24,
+        "0:01": 34,
+        "0:10": 38,
+        "1:11": 29,
+        "1:01": 21,
+        "0:11": 37,
+        "1:00": 23
+      }
+    },
+    {
+      "name": "bell_1248_YX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 1248,
+      "axis": "YX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12,
+      "parity": 0.41796875,
+      "expectation": -0.1640625,
+      "witness_one": 0.44140625,
+      "joint_counts": {
+        "1:01": 32,
+        "0:10": 43,
+        "0:01": 40,
+        "1:11": 31,
+        "1:10": 34,
+        "1:00": 16,
+        "0:11": 29,
+        "0:00": 31
+      }
+    },
+    {
+      "name": "bell_2496_XX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "XX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12,
+      "parity": 0.296875,
+      "expectation": -0.40625,
+      "witness_one": 0.33203125,
+      "joint_counts": {
+        "0:01": 54,
+        "1:11": 17,
+        "0:10": 73,
+        "0:00": 23,
+        "1:01": 20,
+        "0:11": 21,
+        "1:00": 15,
+        "1:10": 33
+      }
+    },
+    {
+      "name": "bell_2496_XX_mid1",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "XX",
+      "mid_witness": true,
+      "native_twoq": 1,
+      "depth": 15,
+      "parity": 0.33984375,
+      "expectation": -0.3203125,
+      "witness_one": 0.32421875,
+      "joint_counts": {
+        "1:11": 16,
+        "0:11": 34,
+        "0:00": 26,
+        "0:10": 55,
+        "1:01": 20,
+        "1:10": 36,
+        "0:01": 58,
+        "1:00": 11
+      }
+    },
+    {
+      "name": "bell_2496_YX_mid0",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "YX",
+      "mid_witness": false,
+      "native_twoq": 1,
+      "depth": 12,
+      "parity": 0.80859375,
+      "expectation": 0.6171875,
+      "witness_one": 0.37109375,
+      "joint_counts": {
+        "0:11": 67,
+        "1:11": 38,
+        "1:00": 43,
+        "1:10": 6,
+        "0:00": 59,
+        "0:01": 15,
+        "0:10": 20,
+        "1:01": 8
+      }
+    },
+    {
+      "name": "bell_2496_YX_mid1",
+      "arm": "bell_tomography",
+      "ticks": 2496,
+      "axis": "YX",
+      "mid_witness": true,
+      "native_twoq": 1,
+      "depth": 15,
+      "parity": 0.83984375,
+      "expectation": 0.6796875,
+      "witness_one": 0.27734375,
+      "joint_counts": {
+        "0:00": 70,
+        "0:11": 90,
+        "1:00": 24,
+        "0:01": 14,
+        "1:11": 31,
+        "0:10": 11,
+        "1:10": 8,
+        "1:01": 8
+      }
+    }
+  ],
+  "usage": {
+    "quantum_seconds": 0,
+    "seconds": 0,
+    "status": "pending"
+  }
+}
