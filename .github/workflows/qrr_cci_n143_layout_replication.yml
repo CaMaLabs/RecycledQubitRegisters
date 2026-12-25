@@ -1,0 +1,35 @@
+name: CCI N143 calibration layout replication Fez
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/qrr_cci_n143_layout_replication.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Open Plan paired N143 Fez replication
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -o pipefail
+          python -u hardware/qrr_cci_n143_layout_replication.py | tee qrr_cci_n143_layout_replication.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-n143-layout-replication
+          path: |
+            results/real_qpu/cci_n143_layout_replication/
+            qrr_cci_n143_layout_replication.jsonl
