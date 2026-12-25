@@ -1,0 +1,42 @@
+name: CCI versus Grover matched-domain Fez benchmark
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/qrr_cci_grover_matched_domain.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Exact common-domain oracle and statevector checks
+        run: |
+          PYTHONPATH=hardware python - <<'PY'
+          from qrr_cci_grover_matched_domain import verify_and_build
+          for s,c in verify_and_build():
+              print(s)
+          PY
+      - name: Open Plan Fez run
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -o pipefail
+          python -u hardware/qrr_cci_grover_matched_domain.py | tee qrr_cci_grover_matched_domain.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-grover-matched-domain
+          path: |
+            results/real_qpu/cci_grover_matched_domain/
+            qrr_cci_grover_matched_domain.jsonl
