@@ -1,0 +1,48 @@
+name: CCI-T topology-weighted recursive carry reuse Fez
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/qrr_cci_topology_carry_reuse.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Verify exact topology-weighted synthesis on a test coupling metric
+        run: |
+          PYTHONPATH=hardware python - <<'PY'
+          from qrr_cci_topology_carry_reuse import CASES,verify_case,topology_plan,verify_topology
+          for N,w in CASES:
+              r=verify_case(N,w)
+              n=2*w-3
+              p=list(range(n));dist={i:{j:abs(i-j) for j in p} for i in p}
+              for weight in (10,25,50):
+                  expr=topology_plan(N,w,p,dist,weight)
+                  c,f=verify_topology(N,w,expr)
+                  assert abs(f-1)<1e-10
+              print(N,w,'PASS')
+          PY
+      - shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -o pipefail
+          python -u hardware/qrr_cci_topology_carry_reuse.py | tee topology-carry-reuse-hardware.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-topology-carry-reuse-fez-receipt
+          path: |
+            results/real_qpu/cci_topology_carry_reuse/
+            topology-carry-reuse-hardware.jsonl
