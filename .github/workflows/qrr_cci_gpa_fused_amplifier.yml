@@ -1,0 +1,46 @@
+name: CCI-T fused amplification and recycled GPA boundaries Fez
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/qrr_cci_gpa_fused_amplifier.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Verify fused encoded-subspace equivalence and late reconstruction
+        run: |
+          PYTHONPATH=hardware python - <<'PY'
+          from qrr_cci_gpa_fused_amplifier import check_ideal,circuit,ZERO
+          for N in (91,143):
+              z=check_ideal(N)
+              print(N,z)
+              assert z['fused']['twoq']<=z['baseline']['twoq']
+              assert z['direct']['twoq']<z['baseline']['twoq']
+              c=circuit(dict(endpoint='factor',N=N,ticks=2496,rounds=1,mode='fused',split=True,arm='gpa',angles=ZERO))
+              assert c.count_ops()['if_else']==2 and c.count_ops()['reset']==1
+          PY
+      - shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        run: |
+          set -o pipefail
+          python -u hardware/qrr_cci_gpa_fused_amplifier.py | tee fused-amplifier-hardware.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-fused-gpa-amplifier-fez-receipt
+          path: |
+            results/real_qpu/cci_gpa_fused_amplifier/
+            fused-amplifier-hardware.jsonl
