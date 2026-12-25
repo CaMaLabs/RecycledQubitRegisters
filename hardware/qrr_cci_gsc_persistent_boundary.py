@@ -259,7 +259,7 @@ def topology_layout(b,c,data_n):
         front=[q for q in front if q in quality]
         if not front:return None
         i=max((i for i in range(n) if i not in mapping),key=lambda i:(sum(weights[i][j] for j in mapping),sum(weights[i]),-i))
-        q=min(front,key=lambda q:(sum(weights[i][j]*cache[q].get(z,1000) for j,z in mapping)+quality[q],q))
+        q=min(front,key=lambda q:(sum(weights[i][j]*cache[q].get(z,1000) for j,z in mapping.items())+quality[q],q))
         mapping[i]=q
     return [mapping[i] for i in range(n)]
 
@@ -292,10 +292,12 @@ def main():
                 c.measure(range(s['data_qubits']),cr);c=attach(c,prov)
                 candidates=[];t=time.perf_counter()
                 layouts=[('automatic',None)]
-                if s['N'] in (21,91,143) or s['mode']=='zero':
-                    hinted=topology_layout(b,c,s['data_qubits'])
-                    if hinted is not None:layouts.append(('screened_core_extension',hinted))
                 audit=[]
+                if s['N'] in (21,91,143) or s['mode']=='zero':
+                    try:
+                        hinted=topology_layout(b,c,s['data_qubits'])
+                        if hinted is not None:layouts.append(('screened_core_extension',hinted))
+                    except Exception as e:audit.append(dict(policy='screened_core_extension',error=type(e).__name__+': '+str(e)[:200]))
                 for label,layout in layouts:
                     try:
                         pm=generate_preset_pass_manager(backend=b,optimization_level=3,seed_transpiler=2075,initial_layout=layout)
