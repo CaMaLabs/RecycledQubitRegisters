@@ -1,0 +1,7647 @@
+{
+  "experiment": "CCI_Grover_optimized_fair",
+  "research_lead": "Chase Lunsford / CaMaLabs",
+  "utc": "2026-12-25T08:24:16.020265+00:00",
+  "git_sha": "709acb66b79bcf69e70e4173d3f539afd5d65569",
+  "workflow_run": "51754742962",
+  "status": "MEASURED_REAL_QPU",
+  "paid_runtime_authorized": false,
+  "simulator_fallback": false,
+  "no_postselection": true,
+  "max_jobs": 1,
+  "max_execution_time_seconds_per_job": 30,
+  "shots_per_circuit": 256,
+  "native_twoq_cap": 120,
+  "comparison": "Identical full arithmetic predicate and four exact phase compiler options for Grover and CCI; projected CCI separate; known marked fractions for matched phases; exponential classical symbolic/cube/parity specialization explicitly counted, no asymptotic claim.",
+  "ideal": [
+    {
+      "name": "N21_grover_one",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.7812499999999987,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00031972199997198913,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 9,
+        "x": 6,
+        "mcphase": 2,
+        "cp": 1
+      },
+      "logical_depth": 8,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N21_grover_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "standard",
+      "rounds": 2,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9453124999999969,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.000324309000006906,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 15,
+        "x": 12,
+        "mcphase": 4,
+        "cp": 2
+      },
+      "logical_depth": 15,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N21_grover_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "exact",
+      "rounds": 2,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          2.214297435588181,
+          1.570796326794896
+        ]
+      ],
+      "ideal_success": 0.9999999999999969,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00033189099997343874,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 15,
+        "x": 12,
+        "mcphase": 4,
+        "cp": 2
+      },
+      "logical_depth": 15,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N21_cci_full_one",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0001739019999718039,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "x": 2,
+        "cp": 1,
+        "mcphase": 1,
+        "p": 1
+      },
+      "logical_depth": 11,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N21_cci_full_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999999,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00003568400001086047,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 1,
+        "cx": 1
+      },
+      "logical_depth": 2,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N21_cci_full_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999991,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0001728510000020833,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "x": 2,
+        "cp": 1,
+        "mcphase": 1,
+        "p": 1
+      },
+      "logical_depth": 11,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N21_cci_projected_one",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00011065699999335266,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "p": 2,
+        "x": 2
+      },
+      "logical_depth": 10,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N21_cci_projected_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999999,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.000031909000028917944,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 1,
+        "cx": 1
+      },
+      "logical_depth": 2,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N21_cci_projected_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999993,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0001187289999506902,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "p": 2,
+        "x": 2
+      },
+      "logical_depth": 10,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N91_grover_one",
+      "N": 91,
+      "width": 4,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.2583007812499953,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.0003092960000117273,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 15,
+        "x": 10,
+        "mcphase": 5
+      },
+      "logical_depth": 10,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N91_grover_standard",
+      "N": 91,
+      "width": 4,
+      "arm": "grover",
+      "mode": "standard",
+      "rounds": 4,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9991823155432217,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.0010061869999731243,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 45,
+        "x": 40,
+        "mcphase": 20
+      },
+      "logical_depth": 37,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N91_grover_exact",
+      "N": 91,
+      "width": 4,
+      "arm": "grover",
+      "mode": "exact",
+      "rounds": 4,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          2.7219477714277343,
+          2.349292414478892
+        ]
+      ],
+      "ideal_success": 0.9999999999999263,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.000939968000011504,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 45,
+        "x": 40,
+        "mcphase": 20
+      },
+      "logical_depth": 37,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N91_cci_full_one",
+      "N": 91,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9999999999999878,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.0003807540000480003,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "x": 7,
+        "h": 6,
+        "cx": 6,
+        "mcphase": 4,
+        "cp": 1
+      },
+      "logical_depth": 13,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N91_cci_projected_one",
+      "N": 91,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9999999999999991,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.00036456999998790707,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "x": 7,
+        "h": 6,
+        "cx": 6,
+        "cp": 2,
+        "p": 1
+      },
+      "logical_depth": 11,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N143_grover_one",
+      "N": 143,
+      "width": 4,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.472656249999992,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0003719900000191956,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 15,
+        "x": 10,
+        "mcphase": 7
+      },
+      "logical_depth": 12,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N143_grover_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "grover",
+      "mode": "standard",
+      "rounds": 3,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9613189697265149,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0009579040000176064,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 35,
+        "x": 30,
+        "mcphase": 21
+      },
+      "logical_depth": 34,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N143_grover_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "grover",
+      "mode": "exact",
+      "rounds": 3,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          2.181898482611335,
+          1.350263065874064
+        ]
+      ],
+      "ideal_success": 0.9999999999999449,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0008486289999609653,
+      "compiler": "anf",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 35,
+        "x": 30,
+        "mcphase": 22
+      },
+      "logical_depth": 35,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 4
+    },
+    {
+      "name": "N143_cci_full_one",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.49999999999999456,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.00041456500002823304,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 12,
+        "x": 10,
+        "h": 6,
+        "mcphase": 6,
+        "cp": 1
+      },
+      "logical_depth": 21,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N143_cci_full_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999998,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.000048813999967478594,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 4,
+        "h": 2,
+        "x": 2
+      },
+      "logical_depth": 4,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N143_cci_full_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999849,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.00037416399999301575,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 12,
+        "x": 10,
+        "mcphase": 7,
+        "h": 6,
+        "cp": 1
+      },
+      "logical_depth": 22,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N143_cci_projected_one",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999995,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0001474619999726201,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 12,
+        "x": 10,
+        "h": 6,
+        "p": 2,
+        "cp": 1
+      },
+      "logical_depth": 16,
+      "known_fraction_phase_choice": false,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N143_cci_projected_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999998,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0000429049999866038,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 4,
+        "h": 2,
+        "x": 2
+      },
+      "logical_depth": 4,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    },
+    {
+      "name": "N143_cci_projected_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999989,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0001680629999896155,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 12,
+        "x": 10,
+        "h": 6,
+        "p": 2,
+        "cp": 2
+      },
+      "logical_depth": 17,
+      "known_fraction_phase_choice": true,
+      "compiler_candidates": 16
+    }
+  ],
+  "calibration": {
+    "backend": "ibm_fez",
+    "captured_at_utc": "2026-12-25T08:24:19.553315+00:00",
+    "calibration_timestamp": "2026-12-25 08:04:52+00:00",
+    "snapshot": "calibration_benchmark.json",
+    "calibration_sha256": "7005fc934593511ee158a2ee4f2cca7284ff790ca7e1edf9927c9e189d22dfc4",
+    "empirical_reference": "results/real_qpu/calibration/fez_empirical_2026-12-24Z.json",
+    "empirical_reference_sha256": "060e5eb21b4fc5f60e3fab8fb2ec03f3a667703f72fec4bab19dc57826f02ac7"
+  },
+  "preflight": [
+    {
+      "name": "N21_cci_projected_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999999,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.000031909000028917944,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 1,
+        "cx": 1
+      },
+      "logical_depth": 2,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 7,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.15429437200003804,
+      "estimated_duration_seconds": 0.000001776
+    },
+    {
+      "name": "N21_cci_full_one",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0001957449999849814,
+      "compiler": "parity",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 9,
+        "p": 8,
+        "h": 3
+      },
+      "logical_depth": 18,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 26
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 8,
+          "depth": 32
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 26
+        }
+      ],
+      "native_twoq": 6,
+      "native_depth": 26,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.17302626299999702,
+      "estimated_duration_seconds": 0.000002308
+    },
+    {
+      "name": "N143_cci_projected_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999989,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0001680629999896155,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 12,
+        "x": 10,
+        "h": 6,
+        "p": 2,
+        "cp": 2
+      },
+      "logical_depth": 17,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 9,
+          "depth": 24
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 9,
+          "depth": 25
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 9,
+          "depth": 24
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 24,
+          "depth": 52
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 24,
+          "depth": 52
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 12,
+          "depth": 31
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 12,
+          "depth": 31
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 12,
+          "depth": 31
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 16,
+          "depth": 39
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 13,
+          "depth": 35
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 13,
+          "depth": 35
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 18,
+          "depth": 39
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 18,
+          "depth": 39
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 18,
+          "depth": 34
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 15,
+          "depth": 33
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 15,
+          "depth": 33
+        }
+      ],
+      "native_twoq": 9,
+      "native_depth": 24,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "transpile_seconds": 0.35867785099998173,
+      "estimated_duration_seconds": 0.000002396
+    },
+    {
+      "name": "N21_cci_full_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999999,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00003568400001086047,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 1,
+        "cx": 1
+      },
+      "logical_depth": 2,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 7,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.05100549800005183,
+      "estimated_duration_seconds": 0.000001776
+    },
+    {
+      "name": "N21_cci_full_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999993,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0002832769999940865,
+      "compiler": "parity",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 9,
+        "p": 8,
+        "h": 3
+      },
+      "logical_depth": 18,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 16,
+          "depth": 60
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 16,
+          "depth": 60
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 12,
+          "depth": 52
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 10,
+          "depth": 41
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 10,
+          "depth": 41
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 10,
+          "depth": 41
+        }
+      ],
+      "native_twoq": 10,
+      "native_depth": 41,
+      "seed": 2075,
+      "physical_qubits": [
+        22,
+        23,
+        24
+      ],
+      "transpile_seconds": 0.1582993600000009,
+      "estimated_duration_seconds": 0.000002724
+    },
+    {
+      "name": "N143_grover_one",
+      "N": 143,
+      "width": 4,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.47265624999999867,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0008609879999994519,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 18,
+        "rccx": 18,
+        "h": 15,
+        "cp": 3
+      },
+      "logical_depth": 29,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 223,
+          "depth": 747
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 223,
+          "depth": 747
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 225,
+          "depth": 749
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 211,
+          "depth": 734
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 226,
+          "depth": 710
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 226,
+          "depth": 710
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 65,
+          "depth": 188
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 71,
+          "depth": 218
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 65,
+          "depth": 188
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 116,
+          "depth": 322
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 118,
+          "depth": 327
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 124,
+          "depth": 332
+        }
+      ],
+      "native_twoq": 65,
+      "native_depth": 188,
+      "seed": 2075,
+      "physical_qubits": [
+        109,
+        110,
+        118,
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "transpile_seconds": 0.280714635000038,
+      "estimated_duration_seconds": 0.0000072080000000000045
+    },
+    {
+      "name": "N21_grover_one",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.7812499999999989,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00023269100000788967,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 1,
+      "logical_ops": {
+        "h": 9,
+        "x": 8,
+        "rccx": 4,
+        "cp": 2
+      },
+      "logical_depth": 11,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 21,
+          "depth": 79
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 21,
+          "depth": 78
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 21,
+          "depth": 78
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 19,
+          "depth": 74
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 19,
+          "depth": 74
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 19,
+          "depth": 74
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 13,
+          "depth": 62
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 13,
+          "depth": 62
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 13,
+          "depth": 62
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 17,
+          "depth": 60
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 17,
+          "depth": 60
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 17,
+          "depth": 60
+        }
+      ],
+      "native_twoq": 13,
+      "native_depth": 62,
+      "seed": 2075,
+      "physical_qubits": [
+        2,
+        3,
+        4,
+        16
+      ],
+      "transpile_seconds": 0.14980066099997202,
+      "estimated_duration_seconds": 0.0000031919999999999993
+    },
+    {
+      "name": "N91_grover_one",
+      "N": 91,
+      "width": 4,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.25830078124999933,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.000805474999992839,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "h": 15,
+        "x": 14,
+        "rccx": 12,
+        "cp": 2
+      },
+      "logical_depth": 21,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 215,
+          "depth": 735
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 217,
+          "depth": 733
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 224,
+          "depth": 760
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 144,
+          "depth": 491
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 148,
+          "depth": 465
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 148,
+          "depth": 465
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 47,
+          "depth": 133
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 51,
+          "depth": 154
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 47,
+          "depth": 133
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 119,
+          "depth": 399
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 108,
+          "depth": 375
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 110,
+          "depth": 381
+        }
+      ],
+      "native_twoq": 47,
+      "native_depth": 133,
+      "seed": 2075,
+      "physical_qubits": [
+        109,
+        110,
+        111,
+        118,
+        129,
+        130,
+        131,
+        132
+      ],
+      "transpile_seconds": 0.2714227939999887,
+      "estimated_duration_seconds": 0.000005576000000000002
+    },
+    {
+      "name": "N143_cci_full_one",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.49999999999999906,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.000489257000026555,
+      "compiler": "parity",
+      "prep_variant": "recursive",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 48,
+        "p": 18,
+        "x": 12,
+        "h": 6
+      },
+      "logical_depth": 61,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 183,
+          "depth": 565
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 173,
+          "depth": 568
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 175,
+          "depth": 567
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 164,
+          "depth": 518
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 162,
+          "depth": 520
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 162,
+          "depth": 519
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 112,
+          "depth": 232
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 97,
+          "depth": 214
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 112,
+          "depth": 237
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 80,
+          "depth": 165
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 78,
+          "depth": 184
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 78,
+          "depth": 184
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 177,
+          "depth": 570
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 178,
+          "depth": 564
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 182,
+          "depth": 568
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 173,
+          "depth": 549
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 175,
+          "depth": 539
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 175,
+          "depth": 539
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 107,
+          "depth": 203
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 109,
+          "depth": 204
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 93,
+          "depth": 176
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 74,
+          "depth": 185
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 79,
+          "depth": 170
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 74,
+          "depth": 185
+        }
+      ],
+      "native_twoq": 74,
+      "native_depth": 185,
+      "seed": 2075,
+      "physical_qubits": [
+        123,
+        136,
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.5381243130000257,
+      "estimated_duration_seconds": 0.000007508000000000005
+    },
+    {
+      "name": "N143_cci_full_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999984,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0004806750000057036,
+      "compiler": "parity",
+      "prep_variant": "recursive",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 48,
+        "p": 18,
+        "x": 12,
+        "h": 6
+      },
+      "logical_depth": 61,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 249,
+          "depth": 809
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 249,
+          "depth": 809
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 251,
+          "depth": 825
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 165,
+          "depth": 521
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 163,
+          "depth": 522
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 163,
+          "depth": 521
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 115,
+          "depth": 249
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 100,
+          "depth": 226
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 115,
+          "depth": 249
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 81,
+          "depth": 174
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 79,
+          "depth": 187
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 79,
+          "depth": 187
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 258,
+          "depth": 817
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 257,
+          "depth": 826
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 250,
+          "depth": 818
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 174,
+          "depth": 550
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 176,
+          "depth": 543
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 176,
+          "depth": 543
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 110,
+          "depth": 220
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 112,
+          "depth": 221
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 96,
+          "depth": 191
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 75,
+          "depth": 190
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 80,
+          "depth": 171
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 75,
+          "depth": 190
+        }
+      ],
+      "native_twoq": 75,
+      "native_depth": 190,
+      "seed": 2075,
+      "physical_qubits": [
+        123,
+        136,
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.5721158360000231,
+      "estimated_duration_seconds": 0.000007648000000000005
+    },
+    {
+      "name": "N143_cci_projected_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999998,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0000429049999866038,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 4,
+        "h": 2,
+        "x": 2
+      },
+      "logical_depth": 4,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        }
+      ],
+      "native_twoq": 4,
+      "native_depth": 11,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "transpile_seconds": 0.1335282809999967,
+      "estimated_duration_seconds": 0.0000019359999999999998
+    },
+    {
+      "name": "N91_cci_projected_one",
+      "N": 91,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9999999999999991,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.00036456999998790707,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "x": 7,
+        "h": 6,
+        "cx": 6,
+        "cp": 2,
+        "p": 1
+      },
+      "logical_depth": 11,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 12
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 12
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 12
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 17
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 8,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 8,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 8,
+          "depth": 17
+        }
+      ],
+      "native_twoq": 4,
+      "native_depth": 12,
+      "seed": 2075,
+      "physical_qubits": [
+        132,
+        142,
+        143,
+        144,
+        145
+      ],
+      "transpile_seconds": 0.27742424400003074,
+      "estimated_duration_seconds": 0.00000196
+    },
+    {
+      "name": "N21_grover_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "standard",
+      "rounds": 2,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9453124999999976,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0004704990000163889,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 1,
+      "logical_ops": {
+        "x": 16,
+        "h": 15,
+        "rccx": 8,
+        "cp": 4
+      },
+      "logical_depth": 21,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 41,
+          "depth": 154
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 41,
+          "depth": 151
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 41,
+          "depth": 151
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 39,
+          "depth": 152
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 37,
+          "depth": 151
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 39,
+          "depth": 152
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 25,
+          "depth": 115
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 25,
+          "depth": 115
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 25,
+          "depth": 115
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 37,
+          "depth": 124
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 39,
+          "depth": 133
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 37,
+          "depth": 124
+        }
+      ],
+      "native_twoq": 25,
+      "native_depth": 115,
+      "seed": 2075,
+      "physical_qubits": [
+        2,
+        3,
+        4,
+        16
+      ],
+      "transpile_seconds": 0.17869089399999893,
+      "estimated_duration_seconds": 0.0000045840000000000005
+    },
+    {
+      "name": "N143_cci_full_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999998,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.000048813999967478594,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 4,
+        "h": 2,
+        "x": 2
+      },
+      "logical_depth": 4,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        }
+      ],
+      "native_twoq": 4,
+      "native_depth": 11,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "transpile_seconds": 0.11885147100002769,
+      "estimated_duration_seconds": 0.0000019359999999999998
+    },
+    {
+      "name": "N91_cci_full_one",
+      "N": 91,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9999999999999991,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.000764312000001155,
+      "compiler": "relative",
+      "prep_variant": "recursive",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 14,
+        "h": 6,
+        "cx": 6,
+        "rccx": 6,
+        "cp": 2
+      },
+      "logical_depth": 24,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 155,
+          "depth": 500
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 155,
+          "depth": 481
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 155,
+          "depth": 500
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 90,
+          "depth": 266
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 90,
+          "depth": 266
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 86,
+          "depth": 288
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 50,
+          "depth": 119
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 56,
+          "depth": 133
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 52,
+          "depth": 118
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 77,
+          "depth": 183
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 93,
+          "depth": 223
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 93,
+          "depth": 223
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 155,
+          "depth": 499
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 155,
+          "depth": 482
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 155,
+          "depth": 499
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 90,
+          "depth": 265
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 90,
+          "depth": 265
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 86,
+          "depth": 288
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 50,
+          "depth": 118
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 49,
+          "depth": 119
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 52,
+          "depth": 117
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 77,
+          "depth": 184
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 93,
+          "depth": 223
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 93,
+          "depth": 223
+        }
+      ],
+      "native_twoq": 49,
+      "native_depth": 119,
+      "seed": 2076,
+      "physical_qubits": [
+        122,
+        123,
+        124,
+        136,
+        142,
+        143,
+        144,
+        145
+      ],
+      "transpile_seconds": 0.4709490619999883,
+      "estimated_duration_seconds": 0.000005212000000000002
+    },
+    {
+      "name": "N143_cci_projected_one",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999995,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.00018573999994941914,
+      "compiler": "cube",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "x": 14,
+        "cx": 12,
+        "h": 6,
+        "cp": 3
+      },
+      "logical_depth": 19,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 8,
+          "depth": 20
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 16
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 16
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 28
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 10,
+          "depth": 19
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 11,
+          "depth": 31
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 21
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 12,
+          "depth": 20
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 12,
+          "depth": 20
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 9,
+          "depth": 21
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 9,
+          "depth": 20
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 20
+        }
+      ],
+      "native_twoq": 6,
+      "native_depth": 16,
+      "seed": 2075,
+      "physical_qubits": [
+        123,
+        136,
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.35426586999994925,
+      "estimated_duration_seconds": 0.00000212
+    },
+    {
+      "name": "N21_cci_projected_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00010429700000713638,
+      "compiler": "parity",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "p": 2
+      },
+      "logical_depth": 8,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 6
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 6
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 6
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 6,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.09111616000001277,
+      "estimated_duration_seconds": 0.000001776
+    },
+    {
+      "name": "N21_cci_projected_one",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00011065699999335266,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "p": 2,
+        "x": 2
+      },
+      "logical_depth": 10,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 7,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.0949574510000275,
+      "estimated_duration_seconds": 0.000001776
+    },
+    {
+      "name": "N21_grover_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "exact",
+      "rounds": 2,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          2.214297435588181,
+          1.570796326794896
+        ]
+      ],
+      "ideal_success": 0.9999999999999976,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00038337799998089395,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 1,
+      "logical_ops": {
+        "x": 16,
+        "h": 15,
+        "rccx": 8,
+        "cp": 4
+      },
+      "logical_depth": 21,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 41,
+          "depth": 156
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 41,
+          "depth": 152
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 41,
+          "depth": 152
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 39,
+          "depth": 150
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 37,
+          "depth": 150
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 39,
+          "depth": 150
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 27,
+          "depth": 127
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 27,
+          "depth": 127
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 27,
+          "depth": 127
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 37,
+          "depth": 126
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 39,
+          "depth": 135
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 37,
+          "depth": 126
+        }
+      ],
+      "native_twoq": 27,
+      "native_depth": 127,
+      "seed": 2075,
+      "physical_qubits": [
+        2,
+        3,
+        4,
+        16
+      ],
+      "transpile_seconds": 0.15480994000000692,
+      "estimated_duration_seconds": 0.000004816000000000001
+    }
+  ],
+  "skipped": [
+    {
+      "name": "N143_grover_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "grover",
+      "mode": "standard",
+      "rounds": 3,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9613189697265565,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0024329080000029535,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 54,
+        "rccx": 54,
+        "h": 35,
+        "cp": 9
+      },
+      "logical_depth": 85,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 678,
+          "depth": 2283
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 680,
+          "depth": 2285
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 680,
+          "depth": 2285
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 652,
+          "depth": 2215
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 706,
+          "depth": 2170
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 708,
+          "depth": 2172
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 261,
+          "depth": 748
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 207,
+          "depth": 636
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 189,
+          "depth": 554
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 371,
+          "depth": 992
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 354,
+          "depth": 992
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 357,
+          "depth": 968
+        }
+      ],
+      "native_twoq": 189,
+      "native_depth": 554,
+      "seed": 2077,
+      "physical_qubits": [
+        105,
+        117,
+        123,
+        124,
+        125,
+        136,
+        142,
+        143
+      ],
+      "transpile_seconds": 0.5179188510000472,
+      "estimated_duration_seconds": 0.000018024,
+      "reason": "Common native resource cap"
+    },
+    {
+      "name": "N91_grover_exact",
+      "N": 91,
+      "width": 4,
+      "arm": "grover",
+      "mode": "exact",
+      "rounds": 4,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          2.7219477714277343,
+          2.349292414478892
+        ]
+      ],
+      "ideal_success": 0.999999999999992,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.002917948999993314,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 56,
+        "rccx": 48,
+        "h": 45,
+        "cp": 8
+      },
+      "logical_depth": 81,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 867,
+          "depth": 2935
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 882,
+          "depth": 3001
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 883,
+          "depth": 2991
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 581,
+          "depth": 1967
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 628,
+          "depth": 1916
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 626,
+          "depth": 1913
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 245,
+          "depth": 714
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 197,
+          "depth": 609
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 181,
+          "depth": 537
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 481,
+          "depth": 1569
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 451,
+          "depth": 1539
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 449,
+          "depth": 1468
+        }
+      ],
+      "native_twoq": 181,
+      "native_depth": 537,
+      "seed": 2077,
+      "physical_qubits": [
+        109,
+        118,
+        129,
+        130,
+        131,
+        138,
+        151,
+        152
+      ],
+      "transpile_seconds": 0.6587267559999646,
+      "estimated_duration_seconds": 0.000017184000000000014,
+      "reason": "Common native resource cap"
+    },
+    {
+      "name": "N91_grover_standard",
+      "N": 91,
+      "width": 4,
+      "arm": "grover",
+      "mode": "standard",
+      "rounds": 4,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9991823155432858,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.00290960699999232,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 56,
+        "rccx": 48,
+        "h": 45,
+        "cp": 8
+      },
+      "logical_depth": 81,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 867,
+          "depth": 2931
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 882,
+          "depth": 2996
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 883,
+          "depth": 2985
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 581,
+          "depth": 1969
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 628,
+          "depth": 1911
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 626,
+          "depth": 1909
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 243,
+          "depth": 700
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 195,
+          "depth": 595
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 179,
+          "depth": 523
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 481,
+          "depth": 1572
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 451,
+          "depth": 1546
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 449,
+          "depth": 1472
+        }
+      ],
+      "native_twoq": 179,
+      "native_depth": 523,
+      "seed": 2077,
+      "physical_qubits": [
+        109,
+        118,
+        129,
+        130,
+        131,
+        138,
+        151,
+        152
+      ],
+      "transpile_seconds": 0.6765765419999639,
+      "estimated_duration_seconds": 0.00001690400000000002,
+      "reason": "Common native resource cap"
+    },
+    {
+      "name": "N143_grover_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "grover",
+      "mode": "exact",
+      "rounds": 3,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          2.181898482611335,
+          1.350263065874064
+        ]
+      ],
+      "ideal_success": 0.9999999999999941,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0024984469999935754,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 54,
+        "rccx": 54,
+        "h": 35,
+        "cp": 9
+      },
+      "logical_depth": 85,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 742,
+          "depth": 2506
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 740,
+          "depth": 2503
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 756,
+          "depth": 2539
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 652,
+          "depth": 2215
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 706,
+          "depth": 2166
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 708,
+          "depth": 2168
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 264,
+          "depth": 777
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 210,
+          "depth": 665
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 192,
+          "depth": 583
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 371,
+          "depth": 992
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 354,
+          "depth": 991
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 357,
+          "depth": 967
+        }
+      ],
+      "native_twoq": 192,
+      "native_depth": 583,
+      "seed": 2077,
+      "physical_qubits": [
+        109,
+        118,
+        129,
+        130,
+        131,
+        138,
+        151,
+        152
+      ],
+      "transpile_seconds": 0.5355984930000091,
+      "estimated_duration_seconds": 0.000018515999999999987,
+      "reason": "Common native resource cap"
+    }
+  ],
+  "circuit_sha256": {
+    "N91_grover_exact_native.qpy": "e2f66acc8c98a89bfc0d77982b783c73be613d8e8479d94d62cfb0a31971f195",
+    "N91_cci_projected_one_native.qpy": "45608f68178c794483c664ad600076630af90d0f145a128920549c846bd7c68c",
+    "N91_grover_standard_native.qpy": "3c57f41e0ad188e16083705e84dc1d2d2d7f0b675471c0b5a09ae241ef85a31b",
+    "N21_cci_full_one_native.qpy": "e396977b034374d7b41679f3dbcdfd167df433e43211b217ca886ffbebfd4230",
+    "N21_cci_projected_one_native.qpy": "c50e738a402f335a3cf362b7efd66117cbefed2f62275a4d5e61c0e337da67ef",
+    "N21_cci_full_standard_logical.qpy": "c7c883b5677a8b25c0506529d84996421a5491e632559273bd8322ce3ad6fb08",
+    "N21_grover_one_native.qpy": "cc11f5e81f95ab7a77fa881da7bc5634429d0436cc054b3f4146f9b56332be2a",
+    "N143_cci_projected_exact_native.qpy": "81de0eeb9f4500f6b0ff8c0382921668fa9f8cb6701cb9ea8c7493fa7d1ec42a",
+    "N21_grover_standard_logical.qpy": "9fdd53c466fd2ad9111e105d491e5be28b3b6379580bc7d986658c18c3d30721",
+    "N21_cci_projected_exact_logical.qpy": "a02881bfb5814337ab2bd0d51397016cde2d182d984f906ffe3aea1d987792b8",
+    "N21_grover_one_logical.qpy": "4dc74b814e63d6b219339f758107d37c565f20f4122b2db0a87898b0a1324239",
+    "N143_cci_projected_one_logical.qpy": "06145b04ede63a561dbecaa6eda4dcbd2ec2e7aac3f0dd8c9470c0dacb0fbaec",
+    "N21_grover_standard_native.qpy": "dff9dbace1768c963889f73078bf4f4aebeec9694e82808016d8c77274b606b4",
+    "N91_grover_one_logical.qpy": "a49930c87799eb749ea10358abebb71265975d7d193b95812152c5d3fff444cb",
+    "N21_cci_projected_exact_native.qpy": "c7a26e795667378038b1555ed2b7e50bf39f688277da74aa8bd3553335e29be5",
+    "N91_grover_one_native.qpy": "9ecda2fa5cf51d1c92b8b726d9d7583ba05a37bede4b3f9ad0ce921371bfdb8e",
+    "N21_cci_full_one_logical.qpy": "967adcd5d64f4a79800865865820182b6341e04916b1e3f288282baa9384096b",
+    "N143_cci_full_standard_native.qpy": "99762d89cc45ba29a8da378a1963a1daf24f7a9610ddec560ca0c2397219639e",
+    "N143_cci_projected_standard_native.qpy": "296804f2861a21473986857d545978efd3f6cb8af6ec543fc5fcd6e28a03597b",
+    "N143_cci_full_one_logical.qpy": "39748acdab85970a8aec878942f246117219b2bc9f62a082090eac5a4c533330",
+    "N143_grover_exact_native.qpy": "7144f2c8cc7041007d0b55ded81f3bafda9e5cf0f1ba75ef6feecbf28aa647ae",
+    "N143_grover_one_native.qpy": "3913f7c66b5a81d23af36870265df4c0f5c4fa64585950b2fcfbc2889aacf01d",
+    "N91_cci_projected_one_logical.qpy": "15119a24ad53521f0959b84853dcad917d46c43c3e755d8898da33a36a4b11f8",
+    "N91_grover_standard_logical.qpy": "5fdbd0b0ee9f957004b7c9f9b4c27c21151f03c34d9a68ea025df1019519839f",
+    "N143_grover_one_logical.qpy": "8ea55d86edcd33c1b6f1c3c68daf80fa6334402fb42c28474ac72ac750c45589",
+    "N91_cci_full_one_logical.qpy": "883d2ef4398d8d03312bc50cdd7b236d3ef651d891204edfd8762c2b5892e096",
+    "N143_cci_projected_one_native.qpy": "e9e40680abf78e74e494076e2446b91d2b1fc6590c02a7241a1892e29377a057",
+    "N21_cci_projected_standard_native.qpy": "1c082556e9ecd70ba7cbc15fd6aa7989b382704cbd0bb7be7e5e793afa2d2e71",
+    "N21_grover_exact_native.qpy": "e2db279b9df93343a15f794f94c22dc431497aab49a5a1cf183398b9b5a500b2",
+    "N21_cci_projected_one_logical.qpy": "10af2e7629f164abd567d67f8bc2f570fd2b9061c1edfbbedfbe2d8be449f6e9",
+    "N21_cci_projected_standard_logical.qpy": "d56444e703a4390e65952da42cd2cb5791ad1aa89513749c4e31a35a0b6aa46c",
+    "N143_cci_full_standard_logical.qpy": "94ca6ca1216b207f2dfadd13599d08f6a98e9b6669558074ede406aabdc2f4d0",
+    "N21_cci_full_exact_logical.qpy": "9c553f6fe3881ffff598d58ce12f826d6acddcb7cb6a126465d38c4cf159d127",
+    "N21_grover_exact_logical.qpy": "3f806f7271475e608137ed85e37f289a120dd4b339626c3baa79f10ed5887aaa",
+    "N143_cci_full_exact_native.qpy": "8153f1727716501fd83b571e9798c82ad6dc2f6a50d8774679fc22be7df4623d",
+    "N143_grover_exact_logical.qpy": "0244826254314e67c4b560fe152c10b56c1397083bf9bbae37b5c35f4747fb3a",
+    "N143_grover_standard_native.qpy": "cf387af88debb99de58f9432143815193c7dee5c14a133e542b7b33d7703ae0c",
+    "N21_cci_full_standard_native.qpy": "085cbbb68e456f9d5ef3d57ab518f5aff20bce5cae3360324704650772f3ac86",
+    "N143_cci_full_one_native.qpy": "b50cdfbb0a6bf34cc3d29dc7063eca96f58fb067e499fafaac30a48e559fab64",
+    "N21_cci_full_exact_native.qpy": "3c94dd357ec745aaed205f6e0da14e102833a7da669cfbfaf6386734cb90bbf4",
+    "N143_cci_full_exact_logical.qpy": "65cee58502fe6d4949158eadef0a42af297646641641cae23b53c7b20e491a34",
+    "N143_grover_standard_logical.qpy": "bf8ff334c33f2a047acc4b669feaa52d35bbf6006e388d97404c6e4933622ba1",
+    "N91_cci_full_one_native.qpy": "f9069189e67759144db48193bf96e7064aea279ac94d07f22bf6090df5cfdb22",
+    "N91_grover_exact_logical.qpy": "8727acd95f1b78ba8afe63d74d1c9314f8a88f5b6be8dbc890dfd6e1ce8f0c88",
+    "N143_cci_projected_standard_logical.qpy": "8b63dcf97aaef4f247f0847b0607463da0abf598dc2a637113f592f7f9f81508",
+    "N143_cci_projected_exact_logical.qpy": "d241daf1883700cd94d927ba93aebe67dc7a60613ce2686464516f257b915de0"
+  },
+  "job_id": "dcn2gekf4m3s73ck3am0",
+  "results": [
+    {
+      "name": "N21_cci_projected_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999999,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.000031909000028917944,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 1,
+        "cx": 1
+      },
+      "logical_depth": 2,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 7,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.15429437200003804,
+      "estimated_duration_seconds": 0.000001776,
+      "counts": {
+        "011": 135,
+        "000": 116,
+        "001": 4,
+        "010": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 135,
+      "unconditional_success": 0.52734375,
+      "expected_shots_to_success": 1.8962962962962964,
+      "expected_native_twoq_per_success": 1.8962962962962964,
+      "estimated_duration_per_success_seconds": 0.000003367822222222222
+    },
+    {
+      "name": "N21_cci_full_one",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0001957449999849814,
+      "compiler": "parity",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 9,
+        "p": 8,
+        "h": 3
+      },
+      "logical_depth": 18,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 26
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 8,
+          "depth": 32
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 26
+        }
+      ],
+      "native_twoq": 6,
+      "native_depth": 26,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.17302626299999702,
+      "estimated_duration_seconds": 0.000002308,
+      "counts": {
+        "100": 25,
+        "111": 15,
+        "011": 116,
+        "000": 92,
+        "001": 2,
+        "010": 6
+      },
+      "shots": 256,
+      "correct_pair_count": 116,
+      "unconditional_success": 0.453125,
+      "expected_shots_to_success": 2.206896551724138,
+      "expected_native_twoq_per_success": 13.241379310344827,
+      "estimated_duration_per_success_seconds": 0.0000050935172413793104
+    },
+    {
+      "name": "N143_cci_projected_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999989,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0001680629999896155,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 12,
+        "x": 10,
+        "h": 6,
+        "p": 2,
+        "cp": 2
+      },
+      "logical_depth": 17,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 9,
+          "depth": 24
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 9,
+          "depth": 25
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 9,
+          "depth": 24
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 24,
+          "depth": 52
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 22,
+          "depth": 51
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 24,
+          "depth": 52
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 12,
+          "depth": 31
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 12,
+          "depth": 31
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 12,
+          "depth": 31
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 16,
+          "depth": 39
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 13,
+          "depth": 35
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 13,
+          "depth": 35
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 18,
+          "depth": 39
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 18,
+          "depth": 39
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 15,
+          "depth": 35
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 18,
+          "depth": 34
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 15,
+          "depth": 33
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 15,
+          "depth": 33
+        }
+      ],
+      "native_twoq": 9,
+      "native_depth": 24,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "transpile_seconds": 0.35867785099998173,
+      "estimated_duration_seconds": 0.000002396,
+      "counts": {
+        "10000": 2,
+        "10100": 80,
+        "10101": 1,
+        "10110": 34,
+        "11001": 83,
+        "11011": 17,
+        "11101": 3,
+        "01001": 4,
+        "00100": 5,
+        "01100": 10,
+        "01111": 1,
+        "00011": 4,
+        "00001": 6,
+        "00110": 1,
+        "01110": 2,
+        "01101": 1,
+        "01000": 1,
+        "00101": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 117,
+      "unconditional_success": 0.45703125,
+      "expected_shots_to_success": 2.1880341880341883,
+      "expected_native_twoq_per_success": 19.692307692307693,
+      "estimated_duration_per_success_seconds": 0.000005242529914529915
+    },
+    {
+      "name": "N21_cci_full_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999999,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00003568400001086047,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 1,
+        "cx": 1
+      },
+      "logical_depth": 2,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 7,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.05100549800005183,
+      "estimated_duration_seconds": 0.000001776,
+      "counts": {
+        "011": 120,
+        "000": 133,
+        "001": 2,
+        "010": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 120,
+      "unconditional_success": 0.46875,
+      "expected_shots_to_success": 2.1333333333333333,
+      "expected_native_twoq_per_success": 2.1333333333333333,
+      "estimated_duration_per_success_seconds": 0.0000037888
+    },
+    {
+      "name": "N21_cci_full_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_full",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999993,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0002832769999940865,
+      "compiler": "parity",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 9,
+        "p": 8,
+        "h": 3
+      },
+      "logical_depth": 18,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 43
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 11,
+          "depth": 41
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 16,
+          "depth": 60
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 16,
+          "depth": 60
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 12,
+          "depth": 52
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 10,
+          "depth": 41
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 10,
+          "depth": 41
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 10,
+          "depth": 41
+        }
+      ],
+      "native_twoq": 10,
+      "native_depth": 41,
+      "seed": 2075,
+      "physical_qubits": [
+        22,
+        23,
+        24
+      ],
+      "transpile_seconds": 0.1582993600000009,
+      "estimated_duration_seconds": 0.000002724,
+      "counts": {
+        "100": 3,
+        "101": 3,
+        "110": 3,
+        "111": 2,
+        "011": 230,
+        "000": 3,
+        "001": 7,
+        "010": 5
+      },
+      "shots": 256,
+      "correct_pair_count": 230,
+      "unconditional_success": 0.8984375,
+      "expected_shots_to_success": 1.1130434782608696,
+      "expected_native_twoq_per_success": 11.130434782608695,
+      "estimated_duration_per_success_seconds": 0.0000030319304347826087
+    },
+    {
+      "name": "N143_grover_one",
+      "N": 143,
+      "width": 4,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.47265624999999867,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0008609879999994519,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 18,
+        "rccx": 18,
+        "h": 15,
+        "cp": 3
+      },
+      "logical_depth": 29,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 223,
+          "depth": 747
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 223,
+          "depth": 747
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 225,
+          "depth": 749
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 211,
+          "depth": 734
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 226,
+          "depth": 710
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 226,
+          "depth": 710
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 65,
+          "depth": 188
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 71,
+          "depth": 218
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 65,
+          "depth": 188
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 116,
+          "depth": 322
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 118,
+          "depth": 327
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 124,
+          "depth": 332
+        }
+      ],
+      "native_twoq": 65,
+      "native_depth": 188,
+      "seed": 2075,
+      "physical_qubits": [
+        109,
+        110,
+        118,
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "transpile_seconds": 0.280714635000038,
+      "estimated_duration_seconds": 0.0000072080000000000045,
+      "counts": {
+        "10000": 9,
+        "10001": 5,
+        "10010": 7,
+        "10011": 6,
+        "10100": 9,
+        "10101": 4,
+        "10110": 35,
+        "10111": 8,
+        "11000": 9,
+        "11001": 33,
+        "11010": 7,
+        "11011": 8,
+        "11100": 4,
+        "11101": 7,
+        "11110": 8,
+        "11111": 8,
+        "00110": 6,
+        "01100": 4,
+        "01001": 5,
+        "01110": 5,
+        "01000": 7,
+        "00111": 2,
+        "00101": 7,
+        "01011": 6,
+        "00100": 8,
+        "00000": 3,
+        "00010": 9,
+        "00001": 6,
+        "00011": 4,
+        "01101": 6,
+        "01010": 6,
+        "01111": 5
+      },
+      "shots": 256,
+      "correct_pair_count": 68,
+      "unconditional_success": 0.265625,
+      "expected_shots_to_success": 3.764705882352941,
+      "expected_native_twoq_per_success": 244.7058823529412,
+      "estimated_duration_per_success_seconds": 0.000027136000000000016
+    },
+    {
+      "name": "N21_grover_one",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.7812499999999989,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00023269100000788967,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 1,
+      "logical_ops": {
+        "h": 9,
+        "x": 8,
+        "rccx": 4,
+        "cp": 2
+      },
+      "logical_depth": 11,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 21,
+          "depth": 79
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 21,
+          "depth": 78
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 21,
+          "depth": 78
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 19,
+          "depth": 74
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 19,
+          "depth": 74
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 19,
+          "depth": 74
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 13,
+          "depth": 62
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 13,
+          "depth": 62
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 13,
+          "depth": 62
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 17,
+          "depth": 60
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 17,
+          "depth": 60
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 17,
+          "depth": 60
+        }
+      ],
+      "native_twoq": 13,
+      "native_depth": 62,
+      "seed": 2075,
+      "physical_qubits": [
+        2,
+        3,
+        4,
+        16
+      ],
+      "transpile_seconds": 0.14980066099997202,
+      "estimated_duration_seconds": 0.0000031919999999999993,
+      "counts": {
+        "100": 14,
+        "101": 17,
+        "110": 12,
+        "111": 11,
+        "000": 12,
+        "010": 10,
+        "001": 13,
+        "011": 167
+      },
+      "shots": 256,
+      "correct_pair_count": 167,
+      "unconditional_success": 0.65234375,
+      "expected_shots_to_success": 1.532934131736527,
+      "expected_native_twoq_per_success": 19.92814371257485,
+      "estimated_duration_per_success_seconds": 0.000004893125748502993
+    },
+    {
+      "name": "N91_grover_one",
+      "N": 91,
+      "width": 4,
+      "arm": "grover",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.25830078124999933,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.000805474999992839,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "h": 15,
+        "x": 14,
+        "rccx": 12,
+        "cp": 2
+      },
+      "logical_depth": 21,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 215,
+          "depth": 735
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 217,
+          "depth": 733
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 224,
+          "depth": 760
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 144,
+          "depth": 491
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 148,
+          "depth": 465
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 148,
+          "depth": 465
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 47,
+          "depth": 133
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 51,
+          "depth": 154
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 47,
+          "depth": 133
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 119,
+          "depth": 399
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 108,
+          "depth": 375
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 110,
+          "depth": 381
+        }
+      ],
+      "native_twoq": 47,
+      "native_depth": 133,
+      "seed": 2075,
+      "physical_qubits": [
+        109,
+        110,
+        111,
+        118,
+        129,
+        130,
+        131,
+        132
+      ],
+      "transpile_seconds": 0.2714227939999887,
+      "estimated_duration_seconds": 0.000005576000000000002,
+      "counts": {
+        "10000": 9,
+        "10001": 4,
+        "10010": 8,
+        "10011": 16,
+        "10100": 6,
+        "10101": 10,
+        "10110": 4,
+        "10111": 11,
+        "11000": 6,
+        "11001": 4,
+        "11010": 6,
+        "11011": 4,
+        "11100": 4,
+        "11101": 12,
+        "11110": 4,
+        "11111": 11,
+        "01110": 36,
+        "00110": 7,
+        "00001": 9,
+        "01101": 9,
+        "00101": 3,
+        "00111": 5,
+        "01000": 8,
+        "00000": 6,
+        "01111": 15,
+        "01100": 7,
+        "00100": 4,
+        "01010": 5,
+        "01001": 4,
+        "01011": 4,
+        "00010": 6,
+        "00011": 9
+      },
+      "shots": 256,
+      "correct_pair_count": 36,
+      "unconditional_success": 0.140625,
+      "expected_shots_to_success": 7.111111111111111,
+      "expected_native_twoq_per_success": 334.22222222222223,
+      "estimated_duration_per_success_seconds": 0.00003965155555555557
+    },
+    {
+      "name": "N143_cci_full_one",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.49999999999999906,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.000489257000026555,
+      "compiler": "parity",
+      "prep_variant": "recursive",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 48,
+        "p": 18,
+        "x": 12,
+        "h": 6
+      },
+      "logical_depth": 61,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 183,
+          "depth": 565
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 173,
+          "depth": 568
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 175,
+          "depth": 567
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 164,
+          "depth": 518
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 162,
+          "depth": 520
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 162,
+          "depth": 519
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 112,
+          "depth": 232
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 97,
+          "depth": 214
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 112,
+          "depth": 237
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 80,
+          "depth": 165
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 78,
+          "depth": 184
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 78,
+          "depth": 184
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 177,
+          "depth": 570
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 178,
+          "depth": 564
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 182,
+          "depth": 568
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 173,
+          "depth": 549
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 175,
+          "depth": 539
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 175,
+          "depth": 539
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 107,
+          "depth": 203
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 109,
+          "depth": 204
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 93,
+          "depth": 176
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 74,
+          "depth": 185
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 79,
+          "depth": 170
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 74,
+          "depth": 185
+        }
+      ],
+      "native_twoq": 74,
+      "native_depth": 185,
+      "seed": 2075,
+      "physical_qubits": [
+        123,
+        136,
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.5381243130000257,
+      "estimated_duration_seconds": 0.000007508000000000005,
+      "counts": {
+        "10001": 3,
+        "10011": 3,
+        "10100": 5,
+        "10101": 1,
+        "10110": 11,
+        "10111": 1,
+        "11001": 9,
+        "11011": 2,
+        "11100": 3,
+        "11101": 1,
+        "11110": 4,
+        "11111": 1,
+        "00111": 7,
+        "01100": 40,
+        "00011": 52,
+        "01011": 11,
+        "00100": 8,
+        "00110": 27,
+        "01101": 6,
+        "00101": 5,
+        "01110": 11,
+        "01001": 28,
+        "00001": 6,
+        "01000": 4,
+        "00000": 1,
+        "01111": 3,
+        "00010": 2,
+        "01010": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 20,
+      "unconditional_success": 0.078125,
+      "expected_shots_to_success": 12.8,
+      "expected_native_twoq_per_success": 947.2,
+      "estimated_duration_per_success_seconds": 0.00009610240000000006
+    },
+    {
+      "name": "N143_cci_full_exact",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999984,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0004806750000057036,
+      "compiler": "parity",
+      "prep_variant": "recursive",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 48,
+        "p": 18,
+        "x": 12,
+        "h": 6
+      },
+      "logical_depth": 61,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 249,
+          "depth": 809
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 249,
+          "depth": 809
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 251,
+          "depth": 825
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 165,
+          "depth": 521
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 163,
+          "depth": 522
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 163,
+          "depth": 521
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 115,
+          "depth": 249
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 100,
+          "depth": 226
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 115,
+          "depth": 249
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 81,
+          "depth": 174
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 79,
+          "depth": 187
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 79,
+          "depth": 187
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 258,
+          "depth": 817
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 257,
+          "depth": 826
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 250,
+          "depth": 818
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 174,
+          "depth": 550
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 176,
+          "depth": 543
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 176,
+          "depth": 543
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 110,
+          "depth": 220
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 112,
+          "depth": 221
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 96,
+          "depth": 191
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 75,
+          "depth": 190
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 80,
+          "depth": 171
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 75,
+          "depth": 190
+        }
+      ],
+      "native_twoq": 75,
+      "native_depth": 190,
+      "seed": 2075,
+      "physical_qubits": [
+        123,
+        136,
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.5721158360000231,
+      "estimated_duration_seconds": 0.000007648000000000005,
+      "counts": {
+        "10001": 3,
+        "10010": 3,
+        "10011": 3,
+        "10100": 4,
+        "10110": 14,
+        "10111": 1,
+        "11000": 2,
+        "11001": 23,
+        "11011": 2,
+        "11100": 2,
+        "11101": 1,
+        "11110": 5,
+        "00011": 14,
+        "01001": 49,
+        "01110": 13,
+        "01100": 7,
+        "00110": 43,
+        "01011": 13,
+        "01101": 5,
+        "00010": 4,
+        "00000": 2,
+        "00100": 17,
+        "00001": 15,
+        "00111": 3,
+        "00101": 2,
+        "01010": 2,
+        "01000": 3,
+        "01111": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 37,
+      "unconditional_success": 0.14453125,
+      "expected_shots_to_success": 6.918918918918919,
+      "expected_native_twoq_per_success": 518.918918918919,
+      "estimated_duration_per_success_seconds": 0.00005291589189189193
+    },
+    {
+      "name": "N143_cci_projected_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999998,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.0000429049999866038,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 4,
+        "h": 2,
+        "x": 2
+      },
+      "logical_depth": 4,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        }
+      ],
+      "native_twoq": 4,
+      "native_depth": 11,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "transpile_seconds": 0.1335282809999967,
+      "estimated_duration_seconds": 0.0000019359999999999998,
+      "counts": {
+        "10001": 1,
+        "10010": 1,
+        "10011": 1,
+        "10100": 40,
+        "10101": 1,
+        "10110": 7,
+        "11001": 64,
+        "11011": 11,
+        "11110": 1,
+        "01001": 4,
+        "00001": 37,
+        "00011": 19,
+        "01100": 48,
+        "01110": 9,
+        "00000": 2,
+        "01000": 2,
+        "00100": 5,
+        "00101": 1,
+        "01011": 1,
+        "00110": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 71,
+      "unconditional_success": 0.27734375,
+      "expected_shots_to_success": 3.6056338028169015,
+      "expected_native_twoq_per_success": 14.422535211267606,
+      "estimated_duration_per_success_seconds": 0.000006980507042253521
+    },
+    {
+      "name": "N91_cci_projected_one",
+      "N": 91,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9999999999999991,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.00036456999998790707,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "x": 7,
+        "h": 6,
+        "cx": 6,
+        "cp": 2,
+        "p": 1
+      },
+      "logical_depth": 11,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 12
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 12
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 12
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 15
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 6,
+          "depth": 17
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 13
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 8,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 8,
+          "depth": 17
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 8,
+          "depth": 17
+        }
+      ],
+      "native_twoq": 4,
+      "native_depth": 12,
+      "seed": 2075,
+      "physical_qubits": [
+        132,
+        142,
+        143,
+        144,
+        145
+      ],
+      "transpile_seconds": 0.27742424400003074,
+      "estimated_duration_seconds": 0.00000196,
+      "counts": {
+        "01110": 163,
+        "00100": 53,
+        "00101": 10,
+        "00000": 1,
+        "01111": 20,
+        "01100": 4,
+        "00111": 1,
+        "01010": 2,
+        "00110": 1,
+        "01101": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 163,
+      "unconditional_success": 0.63671875,
+      "expected_shots_to_success": 1.5705521472392638,
+      "expected_native_twoq_per_success": 6.282208588957055,
+      "estimated_duration_per_success_seconds": 0.000003078282208588957
+    },
+    {
+      "name": "N21_grover_standard",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "standard",
+      "rounds": 2,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9453124999999976,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.0004704990000163889,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 1,
+      "logical_ops": {
+        "x": 16,
+        "h": 15,
+        "rccx": 8,
+        "cp": 4
+      },
+      "logical_depth": 21,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 41,
+          "depth": 154
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 41,
+          "depth": 151
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 41,
+          "depth": 151
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 39,
+          "depth": 152
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 37,
+          "depth": 151
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 39,
+          "depth": 152
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 25,
+          "depth": 115
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 25,
+          "depth": 115
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 25,
+          "depth": 115
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 37,
+          "depth": 124
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 39,
+          "depth": 133
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 37,
+          "depth": 124
+        }
+      ],
+      "native_twoq": 25,
+      "native_depth": 115,
+      "seed": 2075,
+      "physical_qubits": [
+        2,
+        3,
+        4,
+        16
+      ],
+      "transpile_seconds": 0.17869089399999893,
+      "estimated_duration_seconds": 0.0000045840000000000005,
+      "counts": {
+        "100": 6,
+        "101": 9,
+        "110": 6,
+        "111": 8,
+        "011": 202,
+        "001": 9,
+        "000": 7,
+        "010": 9
+      },
+      "shots": 256,
+      "correct_pair_count": 202,
+      "unconditional_success": 0.7890625,
+      "expected_shots_to_success": 1.2673267326732673,
+      "expected_native_twoq_per_success": 31.683168316831683,
+      "estimated_duration_per_success_seconds": 0.000005809425742574258
+    },
+    {
+      "name": "N143_cci_full_standard",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "standard",
+      "rounds": 0,
+      "phases": [],
+      "ideal_success": 0.4999999999999998,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 6,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.000048813999967478594,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "cx": 4,
+        "h": 2,
+        "x": 2
+      },
+      "logical_depth": 4,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 4,
+          "depth": 11
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 4,
+          "depth": 11
+        }
+      ],
+      "native_twoq": 4,
+      "native_depth": 11,
+      "seed": 2075,
+      "physical_qubits": [
+        142,
+        143,
+        144,
+        145,
+        146
+      ],
+      "transpile_seconds": 0.11885147100002769,
+      "estimated_duration_seconds": 0.0000019359999999999998,
+      "counts": {
+        "10000": 2,
+        "10100": 35,
+        "10101": 2,
+        "10110": 15,
+        "11001": 50,
+        "11010": 1,
+        "11011": 10,
+        "11100": 1,
+        "11110": 2,
+        "00011": 20,
+        "00001": 47,
+        "01100": 57,
+        "01110": 6,
+        "00111": 1,
+        "01000": 1,
+        "00100": 3,
+        "01001": 1,
+        "00101": 1,
+        "01011": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 65,
+      "unconditional_success": 0.25390625,
+      "expected_shots_to_success": 3.9384615384615387,
+      "expected_native_twoq_per_success": 15.753846153846155,
+      "estimated_duration_per_success_seconds": 0.000007624861538461538
+    },
+    {
+      "name": "N91_cci_full_one",
+      "N": 91,
+      "width": 4,
+      "arm": "cci_full",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.9999999999999991,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.03125,
+      "marked_fraction_conditioned": 0.25,
+      "oracle_monomials": 4,
+      "arithmetic_symbolic_seconds": 0.0004123420000041733,
+      "synthesis_seconds": 0.000764312000001155,
+      "compiler": "relative",
+      "prep_variant": "recursive",
+      "data_qubits": 5,
+      "workspace_qubits": 3,
+      "logical_ops": {
+        "x": 14,
+        "h": 6,
+        "cx": 6,
+        "rccx": 6,
+        "cp": 2
+      },
+      "logical_depth": 24,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 155,
+          "depth": 500
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 155,
+          "depth": 481
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 155,
+          "depth": 500
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 90,
+          "depth": 266
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 90,
+          "depth": 266
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 86,
+          "depth": 288
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 50,
+          "depth": 119
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 56,
+          "depth": 133
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 52,
+          "depth": 118
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 77,
+          "depth": 183
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 93,
+          "depth": 223
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 93,
+          "depth": 223
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 155,
+          "depth": 499
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 155,
+          "depth": 482
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 155,
+          "depth": 499
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 90,
+          "depth": 265
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 90,
+          "depth": 265
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 86,
+          "depth": 288
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 50,
+          "depth": 118
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 49,
+          "depth": 119
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 52,
+          "depth": 117
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 77,
+          "depth": 184
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 93,
+          "depth": 223
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 93,
+          "depth": 223
+        }
+      ],
+      "native_twoq": 49,
+      "native_depth": 119,
+      "seed": 2076,
+      "physical_qubits": [
+        122,
+        123,
+        124,
+        136,
+        142,
+        143,
+        144,
+        145
+      ],
+      "transpile_seconds": 0.4709490619999883,
+      "estimated_duration_seconds": 0.000005212000000000002,
+      "counts": {
+        "11111": 1,
+        "00100": 21,
+        "01111": 33,
+        "01110": 116,
+        "01100": 5,
+        "01011": 6,
+        "00000": 16,
+        "01010": 27,
+        "00111": 2,
+        "00101": 5,
+        "00010": 7,
+        "00110": 4,
+        "00001": 4,
+        "01001": 2,
+        "01000": 5,
+        "00011": 1,
+        "01101": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 116,
+      "unconditional_success": 0.453125,
+      "expected_shots_to_success": 2.206896551724138,
+      "expected_native_twoq_per_success": 108.13793103448276,
+      "estimated_duration_per_success_seconds": 0.000011502344827586211
+    },
+    {
+      "name": "N143_cci_projected_one",
+      "N": 143,
+      "width": 4,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999995,
+      "domain_size": 32,
+      "conditioned_size": 4,
+      "marked_fraction_full": 0.0625,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.0004226780000067265,
+      "synthesis_seconds": 0.00018573999994941914,
+      "compiler": "cube",
+      "prep_variant": "anf",
+      "data_qubits": 5,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "x": 14,
+        "cx": 12,
+        "h": 6,
+        "cp": 3
+      },
+      "logical_depth": 19,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 8,
+          "depth": 20
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "cube",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 16
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 6,
+          "depth": 16
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 16
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 11,
+          "depth": 28
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 8,
+          "depth": 18
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 10,
+          "depth": 19
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 11,
+          "depth": 31
+        },
+        {
+          "compiler": "anf",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 21
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 12,
+          "depth": 20
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "cube",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 12,
+          "depth": 20
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "relative",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 19
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2075,
+          "two": 9,
+          "depth": 21
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2076,
+          "two": 9,
+          "depth": 20
+        },
+        {
+          "compiler": "parity",
+          "prep": "recursive",
+          "seed": 2077,
+          "two": 9,
+          "depth": 20
+        }
+      ],
+      "native_twoq": 6,
+      "native_depth": 16,
+      "seed": 2075,
+      "physical_qubits": [
+        123,
+        136,
+        142,
+        143,
+        144
+      ],
+      "transpile_seconds": 0.35426586999994925,
+      "estimated_duration_seconds": 0.00000212,
+      "counts": {
+        "10011": 10,
+        "10100": 1,
+        "10110": 17,
+        "11001": 21,
+        "11100": 11,
+        "00010": 1,
+        "00110": 46,
+        "01011": 2,
+        "01100": 56,
+        "01001": 37,
+        "00011": 51,
+        "00100": 1,
+        "01000": 1,
+        "01101": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 38,
+      "unconditional_success": 0.1484375,
+      "expected_shots_to_success": 6.7368421052631575,
+      "expected_native_twoq_per_success": 40.421052631578945,
+      "estimated_duration_per_success_seconds": 0.000014282105263157896
+    },
+    {
+      "name": "N21_cci_projected_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "exact",
+      "rounds": 1,
+      "phases": [
+        [
+          1.5707963267948966,
+          1.5707963267948966
+        ]
+      ],
+      "ideal_success": 0.9999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00010429700000713638,
+      "compiler": "parity",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "p": 2
+      },
+      "logical_depth": 8,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 6
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 6
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 6
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 6,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.09111616000001277,
+      "estimated_duration_seconds": 0.000001776,
+      "counts": {
+        "111": 1,
+        "011": 245,
+        "000": 2,
+        "001": 6,
+        "010": 2
+      },
+      "shots": 256,
+      "correct_pair_count": 245,
+      "unconditional_success": 0.95703125,
+      "expected_shots_to_success": 1.0448979591836736,
+      "expected_native_twoq_per_success": 1.0448979591836736,
+      "estimated_duration_per_success_seconds": 0.0000018557387755102042
+    },
+    {
+      "name": "N21_cci_projected_one",
+      "N": 21,
+      "width": 3,
+      "arm": "cci_projected",
+      "mode": "one",
+      "rounds": 1,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ]
+      ],
+      "ideal_success": 0.4999999999999996,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 1,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00011065699999335266,
+      "compiler": "anf",
+      "prep_variant": "anf",
+      "data_qubits": 3,
+      "workspace_qubits": 0,
+      "logical_ops": {
+        "h": 3,
+        "cx": 3,
+        "p": 2,
+        "x": 2
+      },
+      "logical_depth": 10,
+      "known_fraction_phase_choice": false,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "anf",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "relative",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2075,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2076,
+          "two": 1,
+          "depth": 7
+        },
+        {
+          "compiler": "parity",
+          "prep": "anf",
+          "seed": 2077,
+          "two": 1,
+          "depth": 7
+        }
+      ],
+      "native_twoq": 1,
+      "native_depth": 7,
+      "seed": 2075,
+      "physical_qubits": [
+        85,
+        86,
+        132
+      ],
+      "transpile_seconds": 0.0949574510000275,
+      "estimated_duration_seconds": 0.000001776,
+      "counts": {
+        "100": 1,
+        "000": 135,
+        "011": 118,
+        "010": 1,
+        "001": 1
+      },
+      "shots": 256,
+      "correct_pair_count": 118,
+      "unconditional_success": 0.4609375,
+      "expected_shots_to_success": 2.169491525423729,
+      "expected_native_twoq_per_success": 2.169491525423729,
+      "estimated_duration_per_success_seconds": 0.000003853016949152543
+    },
+    {
+      "name": "N21_grover_exact",
+      "N": 21,
+      "width": 3,
+      "arm": "grover",
+      "mode": "exact",
+      "rounds": 2,
+      "phases": [
+        [
+          3.141592653589793,
+          3.141592653589793
+        ],
+        [
+          2.214297435588181,
+          1.570796326794896
+        ]
+      ],
+      "ideal_success": 0.9999999999999976,
+      "domain_size": 8,
+      "conditioned_size": 2,
+      "marked_fraction_full": 0.125,
+      "marked_fraction_conditioned": 0.5,
+      "oracle_monomials": 2,
+      "arithmetic_symbolic_seconds": 0.00017593499995882667,
+      "synthesis_seconds": 0.00038337799998089395,
+      "compiler": "relative",
+      "prep_variant": "uniform",
+      "data_qubits": 3,
+      "workspace_qubits": 1,
+      "logical_ops": {
+        "x": 16,
+        "h": 15,
+        "rccx": 8,
+        "cp": 4
+      },
+      "logical_depth": 21,
+      "known_fraction_phase_choice": true,
+      "compiler_search": [
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 41,
+          "depth": 156
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 41,
+          "depth": 152
+        },
+        {
+          "compiler": "anf",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 41,
+          "depth": 152
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 39,
+          "depth": 150
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 37,
+          "depth": 150
+        },
+        {
+          "compiler": "cube",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 39,
+          "depth": 150
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 27,
+          "depth": 127
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 27,
+          "depth": 127
+        },
+        {
+          "compiler": "relative",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 27,
+          "depth": 127
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2075,
+          "two": 37,
+          "depth": 126
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2076,
+          "two": 39,
+          "depth": 135
+        },
+        {
+          "compiler": "parity",
+          "prep": "uniform",
+          "seed": 2077,
+          "two": 37,
+          "depth": 126
+        }
+      ],
+      "native_twoq": 27,
+      "native_depth": 127,
+      "seed": 2075,
+      "physical_qubits": [
+        2,
+        3,
+        4,
+        16
+      ],
+      "transpile_seconds": 0.15480994000000692,
+      "estimated_duration_seconds": 0.000004816000000000001,
+      "counts": {
+        "100": 6,
+        "101": 5,
+        "110": 5,
+        "111": 6,
+        "011": 207,
+        "010": 10,
+        "001": 8,
+        "000": 9
+      },
+      "shots": 256,
+      "correct_pair_count": 207,
+      "unconditional_success": 0.80859375,
+      "expected_shots_to_success": 1.2367149758454106,
+      "expected_native_twoq_per_success": 33.391304347826086,
+      "estimated_duration_per_success_seconds": 0.000005956019323671499
+    }
+  ]
+}
