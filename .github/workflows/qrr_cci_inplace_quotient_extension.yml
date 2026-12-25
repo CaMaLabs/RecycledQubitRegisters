@@ -1,0 +1,37 @@
+name: CCI in-place quotient extension Fez
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/qrr_cci_inplace_quotient_extension.yml']
+permissions:
+  contents: read
+concurrency:
+  group: qrr-open-hardware-provenance
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Verify quotient columns and phase constraints; Open Plan Fez
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -o pipefail
+          python -u hardware/qrr_cci_inplace_quotient_extension.py | tee qrr_cci_inplace_quotient_extension.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-inplace-quotient-extension
+          path: |
+            results/real_qpu/cci_inplace_quotient_extension/
+            qrr_cci_inplace_quotient_extension.jsonl
