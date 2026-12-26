@@ -175,7 +175,7 @@ def verify_and_build():
         specs += [('direct_symbolic',K,mode) for arm,K,mode in specs if arm=='direct_conditioned']
         specs.append(('grover_structural',full,'one_pi'))
         for arm,K,mode in specs:
-            labels=cond if arm=='direct_conditioned' else full_labels
+            labels=cond if arm in ('direct_conditioned','direct_symbolic') else full_labels
             M=len(labels);good=sum(r==0 for r in labels.values())
             start=time.perf_counter();c=make(N,w,K,mode,arm);gen=time.perf_counter()-start
             v=sparse(c);assert all(x<1<<n for x in v),(N,arm,K,mode,'scratch leak')
