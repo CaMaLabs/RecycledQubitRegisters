@@ -1,0 +1,37 @@
+name: CCI compressed reflection exact-Grover Fez screen
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['.github/workflows/cci_reflection_fez_screen.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cci-reflection-exact-grover-fez
+  cancel-in-progress: false
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" numpy
+      - name: Exact logical screening, calibrated native preflight, optional matched Open Plan job
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_reflection_fez_screen.py
+          python -u hardware/qrr_cci_reflection_fez_screen.py | tee screen.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-compressed-exact-grover-fez
+          path: |
+            cci_reflection_fez/
+            screen.jsonl
