@@ -1,0 +1,37 @@
+name: CCI winning architecture Fez matched pilot
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['.github/workflows/cci_winning_fez.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cci-winning-fez-pilot
+  cancel-in-progress: false
+jobs:
+  hardware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" numpy
+      - name: Exact logical controls, calibrated matched native preflight, one guarded Fez job
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_winning_fez.py
+          python -u hardware/qrr_cci_winning_fez.py | tee fez_reintegration.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-winning-fez
+          path: |
+            fez_reintegration/
+            fez_reintegration.jsonl
