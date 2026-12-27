@@ -1,0 +1,50 @@
+name: CCI affine carry coordinate transport
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['.github/workflows/cci_affine_constraint_transport.yml', 'hardware/qrr_cci_affine_constraint_transport.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 5
+            N: 899
+          - width: 6
+            N: 1591
+          - width: 6
+            N: 2491
+          - width: 8
+            N: 40301
+          - width: 8
+            N: 46127
+          - width: 9
+            N: 250997
+          - width: 10
+            N: 1022117
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" numpy
+      - name: Verify coherent affine carry frame transport and shared compact mixers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_affine_constraint_transport.py
+          python -u hardware/qrr_cci_affine_constraint_transport.py --width ${{ matrix.width }} --N ${{ matrix.N }} | tee affine_transport.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: affine-transport-${{ matrix.N }}
+          path: affine_transport.jsonl
