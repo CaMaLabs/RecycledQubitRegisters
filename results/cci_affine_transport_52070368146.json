@@ -1,0 +1,5171 @@
+{
+  "run": 52070368146,
+  "simulator_only": true,
+  "jobs": [
+    {
+      "id": 161003568877,
+      "name": "audit (8, 40301)",
+      "records": [
+        {
+          "kind": "transport_arm",
+          "N": 40301,
+          "width": 8,
+          "mode": "ordinary_grover",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 1858,
+            "depth": 3743,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 4735,
+            "depth": 6647,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9904764629787071
+            },
+            {
+              "p": 0.02,
+              "success": 0.9085763505024298
+            },
+            {
+              "p": 0.1,
+              "success": 0.617157063736655
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.5167397490000027,
+          "success": 0.9999999999999393,
+          "oracle_uses": 4,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 4,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 108,
+                    "depth": 237,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 108,
+                    "depth": 237,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 108,
+                    "depth": 237,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 54,
+                    "depth": 80,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.140169065971074e-14,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 769
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 40301,
+          "width": 8,
+          "mode": "cci_pinned",
+          "schedule": [
+            3,
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 1076,
+            "depth": 2418,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 2679,
+            "depth": 3971,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9906065792088827
+            },
+            {
+              "p": 0.02,
+              "success": 0.9097054250300386
+            },
+            {
+              "p": 0.1,
+              "success": 0.6200215793254463
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.8872474869999962,
+          "success": 0.9999999999999472,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 173,
+                    "depth": 328,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 54,
+                    "depth": 89,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 8,
+              "max_amplitude_error": 4.300323165298887e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 449
+            },
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 4,
+                    "depth": 10,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 705,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.890584637785079e-14,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 849
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 40301,
+          "width": 8,
+          "mode": "cci_transport_exact",
+          "schedule": [
+            3,
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 1023,
+            "depth": 2008,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 2553,
+            "depth": 3599,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9906065792088827
+            },
+            {
+              "p": 0.02,
+              "success": 0.9097054250300386
+            },
+            {
+              "p": 0.1,
+              "success": 0.6200215793254463
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.46953102100000166,
+          "success": 0.9999999999999785,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 4,
+                "depth": 3,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 173,
+                    "depth": 328,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 54,
+                    "depth": 89,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 8,
+              "max_amplitude_error": 4.300323165298887e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 449
+            },
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 5,
+              "rounds": 1,
+              "transition": {
+                "cx": 4,
+                "depth": 3,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 4,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 114,
+                    "depth": 286,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 7.812097546609536e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 726
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 40301,
+          "width": 8,
+          "mode": "cci_transport_block",
+          "schedule": [
+            3,
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 989,
+            "depth": 1948,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 2492,
+            "depth": 3462,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9906066469738162
+            },
+            {
+              "p": 0.02,
+              "success": 0.9097117865610647
+            },
+            {
+              "p": 0.1,
+              "success": 0.6201408573490658
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.3032598729999947,
+          "success": 0.9999999999999765,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 4,
+                "depth": 3,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 173,
+                    "depth": 328,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 54,
+                    "depth": 89,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 8,
+              "max_amplitude_error": 4.300323165298887e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 449
+            },
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 5,
+              "rounds": 1,
+              "transition": {
+                "cx": 4,
+                "depth": 3,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 4,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 80,
+                    "depth": 226,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 8.361571575554633e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 698
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 40301,
+          "width": 8,
+          "mode": "seeded_3_pinned",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 3,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 423,
+            "depth": 1323,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 1078,
+            "depth": 1925,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9955488885523722
+            },
+            {
+              "p": 0.02,
+              "success": 0.9561354273726846
+            },
+            {
+              "p": 0.1,
+              "success": 0.7946714771412033
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.11817102700000248,
+          "success": 0.9999999999999515,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 4,
+                    "depth": 10,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 705,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.7882064411364765e-14,
+              "leakage_probability": 0,
+              "peak": 14,
+              "executed_logical_gates": 512
+            }
+          ],
+          "peak": 14
+        },
+        {
+          "kind": "transport_arm",
+          "N": 40301,
+          "width": 8,
+          "mode": "seeded_3_transport",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 334,
+            "depth": 692,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 866,
+            "depth": 1164,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9955488885523722
+            },
+            {
+              "p": 0.02,
+              "success": 0.9561354273726846
+            },
+            {
+              "p": 0.1,
+              "success": 0.7946714771412033
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.07926438800000568,
+          "success": 1.0000000000000009,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 5,
+              "rounds": 1,
+              "transition": {
+                "cx": 4,
+                "depth": 3,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 4,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 114,
+                    "depth": 286,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.442549989230558e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 313
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 40301,
+          "width": 8,
+          "mode": "seeded_3_block",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 300,
+            "depth": 632,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 852,
+            "depth": 1115,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.995548930136863
+            },
+            {
+              "p": 0.02,
+              "success": 0.9561395118634255
+            },
+            {
+              "p": 0.1,
+              "success": 0.7947653718171293
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.16897201199999756,
+          "success": 0.9999999999999996,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 5,
+              "rounds": 1,
+              "transition": {
+                "cx": 4,
+                "depth": 3,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 4,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 80,
+                    "depth": 226,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 3.358407777478101e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 285
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "summary",
+          "N": 40301,
+          "width": 8,
+          "counts": {
+            "0": 64,
+            "1": 28,
+            "2": 14,
+            "3": 8,
+            "4": 6,
+            "5": 6,
+            "6": 3,
+            "7": 3,
+            "8": 2
+          },
+          "wall_seconds": 2.5512543019999967,
+          "affine_dimensions": {
+            "0": 6,
+            "3": 5,
+            "8": 1
+          },
+          "classical_synthesis_seconds": 0.0039029759999991143
+        }
+      ]
+    },
+    {
+      "id": 161003569069,
+      "name": "audit (6, 1591)",
+      "records": [
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "ordinary_grover",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 163,
+            "depth": 320,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 356,
+            "depth": 589,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.995151851047588
+            },
+            {
+              "p": 0.02,
+              "success": 0.9525172073784083
+            },
+            {
+              "p": 0.1,
+              "success": 0.7835465987854004
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.1089064710000116,
+          "success": 0.9999999999999939,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 21,
+                    "depth": 40,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 39,
+                    "depth": 100,
+                    "qubits": 14
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 12,
+                    "depth": 18,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.198129442157285e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 93
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "cci_pinned",
+          "schedule": [
+            2,
+            3,
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 137,
+            "depth": 312,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 315,
+            "depth": 566,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9942590792350974
+            },
+            {
+              "p": 0.02,
+              "success": 0.9440122020663209
+            },
+            {
+              "p": 0.1,
+              "success": 0.7494743850463982
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.22461319999999318,
+          "success": 0.999999999999988,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 12,
+                    "depth": 19,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 6,
+              "max_amplitude_error": 6.162737906427329e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 47
+            },
+            {
+              "previous": 2,
+              "end": 3,
+              "active_rank": 4,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 6,
+              "max_amplitude_error": 6.162737906427329e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 47
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 34,
+                    "depth": 128,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.1485069582976884e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 113
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "cci_transport_exact",
+          "schedule": [
+            2,
+            3,
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 144,
+            "depth": 301,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 319,
+            "depth": 566,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9942590792350974
+            },
+            {
+              "p": 0.02,
+              "success": 0.9440122020663209
+            },
+            {
+              "p": 0.1,
+              "success": 0.7494743850463982
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.14168679599998768,
+          "success": 0.9999999999999862,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 12,
+                    "depth": 19,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 6,
+              "max_amplitude_error": 6.162737906427329e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 47
+            },
+            {
+              "previous": 2,
+              "end": 3,
+              "active_rank": 4,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 6,
+              "max_amplitude_error": 6.162737906427329e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 57
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 35,
+                    "depth": 110,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 5.236911533344271e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 133
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "cci_transport_block",
+          "schedule": [
+            2,
+            3,
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 144,
+            "depth": 301,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 319,
+            "depth": 566,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9942590792350974
+            },
+            {
+              "p": 0.02,
+              "success": 0.9440122020663209
+            },
+            {
+              "p": 0.1,
+              "success": 0.7494743850463982
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.07748008300001175,
+          "success": 0.9999999999999862,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 12,
+                    "depth": 19,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 6,
+              "max_amplitude_error": 6.162737906427329e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 47
+            },
+            {
+              "previous": 2,
+              "end": 3,
+              "active_rank": 4,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 6,
+              "max_amplitude_error": 6.162737906427329e-16,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 57
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 35,
+                    "depth": 110,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 5.236911533344271e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 133
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "seeded_2_pinned",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 2,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 101,
+            "depth": 217,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 285,
+            "depth": 528,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9960619201579867
+            },
+            {
+              "p": 0.02,
+              "success": 0.9611889079861116
+            },
+            {
+              "p": 0.1,
+              "success": 0.8182662760416671
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.14160286499998165,
+          "success": 0.9999999999999862,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 2,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 34,
+                    "depth": 128,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.87487792357747e-15,
+              "leakage_probability": 0,
+              "peak": 10,
+              "executed_logical_gates": 84
+            }
+          ],
+          "peak": 10
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "seeded_2_transport",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 2,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 112,
+            "depth": 237,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 291,
+            "depth": 498,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9960619201579867
+            },
+            {
+              "p": 0.02,
+              "success": 0.9611889079861116
+            },
+            {
+              "p": 0.1,
+              "success": 0.8182662760416671
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.09005048600002397,
+          "success": 0.999999999999982,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 2,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 35,
+                    "depth": 110,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.497413668604471e-15,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 89
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "seeded_2_block",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 2,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 112,
+            "depth": 237,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 291,
+            "depth": 498,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9960619201579867
+            },
+            {
+              "p": 0.02,
+              "success": 0.9611889079861116
+            },
+            {
+              "p": 0.1,
+              "success": 0.8182662760416671
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.05641244699998538,
+          "success": 0.999999999999982,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 2,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 35,
+                    "depth": 110,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.497413668604471e-15,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 89
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "seeded_3_pinned",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 3,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 101,
+            "depth": 217,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 285,
+            "depth": 528,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9960619201579867
+            },
+            {
+              "p": 0.02,
+              "success": 0.9611889079861116
+            },
+            {
+              "p": 0.1,
+              "success": 0.8182662760416671
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.05088245499999289,
+          "success": 0.9999999999999862,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 34,
+                    "depth": 128,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.87487792357747e-15,
+              "leakage_probability": 0,
+              "peak": 10,
+              "executed_logical_gates": 84
+            }
+          ],
+          "peak": 10
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "seeded_3_transport",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 112,
+            "depth": 237,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 291,
+            "depth": 498,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9960619201579867
+            },
+            {
+              "p": 0.02,
+              "success": 0.9611889079861116
+            },
+            {
+              "p": 0.1,
+              "success": 0.8182662760416671
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.05327359499997897,
+          "success": 0.999999999999982,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 35,
+                    "depth": 110,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.497413668604471e-15,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 89
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1591,
+          "width": 6,
+          "mode": "seeded_3_block",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 112,
+            "depth": 237,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 291,
+            "depth": 498,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9960619201579867
+            },
+            {
+              "p": 0.02,
+              "success": 0.9611889079861116
+            },
+            {
+              "p": 0.1,
+              "success": 0.8182662760416671
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.05282840199998873,
+          "success": 0.999999999999982,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 4,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 35,
+                    "depth": 110,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.497413668604471e-15,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 89
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "summary",
+          "N": 1591,
+          "width": 6,
+          "counts": {
+            "0": 16,
+            "1": 7,
+            "2": 6,
+            "3": 6,
+            "4": 3,
+            "5": 2,
+            "6": 2
+          },
+          "wall_seconds": 0.9992932450000183,
+          "affine_dimensions": {
+            "0": 4,
+            "2": 4,
+            "3": 4,
+            "6": 1
+          },
+          "classical_synthesis_seconds": 0.0003608140000039839
+        }
+      ]
+    },
+    {
+      "id": 161003569106,
+      "name": "audit (5, 899)",
+      "records": [
+        {
+          "kind": "transport_arm",
+          "N": 899,
+          "width": 5,
+          "mode": "ordinary_grover",
+          "schedule": [
+            5
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 10,
+            "depth": 25,
+            "qubits": 12
+          },
+          "linear": {
+            "cx": 17,
+            "depth": 38,
+            "qubits": 12
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9975030542222217
+            },
+            {
+              "p": 0.02,
+              "success": 0.9753042222222217
+            },
+            {
+              "p": 0.1,
+              "success": 0.8824722222222217
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.11563242700000842,
+          "success": 0.9999999999999977,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 5,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 12
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 1,
+                    "depth": 7,
+                    "qubits": 12
+                  },
+                  "mixer": {
+                    "cx": 6,
+                    "depth": 16,
+                    "qubits": 12
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.66133814775094e-16,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 11
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "transport_arm",
+          "N": 899,
+          "width": 5,
+          "mode": "cci_pinned",
+          "schedule": [
+            2,
+            5
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 10,
+            "depth": 25,
+            "qubits": 12
+          },
+          "linear": {
+            "cx": 17,
+            "depth": 38,
+            "qubits": 12
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9975030542222217
+            },
+            {
+              "p": 0.02,
+              "success": 0.9753042222222217
+            },
+            {
+              "p": 0.1,
+              "success": 0.8824722222222217
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.053706388999984256,
+          "success": 0.9999999999999977,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 12
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 1,
+                    "depth": 7,
+                    "qubits": 12
+                  },
+                  "mixer": {
+                    "cx": 6,
+                    "depth": 16,
+                    "qubits": 12
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.66133814775094e-16,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 11
+            },
+            {
+              "previous": 2,
+              "end": 5,
+              "active_rank": 3,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 12
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 6.66133814775094e-16,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 11
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "transport_arm",
+          "N": 899,
+          "width": 5,
+          "mode": "cci_transport_exact",
+          "schedule": [
+            2,
+            5
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 10,
+            "depth": 25,
+            "qubits": 12
+          },
+          "linear": {
+            "cx": 17,
+            "depth": 38,
+            "qubits": 12
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9975030542222217
+            },
+            {
+              "p": 0.02,
+              "success": 0.9753042222222217
+            },
+            {
+              "p": 0.1,
+              "success": 0.8824722222222217
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.05396381799999972,
+          "success": 0.9999999999999977,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 1,
+                "qubits": 12
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 1,
+                    "depth": 7,
+                    "qubits": 12
+                  },
+                  "mixer": {
+                    "cx": 6,
+                    "depth": 16,
+                    "qubits": 12
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.66133814775094e-16,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 11
+            },
+            {
+              "previous": 2,
+              "end": 5,
+              "active_rank": 1,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 1,
+                "qubits": 12
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 6.66133814775094e-16,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 15
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "transport_arm",
+          "N": 899,
+          "width": 5,
+          "mode": "cci_transport_block",
+          "schedule": [
+            2,
+            5
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 10,
+            "depth": 25,
+            "qubits": 12
+          },
+          "linear": {
+            "cx": 17,
+            "depth": 38,
+            "qubits": 12
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9975030542222217
+            },
+            {
+              "p": 0.02,
+              "success": 0.9753042222222217
+            },
+            {
+              "p": 0.1,
+              "success": 0.8824722222222217
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.04835051599999929,
+          "success": 0.9999999999999977,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 1,
+                "qubits": 12
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 1,
+                    "depth": 7,
+                    "qubits": 12
+                  },
+                  "mixer": {
+                    "cx": 6,
+                    "depth": 16,
+                    "qubits": 12
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.66133814775094e-16,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 11
+            },
+            {
+              "previous": 2,
+              "end": 5,
+              "active_rank": 1,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 1,
+                "qubits": 12
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 6.66133814775094e-16,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 15
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "summary",
+          "N": 899,
+          "width": 5,
+          "counts": {
+            "0": 8,
+            "1": 4,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2
+          },
+          "wall_seconds": 0.2723705500000051,
+          "affine_dimensions": {
+            "0": 3,
+            "2": 1,
+            "5": 1
+          },
+          "classical_synthesis_seconds": 0.00018640800001890057
+        }
+      ]
+    },
+    {
+      "id": 161003569174,
+      "name": "audit (6, 2491)",
+      "records": [
+        {
+          "kind": "transport_arm",
+          "N": 2491,
+          "width": 6,
+          "mode": "ordinary_grover",
+          "schedule": [
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 109,
+            "depth": 216,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 201,
+            "depth": 371,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.995151851047588
+            },
+            {
+              "p": 0.02,
+              "success": 0.9525172073784082
+            },
+            {
+              "p": 0.1,
+              "success": 0.7835465987854004
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.21972877700000026,
+          "success": 0.9999999999999939,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 18,
+                    "depth": 32,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 39,
+                    "depth": 100,
+                    "qubits": 14
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 14,
+                    "depth": 19,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 89
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 2491,
+          "width": 6,
+          "mode": "cci_pinned",
+          "schedule": [
+            2,
+            3,
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 109,
+            "depth": 216,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 201,
+            "depth": 371,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.995151851047588
+            },
+            {
+              "p": 0.02,
+              "success": 0.9525172073784082
+            },
+            {
+              "p": 0.1,
+              "success": 0.7835465987854004
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.13276783099999534,
+          "success": 0.9999999999999939,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 4,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 18,
+                    "depth": 32,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 39,
+                    "depth": 100,
+                    "qubits": 14
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 14,
+                    "depth": 19,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 89
+            },
+            {
+              "previous": 2,
+              "end": 3,
+              "active_rank": 4,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 89
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 4,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 89
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 2491,
+          "width": 6,
+          "mode": "cci_transport_exact",
+          "schedule": [
+            2,
+            3,
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 109,
+            "depth": 216,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 201,
+            "depth": 371,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.995151851047588
+            },
+            {
+              "p": 0.02,
+              "success": 0.9525172073784082
+            },
+            {
+              "p": 0.1,
+              "success": 0.7835465987854004
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.12581367600000704,
+          "success": 0.9999999999999939,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 4,
+              "rounds": 2,
+              "transition": {
+                "cx": 2,
+                "depth": 3,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 18,
+                    "depth": 32,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 39,
+                    "depth": 100,
+                    "qubits": 14
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 14,
+                    "depth": 19,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 89
+            },
+            {
+              "previous": 2,
+              "end": 3,
+              "active_rank": 1,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 99
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 1,
+              "rounds": 0,
+              "transition": {
+                "cx": 2,
+                "depth": 3,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 109
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 2491,
+          "width": 6,
+          "mode": "cci_transport_block",
+          "schedule": [
+            2,
+            3,
+            6
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 109,
+            "depth": 216,
+            "qubits": 14
+          },
+          "linear": {
+            "cx": 201,
+            "depth": 371,
+            "qubits": 14
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.995151851047588
+            },
+            {
+              "p": 0.02,
+              "success": 0.9525172073784082
+            },
+            {
+              "p": 0.1,
+              "success": 0.7835465987854004
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.10555317200000047,
+          "success": 0.9999999999999939,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 2,
+              "active_rank": 4,
+              "rounds": 2,
+              "transition": {
+                "cx": 2,
+                "depth": 3,
+                "qubits": 14
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 18,
+                    "depth": 32,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 39,
+                    "depth": 100,
+                    "qubits": 14
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 14,
+                    "depth": 19,
+                    "qubits": 14
+                  },
+                  "mixer": {
+                    "cx": 14,
+                    "depth": 29,
+                    "qubits": 14
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 89
+            },
+            {
+              "previous": 2,
+              "end": 3,
+              "active_rank": 1,
+              "rounds": 0,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 99
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 1,
+              "rounds": 0,
+              "transition": {
+                "cx": 2,
+                "depth": 3,
+                "qubits": 14
+              },
+              "components": [],
+              "count": 2,
+              "max_amplitude_error": 2.0807427796300308e-15,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 109
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "summary",
+          "N": 2491,
+          "width": 6,
+          "counts": {
+            "0": 16,
+            "1": 10,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 2
+          },
+          "wall_seconds": 0.5853837580000061,
+          "affine_dimensions": {
+            "0": 4,
+            "2": 1,
+            "3": 1,
+            "6": 1
+          },
+          "classical_synthesis_seconds": 0.0004590470000067626
+        }
+      ]
+    },
+    {
+      "id": 161003569180,
+      "name": "audit (10, 1022117)",
+      "records": [
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "ordinary_grover",
+          "schedule": [
+            10
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 27276,
+            "depth": 56004,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 78557,
+            "depth": 105975,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9794184678204567
+            },
+            {
+              "p": 0.02,
+              "success": 0.8126092797966942
+            },
+            {
+              "p": 0.1,
+              "success": 0.35927648761291653
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 11.470188139000001,
+          "success": 0.9999999999995395,
+          "oracle_uses": 9,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 10,
+              "active_rank": 8,
+              "rounds": 9,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 94,
+                    "depth": 213,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 126,
+                    "depth": 244,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 254,
+                    "depth": 497,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.628297633244752e-13,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 6662
+            }
+          ],
+          "peak": 256
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "cci_pinned",
+          "schedule": [
+            3,
+            6,
+            10
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 11904,
+            "depth": 26594,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 34427,
+            "depth": 46460,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9838949165283781
+            },
+            {
+              "p": 0.02,
+              "success": 0.8495330915516954
+            },
+            {
+              "p": 0.1,
+              "success": 0.43608627876044403
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 15.337801981999995,
+          "success": 0.9999999999997375,
+          "oracle_uses": 5,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 8,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 1284,
+                    "depth": 2575,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 244,
+                    "depth": 458,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 254,
+                    "depth": 497,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 34,
+              "max_amplitude_error": 7.635722296247953e-15,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 1987
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 8,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 10,
+                    "depth": 22,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8195,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 96,
+                    "depth": 153,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 747,
+                    "depth": 2590,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 4,
+              "max_amplitude_error": 7.441599839741159e-14,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 5479
+            },
+            {
+              "previous": 6,
+              "end": 10,
+              "active_rank": 8,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 596,
+                    "depth": 1589,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 9.29527887239685e-14,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 7060
+            }
+          ],
+          "peak": 256
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "cci_transport_exact",
+          "schedule": [
+            3,
+            6,
+            10
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 11562,
+            "depth": 26074,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 33315,
+            "depth": 46129,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9838951610163761
+            },
+            {
+              "p": 0.02,
+              "success": 0.8495549593503229
+            },
+            {
+              "p": 0.1,
+              "success": 0.4364160458762216
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 9.677873721000005,
+          "success": 0.9999999999997342,
+          "oracle_uses": 5,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 8,
+              "rounds": 2,
+              "transition": {
+                "cx": 5,
+                "depth": 5,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 1284,
+                    "depth": 2575,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 244,
+                    "depth": 458,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 254,
+                    "depth": 497,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 34,
+              "max_amplitude_error": 7.635722296247953e-15,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 1987
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 8,
+              "rounds": 2,
+              "transition": {
+                "cx": 8,
+                "depth": 7,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 9,
+                    "depth": 20,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8462,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 72,
+                    "depth": 126,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 747,
+                    "depth": 2870,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 4,
+              "max_amplitude_error": 8.529271949431663e-14,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 5495
+            },
+            {
+              "previous": 6,
+              "end": 10,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 3,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 262,
+                    "depth": 518,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.0243040909024747e-13,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 6270
+            }
+          ],
+          "peak": 256
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "cci_transport_block",
+          "schedule": [
+            3,
+            6,
+            10
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 11313,
+            "depth": 25611,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 32465,
+            "depth": 45176,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9838952886803516
+            },
+            {
+              "p": 0.02,
+              "success": 0.8495660735501633
+            },
+            {
+              "p": 0.1,
+              "success": 0.43656212823835056
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 7.340941882999999,
+          "success": 0.9999999999997495,
+          "oracle_uses": 5,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 8,
+              "rounds": 2,
+              "transition": {
+                "cx": 5,
+                "depth": 5,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 1284,
+                    "depth": 2575,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 2995,
+                    "depth": 6168,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 244,
+                    "depth": 458,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 254,
+                    "depth": 497,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 34,
+              "max_amplitude_error": 7.635722296247953e-15,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 1987
+            },
+            {
+              "previous": 3,
+              "end": 6,
+              "active_rank": 8,
+              "rounds": 2,
+              "transition": {
+                "cx": 8,
+                "depth": 7,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 9,
+                    "depth": 20,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8462,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 72,
+                    "depth": 126,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 747,
+                    "depth": 2870,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 4,
+              "max_amplitude_error": 8.529271949431663e-14,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 5495
+            },
+            {
+              "previous": 6,
+              "end": 10,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 3,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 13,
+                    "depth": 60,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 9.581282593459685e-14,
+              "leakage_probability": 0,
+              "peak": 256,
+              "executed_logical_gates": 6029
+            }
+          ],
+          "peak": 256
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "seeded_3_pinned",
+          "schedule": [
+            10
+          ],
+          "initial_prefix": 3,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 10234,
+            "depth": 24550,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 28563,
+            "depth": 42241,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9897740102822543
+            },
+            {
+              "p": 0.02,
+              "success": 0.9019066891209251
+            },
+            {
+              "p": 0.1,
+              "success": 0.5908365580733679
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 6.598360799999995,
+          "success": 0.9999999999996718,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 10,
+              "active_rank": 8,
+              "rounds": 3,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 8,
+                    "depth": 14,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8195,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 8,
+                    "depth": 14,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8195,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 62,
+                    "depth": 118,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 747,
+                    "depth": 2590,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.3995619583062578e-13,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 5674
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "seeded_3_transport",
+          "schedule": [
+            10
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 10279,
+            "depth": 25557,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 29386,
+            "depth": 42741,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9897740102822543
+            },
+            {
+              "p": 0.02,
+              "success": 0.9019066891209251
+            },
+            {
+              "p": 0.1,
+              "success": 0.5908365580733679
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 4.870737151,
+          "success": 0.99999999999967,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 10,
+              "active_rank": 8,
+              "rounds": 3,
+              "transition": {
+                "cx": 5,
+                "depth": 5,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 11,
+                    "depth": 15,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8462,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 11,
+                    "depth": 15,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8462,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 96,
+                    "depth": 150,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 747,
+                    "depth": 2870,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.3232745389513375e-13,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 5691
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "seeded_3_block",
+          "schedule": [
+            10
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 10279,
+            "depth": 25557,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 29386,
+            "depth": 42741,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9897740102822543
+            },
+            {
+              "p": 0.02,
+              "success": 0.9019066891209251
+            },
+            {
+              "p": 0.1,
+              "success": 0.5908365580733679
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 4.4515922140000015,
+          "success": 0.99999999999967,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 10,
+              "active_rank": 8,
+              "rounds": 3,
+              "transition": {
+                "cx": 5,
+                "depth": 5,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 11,
+                    "depth": 15,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8462,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 11,
+                    "depth": 15,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 3489,
+                    "depth": 8462,
+                    "qubits": 22
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 96,
+                    "depth": 150,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 747,
+                    "depth": 2870,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.3232745389513375e-13,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 5691
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "seeded_6_pinned",
+          "schedule": [
+            10
+          ],
+          "initial_prefix": 6,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 2950,
+            "depth": 6583,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 9411,
+            "depth": 11247,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9962550524716798
+            },
+            {
+              "p": 0.02,
+              "success": 0.9630032529296875
+            },
+            {
+              "p": 0.1,
+              "success": 0.8248597412109376
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.8020499630000018,
+          "success": 0.9999999999999798,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 6,
+              "end": 10,
+              "active_rank": 8,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 596,
+                    "depth": 1589,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 7.261783707965835e-15,
+              "leakage_probability": 0,
+              "peak": 8,
+              "executed_logical_gates": 1996
+            }
+          ],
+          "peak": 8
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "seeded_6_transport",
+          "schedule": [
+            10
+          ],
+          "initial_prefix": 6,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 2447,
+            "depth": 4946,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 7601,
+            "depth": 9728,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9962550524716798
+            },
+            {
+              "p": 0.02,
+              "success": 0.9630032529296875
+            },
+            {
+              "p": 0.1,
+              "success": 0.8248597412109376
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.7376819659999967,
+          "success": 0.9999999999999785,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 6,
+              "end": 10,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 3,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 262,
+                    "depth": 518,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.0147462738765302e-14,
+              "leakage_probability": 0,
+              "peak": 4,
+              "executed_logical_gates": 765
+            }
+          ],
+          "peak": 4
+        },
+        {
+          "kind": "transport_arm",
+          "N": 1022117,
+          "width": 10,
+          "mode": "seeded_6_block",
+          "schedule": [
+            10
+          ],
+          "initial_prefix": 6,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 2198,
+            "depth": 4485,
+            "qubits": 22
+          },
+          "linear": {
+            "cx": 6949,
+            "depth": 8682,
+            "qubits": 22
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9962551323918458
+            },
+            {
+              "p": 0.02,
+              "success": 0.963011102783203
+            },
+            {
+              "p": 0.1,
+              "success": 0.8250401916503909
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.6638129879999894,
+          "success": 0.999999999999997,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 6,
+              "end": 10,
+              "active_rank": 3,
+              "rounds": 1,
+              "transition": {
+                "cx": 3,
+                "depth": 3,
+                "qubits": 22
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 22
+                  },
+                  "mixer": {
+                    "cx": 13,
+                    "depth": 60,
+                    "qubits": 22
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.2585248453105973e-15,
+              "leakage_probability": 0,
+              "peak": 4,
+              "executed_logical_gates": 524
+            }
+          ],
+          "peak": 4
+        },
+        {
+          "kind": "summary",
+          "N": 1022117,
+          "width": 10,
+          "counts": {
+            "0": 256,
+            "1": 118,
+            "2": 62,
+            "3": 34,
+            "4": 20,
+            "5": 10,
+            "6": 4,
+            "7": 2,
+            "8": 2,
+            "9": 2,
+            "10": 2
+          },
+          "wall_seconds": 62.224298364000006,
+          "affine_dimensions": {
+            "0": 8,
+            "3": 8,
+            "6": 3,
+            "10": 1
+          },
+          "classical_synthesis_seconds": 0.16906733199999735
+        }
+      ]
+    },
+    {
+      "id": 161003569219,
+      "name": "audit (8, 46127)",
+      "records": [
+        {
+          "kind": "transport_arm",
+          "N": 46127,
+          "width": 8,
+          "mode": "ordinary_grover",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 2650,
+            "depth": 5227,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 6760,
+            "depth": 9639,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9904764629787071
+            },
+            {
+              "p": 0.02,
+              "success": 0.90857635050243
+            },
+            {
+              "p": 0.1,
+              "success": 0.6171570637366552
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 1.1351369860000204,
+          "success": 0.9999999999999295,
+          "oracle_uses": 4,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 4,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 233,
+                    "depth": 462,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 233,
+                    "depth": 462,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 233,
+                    "depth": 462,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 409,
+                    "depth": 839,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 50,
+                    "depth": 78,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.4783599866196e-14,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 931
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 46127,
+          "width": 8,
+          "mode": "cci_pinned",
+          "schedule": [
+            3,
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 1452,
+            "depth": 3323,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 3678,
+            "depth": 5612,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9909118055278987
+            },
+            {
+              "p": 0.02,
+              "success": 0.9124419912069843
+            },
+            {
+              "p": 0.1,
+              "success": 0.6280831729801906
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 1.7252721289999045,
+          "success": 0.9999999999999323,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 62,
+                    "depth": 118,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 17,
+              "max_amplitude_error": 1.1141193154943385e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 248
+            },
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 6,
+                    "depth": 16,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 523,
+                    "depth": 1291,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 12,
+                    "depth": 15,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 594,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.5437436142574095e-14,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 1031
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 46127,
+          "width": 8,
+          "mode": "cci_transport_exact",
+          "schedule": [
+            3,
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 1453,
+            "depth": 3277,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 3728,
+            "depth": 5639,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9909117721123663
+            },
+            {
+              "p": 0.02,
+              "success": 0.9124388480278047
+            },
+            {
+              "p": 0.1,
+              "success": 0.6280239152999032
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 1.1227860970000165,
+          "success": 0.9999999999999307,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 2,
+                "depth": 2,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 62,
+                    "depth": 118,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 17,
+              "max_amplitude_error": 1.1141193154943385e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 248
+            },
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 2,
+                "depth": 2,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 5,
+                    "depth": 18,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 523,
+                    "depth": 1269,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 10,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 576,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.992442384539018e-14,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 1038
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 46127,
+          "width": 8,
+          "mode": "cci_transport_block",
+          "schedule": [
+            3,
+            8
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 1453,
+            "depth": 3277,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 3728,
+            "depth": 5639,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9909117721123663
+            },
+            {
+              "p": 0.02,
+              "success": 0.9124388480278047
+            },
+            {
+              "p": 0.1,
+              "success": 0.6280239152999032
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.7625499509999827,
+          "success": 0.9999999999999307,
+          "oracle_uses": 3,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 3,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 2,
+                "depth": 2,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 62,
+                    "depth": 118,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 62,
+                    "depth": 119,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 17,
+              "max_amplitude_error": 1.1141193154943385e-15,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 248
+            },
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 2,
+                "depth": 2,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 5,
+                    "depth": 18,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 523,
+                    "depth": 1269,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 10,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 576,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.992442384539018e-14,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 1038
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 46127,
+          "width": 8,
+          "mode": "seeded_3_pinned",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 3,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 1385,
+            "depth": 3332,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 3406,
+            "depth": 5632,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9928543825518208
+            },
+            {
+              "p": 0.02,
+              "success": 0.9304974545611115
+            },
+            {
+              "p": 0.1,
+              "success": 0.6926547456632146
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.6426293189999797,
+          "success": 0.9999999999999316,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 6,
+                    "depth": 16,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 523,
+                    "depth": 1291,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 12,
+                    "depth": 15,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 594,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 2.6155179176106923e-14,
+              "leakage_probability": 0,
+              "peak": 64,
+              "executed_logical_gates": 895
+            }
+          ],
+          "peak": 64
+        },
+        {
+          "kind": "transport_arm",
+          "N": 46127,
+          "width": 8,
+          "mode": "seeded_3_transport",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 1384,
+            "depth": 3279,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 3490,
+            "depth": 5518,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9928543494879705
+            },
+            {
+              "p": 0.02,
+              "success": 0.9304943064537241
+            },
+            {
+              "p": 0.1,
+              "success": 0.6925921647893605
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.5996312930000158,
+          "success": 0.9999999999999274,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 2,
+                "depth": 2,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 5,
+                    "depth": 18,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 523,
+                    "depth": 1269,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 10,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 576,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 3.140341922688384e-14,
+              "leakage_probability": 0,
+              "peak": 32,
+              "executed_logical_gates": 896
+            }
+          ],
+          "peak": 32
+        },
+        {
+          "kind": "transport_arm",
+          "N": 46127,
+          "width": 8,
+          "mode": "seeded_3_block",
+          "schedule": [
+            8
+          ],
+          "initial_prefix": 3,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 1384,
+            "depth": 3279,
+            "qubits": 18
+          },
+          "linear": {
+            "cx": 3490,
+            "depth": 5518,
+            "qubits": 18
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9928543494879705
+            },
+            {
+              "p": 0.02,
+              "success": 0.9304943064537241
+            },
+            {
+              "p": 0.1,
+              "success": 0.6925921647893605
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.6048196250000046,
+          "success": 0.9999999999999274,
+          "oracle_uses": 2,
+          "stages": [
+            {
+              "previous": 3,
+              "end": 8,
+              "active_rank": 6,
+              "rounds": 2,
+              "transition": {
+                "cx": 2,
+                "depth": 2,
+                "qubits": 18
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 5,
+                    "depth": 18,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 523,
+                    "depth": 1269,
+                    "qubits": 18
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 10,
+                    "depth": 13,
+                    "qubits": 18
+                  },
+                  "mixer": {
+                    "cx": 175,
+                    "depth": 576,
+                    "qubits": 18
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 3.140341922688384e-14,
+              "leakage_probability": 0,
+              "peak": 32,
+              "executed_logical_gates": 896
+            }
+          ],
+          "peak": 32
+        },
+        {
+          "kind": "summary",
+          "N": 46127,
+          "width": 8,
+          "counts": {
+            "0": 64,
+            "1": 39,
+            "2": 25,
+            "3": 17,
+            "4": 9,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "8": 2
+          },
+          "wall_seconds": 6.612500002000047,
+          "affine_dimensions": {
+            "0": 6,
+            "3": 6,
+            "8": 1
+          },
+          "classical_synthesis_seconds": 0.0107283989999587
+        }
+      ]
+    },
+    {
+      "id": 161003569242,
+      "name": "audit (9, 250997)",
+      "records": [
+        {
+          "kind": "transport_arm",
+          "N": 250997,
+          "width": 9,
+          "mode": "ordinary_grover",
+          "schedule": [
+            9
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 7091,
+            "depth": 14319,
+            "qubits": 20
+          },
+          "linear": {
+            "cx": 18863,
+            "depth": 26207,
+            "qubits": 20
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9861434948719657
+            },
+            {
+              "p": 0.02,
+              "success": 0.869807656859537
+            },
+            {
+              "p": 0.1,
+              "success": 0.4993306506827994
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 1.671861653999997,
+          "success": 0.9999999999998642,
+          "oracle_uses": 6,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 9,
+              "active_rank": 7,
+              "rounds": 6,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 42,
+                    "depth": 101,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 42,
+                    "depth": 101,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 42,
+                    "depth": 101,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 42,
+                    "depth": 101,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 42,
+                    "depth": 101,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 62,
+                    "depth": 118,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 126,
+                    "depth": 244,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.801826885987779e-14,
+              "leakage_probability": 0,
+              "peak": 128,
+              "executed_logical_gates": 2168
+            }
+          ],
+          "peak": 128
+        },
+        {
+          "kind": "transport_arm",
+          "N": 250997,
+          "width": 9,
+          "mode": "cci_pinned",
+          "schedule": [
+            4,
+            9
+          ],
+          "initial_prefix": 0,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 5004,
+            "depth": 10717,
+            "qubits": 20
+          },
+          "linear": {
+            "cx": 13361,
+            "depth": 18924,
+            "qubits": 20
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9870582304836092
+            },
+            {
+              "p": 0.02,
+              "success": 0.8776133412960745
+            },
+            {
+              "p": 0.1,
+              "success": 0.5182546512570018
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 2.380727614999998,
+          "success": 0.9999999999998332,
+          "oracle_uses": 4,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 4,
+              "active_rank": 7,
+              "rounds": 3,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 575,
+                    "depth": 1200,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 575,
+                    "depth": 1200,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 114,
+                    "depth": 195,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 126,
+                    "depth": 244,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 8,
+              "max_amplitude_error": 1.6567195903181762e-14,
+              "leakage_probability": 0,
+              "peak": 128,
+              "executed_logical_gates": 1431
+            },
+            {
+              "previous": 4,
+              "end": 9,
+              "active_rank": 7,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 353,
+                    "depth": 1327,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 6.115303531970722e-14,
+              "leakage_probability": 0,
+              "peak": 128,
+              "executed_logical_gates": 2157
+            }
+          ],
+          "peak": 128
+        },
+        {
+          "kind": "transport_arm",
+          "N": 250997,
+          "width": 9,
+          "mode": "cci_transport_exact",
+          "schedule": [
+            4,
+            9
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 4909,
+            "depth": 10265,
+            "qubits": 20
+          },
+          "linear": {
+            "cx": 13177,
+            "depth": 18253,
+            "qubits": 20
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9870582304836092
+            },
+            {
+              "p": 0.02,
+              "success": 0.8776133412960745
+            },
+            {
+              "p": 0.1,
+              "success": 0.5182546512570018
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 1.6398030929999976,
+          "success": 0.9999999999998714,
+          "oracle_uses": 4,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 4,
+              "active_rank": 7,
+              "rounds": 3,
+              "transition": {
+                "cx": 9,
+                "depth": 7,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 575,
+                    "depth": 1200,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 575,
+                    "depth": 1200,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 114,
+                    "depth": 195,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 126,
+                    "depth": 244,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 8,
+              "max_amplitude_error": 1.6567195903181762e-14,
+              "leakage_probability": 0,
+              "peak": 128,
+              "executed_logical_gates": 1431
+            },
+            {
+              "previous": 4,
+              "end": 9,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 9,
+                "depth": 7,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 240,
+                    "depth": 857,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.614269074450638e-14,
+              "leakage_probability": 0,
+              "peak": 128,
+              "executed_logical_gates": 1929
+            }
+          ],
+          "peak": 128
+        },
+        {
+          "kind": "transport_arm",
+          "N": 250997,
+          "width": 9,
+          "mode": "cci_transport_block",
+          "schedule": [
+            4,
+            9
+          ],
+          "initial_prefix": 0,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 4844,
+            "depth": 10144,
+            "qubits": 20
+          },
+          "linear": {
+            "cx": 12918,
+            "depth": 18053,
+            "qubits": 20
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9870582886841883
+            },
+            {
+              "p": 0.02,
+              "success": 0.8776185639232403
+            },
+            {
+              "p": 0.1,
+              "success": 0.5183339710775463
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 1.399155804000003,
+          "success": 0.9999999999998768,
+          "oracle_uses": 4,
+          "stages": [
+            {
+              "previous": 0,
+              "end": 4,
+              "active_rank": 7,
+              "rounds": 3,
+              "transition": {
+                "cx": 9,
+                "depth": 7,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 575,
+                    "depth": 1200,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 575,
+                    "depth": 1200,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 1144,
+                    "depth": 2332,
+                    "qubits": 20
+                  }
+                },
+                {
+                  "oracle": {
+                    "cx": 114,
+                    "depth": 195,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 126,
+                    "depth": 244,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 8,
+              "max_amplitude_error": 1.6567195903181762e-14,
+              "leakage_probability": 0,
+              "peak": 128,
+              "executed_logical_gates": 1431
+            },
+            {
+              "previous": 4,
+              "end": 9,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 9,
+                "depth": 7,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 176,
+                    "depth": 732,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.402328288918576e-14,
+              "leakage_probability": 0,
+              "peak": 128,
+              "executed_logical_gates": 1869
+            }
+          ],
+          "peak": 128
+        },
+        {
+          "kind": "transport_arm",
+          "N": 250997,
+          "width": 9,
+          "mode": "seeded_4_pinned",
+          "schedule": [
+            9
+          ],
+          "initial_prefix": 4,
+          "encoded": false,
+          "block": false,
+          "compiled": {
+            "cx": 1402,
+            "depth": 3599,
+            "qubits": 20
+          },
+          "linear": {
+            "cx": 3878,
+            "depth": 6105,
+            "qubits": 20
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9953647308897591
+            },
+            {
+              "p": 0.02,
+              "success": 0.9543268081268217
+            },
+            {
+              "p": 0.1,
+              "success": 0.7863612199344021
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.3674917680000078,
+          "success": 0.9999999999998924,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 4,
+              "end": 9,
+              "active_rank": 7,
+              "rounds": 1,
+              "transition": {
+                "cx": 0,
+                "depth": 0,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 353,
+                    "depth": 1327,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 4.032663132263632e-14,
+              "leakage_probability": 0,
+              "peak": 16,
+              "executed_logical_gates": 965
+            }
+          ],
+          "peak": 16
+        },
+        {
+          "kind": "transport_arm",
+          "N": 250997,
+          "width": 9,
+          "mode": "seeded_4_transport",
+          "schedule": [
+            9
+          ],
+          "initial_prefix": 4,
+          "encoded": true,
+          "block": false,
+          "compiled": {
+            "cx": 1167,
+            "depth": 2473,
+            "qubits": 20
+          },
+          "linear": {
+            "cx": 3524,
+            "depth": 5140,
+            "qubits": 20
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9953647308897591
+            },
+            {
+              "p": 0.02,
+              "success": 0.9543268081268217
+            },
+            {
+              "p": 0.1,
+              "success": 0.7863612199344021
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.40356078499999626,
+          "success": 0.9999999999999505,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 4,
+              "end": 9,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 9,
+                "depth": 7,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 240,
+                    "depth": 857,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.820770520343215e-14,
+              "leakage_probability": 0,
+              "peak": 14,
+              "executed_logical_gates": 597
+            }
+          ],
+          "peak": 14
+        },
+        {
+          "kind": "transport_arm",
+          "N": 250997,
+          "width": 9,
+          "mode": "seeded_4_block",
+          "schedule": [
+            9
+          ],
+          "initial_prefix": 4,
+          "encoded": true,
+          "block": true,
+          "compiled": {
+            "cx": 1102,
+            "depth": 2352,
+            "qubits": 20
+          },
+          "linear": {
+            "cx": 3356,
+            "depth": 4930,
+            "qubits": 20
+          },
+          "noise": [
+            {
+              "p": 0.002,
+              "success": 0.9953647614331265
+            },
+            {
+              "p": 0.02,
+              "success": 0.9543298004737604
+            },
+            {
+              "p": 0.1,
+              "success": 0.7864291408527695
+            }
+          ],
+          "simulator_only": true,
+          "wall_seconds": 0.35915593699999704,
+          "success": 0.9999999999999554,
+          "oracle_uses": 1,
+          "stages": [
+            {
+              "previous": 4,
+              "end": 9,
+              "active_rank": 6,
+              "rounds": 1,
+              "transition": {
+                "cx": 9,
+                "depth": 7,
+                "qubits": 20
+              },
+              "components": [
+                {
+                  "oracle": {
+                    "cx": 0,
+                    "depth": 1,
+                    "qubits": 20
+                  },
+                  "mixer": {
+                    "cx": 176,
+                    "depth": 732,
+                    "qubits": 20
+                  }
+                }
+              ],
+              "count": 2,
+              "max_amplitude_error": 1.743094897178631e-14,
+              "leakage_probability": 0,
+              "peak": 14,
+              "executed_logical_gates": 537
+            }
+          ],
+          "peak": 14
+        },
+        {
+          "kind": "summary",
+          "N": 250997,
+          "width": 9,
+          "counts": {
+            "0": 128,
+            "1": 58,
+            "2": 28,
+            "3": 11,
+            "4": 8,
+            "5": 7,
+            "6": 5,
+            "7": 5,
+            "8": 4,
+            "9": 2
+          },
+          "wall_seconds": 8.265620365999993,
+          "affine_dimensions": {
+            "0": 7,
+            "4": 6,
+            "9": 1
+          },
+          "classical_synthesis_seconds": 0.024727445999999986
+        }
+      ]
+    }
+  ]
+}
