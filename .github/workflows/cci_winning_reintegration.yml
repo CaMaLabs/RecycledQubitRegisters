@@ -1,0 +1,45 @@
+name: CCI winning architecture reintegration
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['hardware/qrr_cci_winning_reintegration.py', '.github/workflows/cci_winning_reintegration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: exact-small
+            args: '--mode validate'
+          - name: pinned-40301
+            args: '--mode pinned'
+          - name: heldout-8
+            args: '--mode frontier --width 8'
+          - name: heldout-10
+            args: '--mode frontier --width 10'
+          - name: heldout-12
+            args: '--mode frontier --width 12'
+          - name: heldout-16
+            args: '--mode frontier --width 16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit==2.6.3" "qiskit-aer>=0.17,<1" numpy
+      - name: Exact simulation and matched arithmetic benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_winning_reintegration.py
+          python -u hardware/qrr_cci_winning_reintegration.py ${{ matrix.args }} | tee results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-reintegration-${{ matrix.name }}
+          path: results.jsonl
