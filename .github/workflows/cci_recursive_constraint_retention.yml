@@ -2,7 +2,7 @@ name: CCI recursive coherent constraint retention
 on:
   push:
     branches: [experiment/cci-winning-architecture-reintegration]
-    paths: ['.github/workflows/cci_recursive_constraint_retention.yml']
+    paths: ['.github/workflows/cci_recursive_constraint_retention.yml', 'hardware/qrr_cci_recursive_constraint_retention.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" numpy
-      - name: Verify conditional exact amplitudes, retained syndrome and matched Grover
+      - name: Verify conditional sparse phase synthesis, guarded leakage, and matched Grover
         shell: bash
         run: |
           set -euo pipefail
