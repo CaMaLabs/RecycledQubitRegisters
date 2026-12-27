@@ -1,0 +1,3299 @@
+{
+  "workflow_run": 52064922275,
+  "simulator_only": true,
+  "all_jobs_pass": true,
+  "scope": "Exact sparse logical and compiled circuit comparisons. CCI prefix compression uses bounded classical BDD model counting and amplitude synthesis on direct factor coordinates. Prefix-seeded Grover is mathematically equivalent to second CCI stage; no black-box or asymptotic advantage claimed.",
+  "rows": [
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 899,
+      "width": 5,
+      "prefix": 1,
+      "prefix_count": 4,
+      "candidate_count": 8,
+      "diagram_nodes": 3,
+      "model_count_calls": 5,
+      "partial_anf_terms": 3,
+      "full_anf_terms": 1,
+      "bounded_classical_table_entries": 8,
+      "success": 1,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 27,
+        "depth": 71,
+        "qubits": 10
+      },
+      "compressed_reflection": {
+        "cx": 9,
+        "depth": 28,
+        "qubits": 10
+      },
+      "old_linear_route": {
+        "cx": 45,
+        "depth": 115,
+        "qubits": 10
+      },
+      "new_linear_route": {
+        "cx": 13,
+        "depth": 30,
+        "qubits": 10
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 9,
+          "depth": 28,
+          "qubits": 10
+        },
+        {
+          "method": "mobius",
+          "cx": 9,
+          "depth": 28,
+          "qubits": 10
+        },
+        {
+          "method": "isometry",
+          "cx": 16,
+          "depth": 37,
+          "qubits": 10
+        }
+      ],
+      "max_prep_amplitude_error": 2.7755575615628914e-16,
+      "full_amplitude_error": 1.1102230246251565e-16,
+      "grover_expected_optimal": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "grover_at_same_confidence": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "expected_cx": 9,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00015180500000155916,
+      "stage_synthesis_and_compile_seconds": 0.04859856299999876,
+      "simulator_only": true
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 899,
+      "width": 5,
+      "prefix": 2,
+      "count": 2,
+      "diagram_nodes": 2,
+      "model_count_calls": 5,
+      "success": 0.9999999999999998,
+      "short_grover": {
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10
+      },
+      "full_grover": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.004833338000004517
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 899,
+      "width": 5,
+      "prefix": 2,
+      "prefix_count": 2,
+      "candidate_count": 8,
+      "diagram_nodes": 2,
+      "model_count_calls": 5,
+      "partial_anf_terms": 1,
+      "full_anf_terms": 1,
+      "bounded_classical_table_entries": 8,
+      "success": 1,
+      "pinned_schedule": true,
+      "old_recursive": {
+        "cx": 27,
+        "depth": 71,
+        "qubits": 10
+      },
+      "compressed_reflection": {
+        "cx": 20,
+        "depth": 70,
+        "qubits": 10
+      },
+      "old_linear_route": {
+        "cx": 45,
+        "depth": 97,
+        "qubits": 10
+      },
+      "new_linear_route": {
+        "cx": 35,
+        "depth": 109,
+        "qubits": 10
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 23,
+          "depth": 69,
+          "qubits": 10
+        },
+        {
+          "method": "mobius",
+          "cx": 37,
+          "depth": 95,
+          "qubits": 10
+        },
+        {
+          "method": "isometry",
+          "cx": 20,
+          "depth": 70,
+          "qubits": 10
+        }
+      ],
+      "max_prep_amplitude_error": 9.39188966358397e-16,
+      "full_amplitude_error": 2.2413379189536914e-15,
+      "grover_expected_optimal": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "grover_at_same_confidence": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "expected_cx": 20,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00015180500000155916,
+      "stage_synthesis_and_compile_seconds": 0.0577716960000032,
+      "simulator_only": true
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 899,
+      "width": 5,
+      "prefix": 3,
+      "count": 2,
+      "diagram_nodes": 2,
+      "model_count_calls": 5,
+      "success": 0.9999999999999998,
+      "short_grover": {
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10
+      },
+      "full_grover": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.00492851000000627
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 899,
+      "width": 5,
+      "prefix": 3,
+      "prefix_count": 2,
+      "candidate_count": 8,
+      "diagram_nodes": 2,
+      "model_count_calls": 5,
+      "partial_anf_terms": 1,
+      "full_anf_terms": 1,
+      "bounded_classical_table_entries": 8,
+      "success": 1,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 27,
+        "depth": 71,
+        "qubits": 10
+      },
+      "compressed_reflection": {
+        "cx": 20,
+        "depth": 70,
+        "qubits": 10
+      },
+      "old_linear_route": {
+        "cx": 45,
+        "depth": 97,
+        "qubits": 10
+      },
+      "new_linear_route": {
+        "cx": 35,
+        "depth": 109,
+        "qubits": 10
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 23,
+          "depth": 69,
+          "qubits": 10
+        },
+        {
+          "method": "mobius",
+          "cx": 37,
+          "depth": 95,
+          "qubits": 10
+        },
+        {
+          "method": "isometry",
+          "cx": 20,
+          "depth": 70,
+          "qubits": 10
+        }
+      ],
+      "max_prep_amplitude_error": 9.39188966358397e-16,
+      "full_amplitude_error": 2.2413379189536914e-15,
+      "grover_expected_optimal": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "grover_at_same_confidence": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "expected_cx": 20,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00015180500000155916,
+      "stage_synthesis_and_compile_seconds": 0.055921408000003225,
+      "simulator_only": true
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 899,
+      "width": 5,
+      "prefix": 4,
+      "count": 2,
+      "diagram_nodes": 2,
+      "model_count_calls": 5,
+      "success": 0.9999999999999998,
+      "short_grover": {
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10
+      },
+      "full_grover": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.0048204579999975294
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 899,
+      "width": 5,
+      "prefix": 4,
+      "prefix_count": 2,
+      "candidate_count": 8,
+      "diagram_nodes": 2,
+      "model_count_calls": 5,
+      "partial_anf_terms": 1,
+      "full_anf_terms": 1,
+      "bounded_classical_table_entries": 8,
+      "success": 1,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 27,
+        "depth": 71,
+        "qubits": 10
+      },
+      "compressed_reflection": {
+        "cx": 20,
+        "depth": 70,
+        "qubits": 10
+      },
+      "old_linear_route": {
+        "cx": 45,
+        "depth": 97,
+        "qubits": 10
+      },
+      "new_linear_route": {
+        "cx": 35,
+        "depth": 109,
+        "qubits": 10
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 23,
+          "depth": 69,
+          "qubits": 10
+        },
+        {
+          "method": "mobius",
+          "cx": 37,
+          "depth": 95,
+          "qubits": 10
+        },
+        {
+          "method": "isometry",
+          "cx": 20,
+          "depth": 70,
+          "qubits": 10
+        }
+      ],
+      "max_prep_amplitude_error": 9.39188966358397e-16,
+      "full_amplitude_error": 2.2413379189536914e-15,
+      "grover_expected_optimal": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "grover_at_same_confidence": {
+        "rounds": 1,
+        "success": 1,
+        "cx": 9,
+        "depth": 23,
+        "qubits": 10,
+        "expected": 9
+      },
+      "expected_cx": 20,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00015180500000155916,
+      "stage_synthesis_and_compile_seconds": 0.055516466999996794,
+      "simulator_only": true
+    },
+    {
+      "kind": "summary",
+      "N": 899,
+      "width": 5,
+      "pinned": {
+        "kind": "recursive_reflection_compression",
+        "N": 899,
+        "width": 5,
+        "prefix": 2,
+        "prefix_count": 2,
+        "candidate_count": 8,
+        "diagram_nodes": 2,
+        "model_count_calls": 5,
+        "partial_anf_terms": 1,
+        "full_anf_terms": 1,
+        "bounded_classical_table_entries": 8,
+        "success": 1,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 27,
+          "depth": 71,
+          "qubits": 10
+        },
+        "compressed_reflection": {
+          "cx": 20,
+          "depth": 70,
+          "qubits": 10
+        },
+        "old_linear_route": {
+          "cx": 45,
+          "depth": 97,
+          "qubits": 10
+        },
+        "new_linear_route": {
+          "cx": 35,
+          "depth": 109,
+          "qubits": 10
+        },
+        "method": "isometry",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 23,
+            "depth": 69,
+            "qubits": 10
+          },
+          {
+            "method": "mobius",
+            "cx": 37,
+            "depth": 95,
+            "qubits": 10
+          },
+          {
+            "method": "isometry",
+            "cx": 20,
+            "depth": 70,
+            "qubits": 10
+          }
+        ],
+        "max_prep_amplitude_error": 9.39188966358397e-16,
+        "full_amplitude_error": 2.2413379189536914e-15,
+        "grover_expected_optimal": {
+          "rounds": 1,
+          "success": 1,
+          "cx": 9,
+          "depth": 23,
+          "qubits": 10,
+          "expected": 9
+        },
+        "grover_at_same_confidence": {
+          "rounds": 1,
+          "success": 1,
+          "cx": 9,
+          "depth": 23,
+          "qubits": 10,
+          "expected": 9
+        },
+        "expected_cx": 20,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.00015180500000155916,
+        "stage_synthesis_and_compile_seconds": 0.0577716960000032,
+        "simulator_only": true
+      },
+      "selected_by_model_cost": {
+        "kind": "recursive_reflection_compression",
+        "N": 899,
+        "width": 5,
+        "prefix": 1,
+        "prefix_count": 4,
+        "candidate_count": 8,
+        "diagram_nodes": 3,
+        "model_count_calls": 5,
+        "partial_anf_terms": 3,
+        "full_anf_terms": 1,
+        "bounded_classical_table_entries": 8,
+        "success": 1,
+        "pinned_schedule": false,
+        "old_recursive": {
+          "cx": 27,
+          "depth": 71,
+          "qubits": 10
+        },
+        "compressed_reflection": {
+          "cx": 9,
+          "depth": 28,
+          "qubits": 10
+        },
+        "old_linear_route": {
+          "cx": 45,
+          "depth": 115,
+          "qubits": 10
+        },
+        "new_linear_route": {
+          "cx": 13,
+          "depth": 30,
+          "qubits": 10
+        },
+        "method": "mux",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 9,
+            "depth": 28,
+            "qubits": 10
+          },
+          {
+            "method": "mobius",
+            "cx": 9,
+            "depth": 28,
+            "qubits": 10
+          },
+          {
+            "method": "isometry",
+            "cx": 16,
+            "depth": 37,
+            "qubits": 10
+          }
+        ],
+        "max_prep_amplitude_error": 2.7755575615628914e-16,
+        "full_amplitude_error": 1.1102230246251565e-16,
+        "grover_expected_optimal": {
+          "rounds": 1,
+          "success": 1,
+          "cx": 9,
+          "depth": 23,
+          "qubits": 10,
+          "expected": 9
+        },
+        "grover_at_same_confidence": {
+          "rounds": 1,
+          "success": 1,
+          "cx": 9,
+          "depth": 23,
+          "qubits": 10,
+          "expected": 9
+        },
+        "expected_cx": 9,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.00015180500000155916,
+        "stage_synthesis_and_compile_seconds": 0.04859856299999876,
+        "simulator_only": true
+      },
+      "grover_frontier": [
+        {
+          "rounds": 0,
+          "success": 0.25,
+          "cx": 3,
+          "depth": 4,
+          "qubits": 10,
+          "expected": 12
+        },
+        {
+          "rounds": 1,
+          "success": 1,
+          "cx": 9,
+          "depth": 23,
+          "qubits": 10,
+          "expected": 9
+        }
+      ],
+      "wall_seconds": 0.23994620099999509,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 1022117,
+      "width": 10,
+      "prefix": 5,
+      "prefix_count": 10,
+      "candidate_count": 256,
+      "diagram_nodes": 29,
+      "model_count_calls": 39,
+      "partial_anf_terms": 54,
+      "full_anf_terms": 4,
+      "bounded_classical_table_entries": 256,
+      "success": 0.47684798488951,
+      "pinned_schedule": true,
+      "old_recursive": {
+        "cx": 5579,
+        "depth": 11808,
+        "qubits": 20
+      },
+      "compressed_reflection": {
+        "cx": 3625,
+        "depth": 9472,
+        "qubits": 20
+      },
+      "old_linear_route": {
+        "cx": 16703,
+        "depth": 23269,
+        "qubits": 20
+      },
+      "new_linear_route": {
+        "cx": 10461,
+        "depth": 16684,
+        "qubits": 20
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 3654,
+          "depth": 8624,
+          "qubits": 20
+        },
+        {
+          "method": "mobius",
+          "cx": 9258,
+          "depth": 19428,
+          "qubits": 20
+        },
+        {
+          "method": "isometry",
+          "cx": 3625,
+          "depth": 9472,
+          "qubits": 20
+        }
+      ],
+      "max_prep_amplitude_error": 5.159767948436696e-14,
+      "full_amplitude_error": 1.3209469759645034e-13,
+      "grover_expected_optimal": {
+        "rounds": 8,
+        "success": 0.9956198656943223,
+        "cx": 3838,
+        "depth": 8109,
+        "qubits": 20,
+        "expected": 3854.8849136547387
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.5111355041622191,
+        "cx": 3318,
+        "depth": 7045,
+        "qubits": 20,
+        "expected": 6491.4293234988545
+      },
+      "expected_cx": 7602.00339493926,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.09068771000000453,
+      "stage_synthesis_and_compile_seconds": 3.7597092419999996,
+      "simulator_only": true
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 1022117,
+      "width": 10,
+      "prefix": 7,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 16,
+      "success": 0.9956198656943223,
+      "short_grover": {
+        "cx": 3838,
+        "depth": 8109,
+        "qubits": 20
+      },
+      "full_grover": {
+        "rounds": 8,
+        "success": 0.9956198656943223,
+        "cx": 3838,
+        "depth": 8109,
+        "qubits": 20,
+        "expected": 3854.8849136547387
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.132382487000001
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 1022117,
+      "width": 10,
+      "prefix": 8,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 16,
+      "success": 0.9956198656943223,
+      "short_grover": {
+        "cx": 3838,
+        "depth": 8109,
+        "qubits": 20
+      },
+      "full_grover": {
+        "rounds": 8,
+        "success": 0.9956198656943223,
+        "cx": 3838,
+        "depth": 8109,
+        "qubits": 20,
+        "expected": 3854.8849136547387
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.1282861530000048
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 1022117,
+      "width": 10,
+      "prefix": 9,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 16,
+      "success": 0.9956198656943223,
+      "short_grover": {
+        "cx": 3838,
+        "depth": 8109,
+        "qubits": 20
+      },
+      "full_grover": {
+        "rounds": 8,
+        "success": 0.9956198656943223,
+        "cx": 3838,
+        "depth": 8109,
+        "qubits": 20,
+        "expected": 3854.8849136547387
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.13089934599999964
+    },
+    {
+      "kind": "summary",
+      "N": 1022117,
+      "width": 10,
+      "pinned": {
+        "kind": "recursive_reflection_compression",
+        "N": 1022117,
+        "width": 10,
+        "prefix": 5,
+        "prefix_count": 10,
+        "candidate_count": 256,
+        "diagram_nodes": 29,
+        "model_count_calls": 39,
+        "partial_anf_terms": 54,
+        "full_anf_terms": 4,
+        "bounded_classical_table_entries": 256,
+        "success": 0.47684798488951,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 5579,
+          "depth": 11808,
+          "qubits": 20
+        },
+        "compressed_reflection": {
+          "cx": 3625,
+          "depth": 9472,
+          "qubits": 20
+        },
+        "old_linear_route": {
+          "cx": 16703,
+          "depth": 23269,
+          "qubits": 20
+        },
+        "new_linear_route": {
+          "cx": 10461,
+          "depth": 16684,
+          "qubits": 20
+        },
+        "method": "isometry",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 3654,
+            "depth": 8624,
+            "qubits": 20
+          },
+          {
+            "method": "mobius",
+            "cx": 9258,
+            "depth": 19428,
+            "qubits": 20
+          },
+          {
+            "method": "isometry",
+            "cx": 3625,
+            "depth": 9472,
+            "qubits": 20
+          }
+        ],
+        "max_prep_amplitude_error": 5.159767948436696e-14,
+        "full_amplitude_error": 1.3209469759645034e-13,
+        "grover_expected_optimal": {
+          "rounds": 8,
+          "success": 0.9956198656943223,
+          "cx": 3838,
+          "depth": 8109,
+          "qubits": 20,
+          "expected": 3854.8849136547387
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.5111355041622191,
+          "cx": 3318,
+          "depth": 7045,
+          "qubits": 20,
+          "expected": 6491.4293234988545
+        },
+        "expected_cx": 7602.00339493926,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.09068771000000453,
+        "stage_synthesis_and_compile_seconds": 3.7597092419999996,
+        "simulator_only": true
+      },
+      "selected_by_model_cost": {
+        "kind": "recursive_reflection_compression",
+        "N": 1022117,
+        "width": 10,
+        "prefix": 5,
+        "prefix_count": 10,
+        "candidate_count": 256,
+        "diagram_nodes": 29,
+        "model_count_calls": 39,
+        "partial_anf_terms": 54,
+        "full_anf_terms": 4,
+        "bounded_classical_table_entries": 256,
+        "success": 0.47684798488951,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 5579,
+          "depth": 11808,
+          "qubits": 20
+        },
+        "compressed_reflection": {
+          "cx": 3625,
+          "depth": 9472,
+          "qubits": 20
+        },
+        "old_linear_route": {
+          "cx": 16703,
+          "depth": 23269,
+          "qubits": 20
+        },
+        "new_linear_route": {
+          "cx": 10461,
+          "depth": 16684,
+          "qubits": 20
+        },
+        "method": "isometry",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 3654,
+            "depth": 8624,
+            "qubits": 20
+          },
+          {
+            "method": "mobius",
+            "cx": 9258,
+            "depth": 19428,
+            "qubits": 20
+          },
+          {
+            "method": "isometry",
+            "cx": 3625,
+            "depth": 9472,
+            "qubits": 20
+          }
+        ],
+        "max_prep_amplitude_error": 5.159767948436696e-14,
+        "full_amplitude_error": 1.3209469759645034e-13,
+        "grover_expected_optimal": {
+          "rounds": 8,
+          "success": 0.9956198656943223,
+          "cx": 3838,
+          "depth": 8109,
+          "qubits": 20,
+          "expected": 3854.8849136547387
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.5111355041622191,
+          "cx": 3318,
+          "depth": 7045,
+          "qubits": 20,
+          "expected": 6491.4293234988545
+        },
+        "expected_cx": 7602.00339493926,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.09068771000000453,
+        "stage_synthesis_and_compile_seconds": 3.7597092419999996,
+        "simulator_only": true
+      },
+      "grover_frontier": [
+        {
+          "rounds": 0,
+          "success": 0.007812500000000002,
+          "cx": 2798,
+          "depth": 5980,
+          "qubits": 20,
+          "expected": 358143.99999999994
+        },
+        {
+          "rounds": 1,
+          "success": 0.06885528564453122,
+          "cx": 2928,
+          "depth": 6247,
+          "qubits": 20,
+          "expected": 42523.96853185597
+        },
+        {
+          "rounds": 2,
+          "success": 0.18337012082338336,
+          "cx": 3058,
+          "depth": 6513,
+          "qubits": 20,
+          "expected": 16676.653678738505
+        },
+        {
+          "rounds": 3,
+          "success": 0.3371544820329291,
+          "cx": 3188,
+          "depth": 6779,
+          "qubits": 20,
+          "expected": 9455.606168357672
+        },
+        {
+          "rounds": 4,
+          "success": 0.5111355041622191,
+          "cx": 3318,
+          "depth": 7045,
+          "qubits": 20,
+          "expected": 6491.4293234988545
+        },
+        {
+          "rounds": 5,
+          "success": 0.6837354627870149,
+          "cx": 3448,
+          "depth": 7311,
+          "qubits": 20,
+          "expected": 5042.886010249346
+        },
+        {
+          "rounds": 6,
+          "success": 0.8335479177263119,
+          "cx": 3578,
+          "depth": 7577,
+          "qubits": 20,
+          "expected": 4292.494677162405
+        },
+        {
+          "rounds": 7,
+          "success": 0.9419926133382247,
+          "cx": 3708,
+          "depth": 7843,
+          "qubits": 20,
+          "expected": 3936.3365991370397
+        },
+        {
+          "rounds": 8,
+          "success": 0.9956198656943223,
+          "cx": 3838,
+          "depth": 8109,
+          "qubits": 20,
+          "expected": 3854.8849136547387
+        }
+      ],
+      "wall_seconds": 4.940755528000004,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 250997,
+      "width": 9,
+      "prefix": 4,
+      "prefix_count": 8,
+      "candidate_count": 128,
+      "diagram_nodes": 21,
+      "model_count_calls": 28,
+      "partial_anf_terms": 51,
+      "full_anf_terms": 2,
+      "bounded_classical_table_entries": 128,
+      "success": 0.7547689825296402,
+      "pinned_schedule": true,
+      "old_recursive": {
+        "cx": 3082,
+        "depth": 6362,
+        "qubits": 18
+      },
+      "compressed_reflection": {
+        "cx": 1610,
+        "depth": 3583,
+        "qubits": 18
+      },
+      "old_linear_route": {
+        "cx": 8432,
+        "depth": 11978,
+        "qubits": 18
+      },
+      "new_linear_route": {
+        "cx": 4245,
+        "depth": 6550,
+        "qubits": 18
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1610,
+          "depth": 3583,
+          "qubits": 18
+        },
+        {
+          "method": "mobius",
+          "cx": 4900,
+          "depth": 11228,
+          "qubits": 18
+        },
+        {
+          "method": "isometry",
+          "cx": 1615,
+          "depth": 3989,
+          "qubits": 18
+        }
+      ],
+      "max_prep_amplitude_error": 5.551115123125783e-16,
+      "full_amplitude_error": 1.3322676295501878e-15,
+      "grover_expected_optimal": {
+        "rounds": 5,
+        "success": 0.9635154816192113,
+        "cx": 1551,
+        "depth": 3194,
+        "qubits": 18,
+        "expected": 1609.730232246509
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.8163770193968958,
+        "cx": 1479,
+        "depth": 3039,
+        "qubits": 18,
+        "expected": 1811.6629508907804
+      },
+      "expected_cx": 2133.103025251537,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.027891127000003735,
+      "stage_synthesis_and_compile_seconds": 1.6852349309999965,
+      "simulator_only": true
+    },
+    {
+      "kind": "summary",
+      "N": 250997,
+      "width": 9,
+      "pinned": {
+        "kind": "recursive_reflection_compression",
+        "N": 250997,
+        "width": 9,
+        "prefix": 4,
+        "prefix_count": 8,
+        "candidate_count": 128,
+        "diagram_nodes": 21,
+        "model_count_calls": 28,
+        "partial_anf_terms": 51,
+        "full_anf_terms": 2,
+        "bounded_classical_table_entries": 128,
+        "success": 0.7547689825296402,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 3082,
+          "depth": 6362,
+          "qubits": 18
+        },
+        "compressed_reflection": {
+          "cx": 1610,
+          "depth": 3583,
+          "qubits": 18
+        },
+        "old_linear_route": {
+          "cx": 8432,
+          "depth": 11978,
+          "qubits": 18
+        },
+        "new_linear_route": {
+          "cx": 4245,
+          "depth": 6550,
+          "qubits": 18
+        },
+        "method": "mux",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 1610,
+            "depth": 3583,
+            "qubits": 18
+          },
+          {
+            "method": "mobius",
+            "cx": 4900,
+            "depth": 11228,
+            "qubits": 18
+          },
+          {
+            "method": "isometry",
+            "cx": 1615,
+            "depth": 3989,
+            "qubits": 18
+          }
+        ],
+        "max_prep_amplitude_error": 5.551115123125783e-16,
+        "full_amplitude_error": 1.3322676295501878e-15,
+        "grover_expected_optimal": {
+          "rounds": 5,
+          "success": 0.9635154816192113,
+          "cx": 1551,
+          "depth": 3194,
+          "qubits": 18,
+          "expected": 1609.730232246509
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.8163770193968958,
+          "cx": 1479,
+          "depth": 3039,
+          "qubits": 18,
+          "expected": 1811.6629508907804
+        },
+        "expected_cx": 2133.103025251537,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.027891127000003735,
+        "stage_synthesis_and_compile_seconds": 1.6852349309999965,
+        "simulator_only": true
+      },
+      "selected_by_model_cost": {
+        "kind": "recursive_reflection_compression",
+        "N": 250997,
+        "width": 9,
+        "prefix": 4,
+        "prefix_count": 8,
+        "candidate_count": 128,
+        "diagram_nodes": 21,
+        "model_count_calls": 28,
+        "partial_anf_terms": 51,
+        "full_anf_terms": 2,
+        "bounded_classical_table_entries": 128,
+        "success": 0.7547689825296402,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 3082,
+          "depth": 6362,
+          "qubits": 18
+        },
+        "compressed_reflection": {
+          "cx": 1610,
+          "depth": 3583,
+          "qubits": 18
+        },
+        "old_linear_route": {
+          "cx": 8432,
+          "depth": 11978,
+          "qubits": 18
+        },
+        "new_linear_route": {
+          "cx": 4245,
+          "depth": 6550,
+          "qubits": 18
+        },
+        "method": "mux",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 1610,
+            "depth": 3583,
+            "qubits": 18
+          },
+          {
+            "method": "mobius",
+            "cx": 4900,
+            "depth": 11228,
+            "qubits": 18
+          },
+          {
+            "method": "isometry",
+            "cx": 1615,
+            "depth": 3989,
+            "qubits": 18
+          }
+        ],
+        "max_prep_amplitude_error": 5.551115123125783e-16,
+        "full_amplitude_error": 1.3322676295501878e-15,
+        "grover_expected_optimal": {
+          "rounds": 5,
+          "success": 0.9635154816192113,
+          "cx": 1551,
+          "depth": 3194,
+          "qubits": 18,
+          "expected": 1609.730232246509
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.8163770193968958,
+          "cx": 1479,
+          "depth": 3039,
+          "qubits": 18,
+          "expected": 1811.6629508907804
+        },
+        "expected_cx": 2133.103025251537,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.027891127000003735,
+        "stage_synthesis_and_compile_seconds": 1.6852349309999965,
+        "simulator_only": true
+      },
+      "grover_frontier": [
+        {
+          "rounds": 0,
+          "success": 0.015625,
+          "cx": 1191,
+          "depth": 2418,
+          "qubits": 18,
+          "expected": 76224
+        },
+        {
+          "rounds": 1,
+          "success": 0.13482666015625,
+          "cx": 1263,
+          "depth": 2574,
+          "qubits": 18,
+          "expected": 9367.583521955636
+        },
+        {
+          "rounds": 2,
+          "success": 0.34389519691467285,
+          "cx": 1335,
+          "depth": 2729,
+          "qubits": 18,
+          "expected": 3881.9966430971695
+        },
+        {
+          "rounds": 3,
+          "success": 0.5913801500573754,
+          "cx": 1407,
+          "depth": 2884,
+          "qubits": 18,
+          "expected": 2379.1802952187245
+        },
+        {
+          "rounds": 4,
+          "success": 0.8163770193968958,
+          "cx": 1479,
+          "depth": 3039,
+          "qubits": 18,
+          "expected": 1811.6629508907804
+        },
+        {
+          "rounds": 5,
+          "success": 0.9635154816192113,
+          "cx": 1551,
+          "depth": 3194,
+          "qubits": 18,
+          "expected": 1609.730232246509
+        },
+        {
+          "rounds": 6,
+          "success": 0.9965856807867991,
+          "cx": 1623,
+          "depth": 3349,
+          "qubits": 18,
+          "expected": 1628.5604251494465
+        }
+      ],
+      "wall_seconds": 2.075313214000005,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 37769,
+      "width": 8,
+      "prefix": 4,
+      "prefix_count": 8,
+      "candidate_count": 64,
+      "diagram_nodes": 18,
+      "model_count_calls": 23,
+      "partial_anf_terms": 18,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9614944458007811,
+      "pinned_schedule": true,
+      "old_recursive": {
+        "cx": 1433,
+        "depth": 2907,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1065,
+        "depth": 2555,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 3937,
+        "depth": 5602,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 2780,
+        "depth": 4495,
+        "qubits": 16
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1074,
+          "depth": 2380,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2208,
+          "depth": 5165,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1065,
+          "depth": 2555,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 2.893937392500288e-15,
+      "full_amplitude_error": 1.123482875451304e-14,
+      "grover_expected_optimal": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "expected_cx": 1107.6507042253522,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.007819862000005173,
+      "stage_synthesis_and_compile_seconds": 0.9214501019999943,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 37769,
+      "width": 8,
+      "prefix": 5,
+      "prefix_count": 4,
+      "candidate_count": 64,
+      "diagram_nodes": 12,
+      "model_count_calls": 18,
+      "partial_anf_terms": 12,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9977160692214968,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 1378,
+        "depth": 2787,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1056,
+        "depth": 2258,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 3715,
+        "depth": 5428,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 2964,
+        "depth": 4364,
+        "qubits": 16
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1056,
+          "depth": 2258,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2265,
+          "depth": 5462,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1061,
+          "depth": 2509,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 3.885780586188048e-16,
+      "full_amplitude_error": 2.3592239273284576e-16,
+      "grover_expected_optimal": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "expected_cx": 1058.4173519666585,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.007819862000005173,
+      "stage_synthesis_and_compile_seconds": 0.9050295910000017,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 37769,
+      "width": 8,
+      "prefix": 6,
+      "prefix_count": 3,
+      "candidate_count": 64,
+      "diagram_nodes": 9,
+      "model_count_calls": 15,
+      "partial_anf_terms": 12,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9999050533224365,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 1451,
+        "depth": 3039,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1065,
+        "depth": 2725,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 3908,
+        "depth": 5774,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 2776,
+        "depth": 4670,
+        "qubits": 16
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1080,
+          "depth": 2430,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2300,
+          "depth": 5553,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1065,
+          "depth": 2725,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 8.203411203713293e-15,
+      "full_amplitude_error": 1.1999934905333168e-14,
+      "grover_expected_optimal": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "grover_at_same_confidence": null,
+      "expected_cx": 1065.101127813355,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.007819862000005173,
+      "stage_synthesis_and_compile_seconds": 0.9565455390000039,
+      "simulator_only": true
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 37769,
+      "width": 8,
+      "prefix": 7,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 13,
+      "success": 0.999182315543294,
+      "short_grover": {
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16
+      },
+      "full_grover": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.07618516699999134
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 37769,
+      "width": 8,
+      "prefix": 7,
+      "prefix_count": 2,
+      "candidate_count": 64,
+      "diagram_nodes": 7,
+      "model_count_calls": 13,
+      "partial_anf_terms": 8,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9991823155432938,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1038,
+        "depth": 2167,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 3345,
+        "depth": 4854,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 2939,
+        "depth": 4294,
+        "qubits": 16
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1038,
+          "depth": 2167,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2080,
+          "depth": 4933,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1053,
+          "depth": 2473,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 2.220446049250313e-16,
+      "full_amplitude_error": 1.3322676295501878e-15,
+      "grover_expected_optimal": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1235,
+        "depth": 2571,
+        "qubits": 16,
+        "expected": 1236.010666710492
+      },
+      "expected_cx": 1038.8494510489804,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.007819862000005173,
+      "stage_synthesis_and_compile_seconds": 0.9146629859999962,
+      "simulator_only": true
+    },
+    {
+      "kind": "summary",
+      "N": 37769,
+      "width": 8,
+      "pinned": {
+        "kind": "recursive_reflection_compression",
+        "N": 37769,
+        "width": 8,
+        "prefix": 4,
+        "prefix_count": 8,
+        "candidate_count": 64,
+        "diagram_nodes": 18,
+        "model_count_calls": 23,
+        "partial_anf_terms": 18,
+        "full_anf_terms": 8,
+        "bounded_classical_table_entries": 64,
+        "success": 0.9614944458007811,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 1433,
+          "depth": 2907,
+          "qubits": 16
+        },
+        "compressed_reflection": {
+          "cx": 1065,
+          "depth": 2555,
+          "qubits": 16
+        },
+        "old_linear_route": {
+          "cx": 3937,
+          "depth": 5602,
+          "qubits": 16
+        },
+        "new_linear_route": {
+          "cx": 2780,
+          "depth": 4495,
+          "qubits": 16
+        },
+        "method": "isometry",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 1074,
+            "depth": 2380,
+            "qubits": 16
+          },
+          {
+            "method": "mobius",
+            "cx": 2208,
+            "depth": 5165,
+            "qubits": 16
+          },
+          {
+            "method": "isometry",
+            "cx": 1065,
+            "depth": 2555,
+            "qubits": 16
+          }
+        ],
+        "max_prep_amplitude_error": 2.893937392500288e-15,
+        "full_amplitude_error": 1.123482875451304e-14,
+        "grover_expected_optimal": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1235,
+          "depth": 2571,
+          "qubits": 16,
+          "expected": 1236.010666710492
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1235,
+          "depth": 2571,
+          "qubits": 16,
+          "expected": 1236.010666710492
+        },
+        "expected_cx": 1107.6507042253522,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.007819862000005173,
+        "stage_synthesis_and_compile_seconds": 0.9214501019999943,
+        "simulator_only": true
+      },
+      "selected_by_model_cost": {
+        "kind": "recursive_reflection_compression",
+        "N": 37769,
+        "width": 8,
+        "prefix": 7,
+        "prefix_count": 2,
+        "candidate_count": 64,
+        "diagram_nodes": 7,
+        "model_count_calls": 13,
+        "partial_anf_terms": 8,
+        "full_anf_terms": 8,
+        "bounded_classical_table_entries": 64,
+        "success": 0.9991823155432938,
+        "pinned_schedule": false,
+        "old_recursive": {
+          "cx": 1235,
+          "depth": 2571,
+          "qubits": 16
+        },
+        "compressed_reflection": {
+          "cx": 1038,
+          "depth": 2167,
+          "qubits": 16
+        },
+        "old_linear_route": {
+          "cx": 3345,
+          "depth": 4854,
+          "qubits": 16
+        },
+        "new_linear_route": {
+          "cx": 2939,
+          "depth": 4294,
+          "qubits": 16
+        },
+        "method": "mux",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 1038,
+            "depth": 2167,
+            "qubits": 16
+          },
+          {
+            "method": "mobius",
+            "cx": 2080,
+            "depth": 4933,
+            "qubits": 16
+          },
+          {
+            "method": "isometry",
+            "cx": 1053,
+            "depth": 2473,
+            "qubits": 16
+          }
+        ],
+        "max_prep_amplitude_error": 2.220446049250313e-16,
+        "full_amplitude_error": 1.3322676295501878e-15,
+        "grover_expected_optimal": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1235,
+          "depth": 2571,
+          "qubits": 16,
+          "expected": 1236.010666710492
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1235,
+          "depth": 2571,
+          "qubits": 16,
+          "expected": 1236.010666710492
+        },
+        "expected_cx": 1038.8494510489804,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.007819862000005173,
+        "stage_synthesis_and_compile_seconds": 0.9146629859999962,
+        "simulator_only": true
+      },
+      "grover_frontier": [
+        {
+          "rounds": 0,
+          "success": 0.03125000000000001,
+          "cx": 780,
+          "depth": 1609,
+          "qubits": 16,
+          "expected": 24959.999999999993
+        },
+        {
+          "rounds": 1,
+          "success": 0.2583007812500001,
+          "cx": 899,
+          "depth": 1860,
+          "qubits": 16,
+          "expected": 3480.438563327031
+        },
+        {
+          "rounds": 2,
+          "success": 0.6024246215820311,
+          "cx": 1011,
+          "depth": 2097,
+          "qubits": 16,
+          "expected": 1678.218259647168
+        },
+        {
+          "rounds": 3,
+          "success": 0.8969365358352662,
+          "cx": 1123,
+          "depth": 2334,
+          "qubits": 16,
+          "expected": 1252.0395313746626
+        },
+        {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1235,
+          "depth": 2571,
+          "qubits": 16,
+          "expected": 1236.010666710492
+        }
+      ],
+      "wall_seconds": 3.9846274920000013,
+      "simulator_only": true
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 2491,
+      "width": 6,
+      "prefix": 2,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 11,
+      "success": 0.9453125,
+      "short_grover": {
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12
+      },
+      "full_grover": {
+        "rounds": 2,
+        "success": 0.9453124999999999,
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12,
+        "expected": 88.85950413223142
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.012384490999998832
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 2491,
+      "width": 6,
+      "prefix": 3,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 11,
+      "success": 0.9453125,
+      "short_grover": {
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12
+      },
+      "full_grover": {
+        "rounds": 2,
+        "success": 0.9453124999999999,
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12,
+        "expected": 88.85950413223142
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.012421480000000429
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 2491,
+      "width": 6,
+      "prefix": 3,
+      "prefix_count": 2,
+      "candidate_count": 16,
+      "diagram_nodes": 7,
+      "model_count_calls": 11,
+      "partial_anf_terms": 4,
+      "full_anf_terms": 4,
+      "bounded_classical_table_entries": 16,
+      "success": 0.012207031250000099,
+      "pinned_schedule": true,
+      "old_recursive": {
+        "cx": 145,
+        "depth": 281,
+        "qubits": 12
+      },
+      "compressed_reflection": {
+        "cx": 87,
+        "depth": 230,
+        "qubits": 12
+      },
+      "old_linear_route": {
+        "cx": 274,
+        "depth": 517,
+        "qubits": 12
+      },
+      "new_linear_route": {
+        "cx": 163,
+        "depth": 351,
+        "qubits": 12
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 94,
+          "depth": 188,
+          "qubits": 12
+        },
+        {
+          "method": "mobius",
+          "cx": 134,
+          "depth": 282,
+          "qubits": 12
+        },
+        {
+          "method": "isometry",
+          "cx": 87,
+          "depth": 230,
+          "qubits": 12
+        }
+      ],
+      "max_prep_amplitude_error": 4.562972109003227e-16,
+      "full_amplitude_error": 9.588047764098874e-16,
+      "grover_expected_optimal": {
+        "rounds": 1,
+        "success": 0.7812500000000001,
+        "cx": 54,
+        "depth": 99,
+        "qubits": 12,
+        "expected": 69.11999999999999
+      },
+      "grover_at_same_confidence": {
+        "rounds": 0,
+        "success": 0.12500000000000003,
+        "cx": 24,
+        "depth": 42,
+        "qubits": 12,
+        "expected": 191.99999999999997
+      },
+      "expected_cx": 7127.039999999943,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.0004809590000007802,
+      "stage_synthesis_and_compile_seconds": 0.15101132600000255,
+      "simulator_only": true
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 2491,
+      "width": 6,
+      "prefix": 4,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 11,
+      "success": 0.9453125,
+      "short_grover": {
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12
+      },
+      "full_grover": {
+        "rounds": 2,
+        "success": 0.9453124999999999,
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12,
+        "expected": 88.85950413223142
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.012297037000003286
+    },
+    {
+      "kind": "prefix_saturation_control",
+      "N": 2491,
+      "width": 6,
+      "prefix": 5,
+      "count": 2,
+      "diagram_nodes": 7,
+      "model_count_calls": 11,
+      "success": 0.9453125,
+      "short_grover": {
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12
+      },
+      "full_grover": {
+        "rounds": 2,
+        "success": 0.9453124999999999,
+        "cx": 84,
+        "depth": 160,
+        "qubits": 12,
+        "expected": 88.85950413223142
+      },
+      "shared_optimization": true,
+      "classical_seconds": 0.011750214999999287
+    },
+    {
+      "kind": "summary",
+      "N": 2491,
+      "width": 6,
+      "pinned": {
+        "kind": "recursive_reflection_compression",
+        "N": 2491,
+        "width": 6,
+        "prefix": 3,
+        "prefix_count": 2,
+        "candidate_count": 16,
+        "diagram_nodes": 7,
+        "model_count_calls": 11,
+        "partial_anf_terms": 4,
+        "full_anf_terms": 4,
+        "bounded_classical_table_entries": 16,
+        "success": 0.012207031250000099,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 145,
+          "depth": 281,
+          "qubits": 12
+        },
+        "compressed_reflection": {
+          "cx": 87,
+          "depth": 230,
+          "qubits": 12
+        },
+        "old_linear_route": {
+          "cx": 274,
+          "depth": 517,
+          "qubits": 12
+        },
+        "new_linear_route": {
+          "cx": 163,
+          "depth": 351,
+          "qubits": 12
+        },
+        "method": "isometry",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 94,
+            "depth": 188,
+            "qubits": 12
+          },
+          {
+            "method": "mobius",
+            "cx": 134,
+            "depth": 282,
+            "qubits": 12
+          },
+          {
+            "method": "isometry",
+            "cx": 87,
+            "depth": 230,
+            "qubits": 12
+          }
+        ],
+        "max_prep_amplitude_error": 4.562972109003227e-16,
+        "full_amplitude_error": 9.588047764098874e-16,
+        "grover_expected_optimal": {
+          "rounds": 1,
+          "success": 0.7812500000000001,
+          "cx": 54,
+          "depth": 99,
+          "qubits": 12,
+          "expected": 69.11999999999999
+        },
+        "grover_at_same_confidence": {
+          "rounds": 0,
+          "success": 0.12500000000000003,
+          "cx": 24,
+          "depth": 42,
+          "qubits": 12,
+          "expected": 191.99999999999997
+        },
+        "expected_cx": 7127.039999999943,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.0004809590000007802,
+        "stage_synthesis_and_compile_seconds": 0.15101132600000255,
+        "simulator_only": true
+      },
+      "selected_by_model_cost": {
+        "kind": "recursive_reflection_compression",
+        "N": 2491,
+        "width": 6,
+        "prefix": 3,
+        "prefix_count": 2,
+        "candidate_count": 16,
+        "diagram_nodes": 7,
+        "model_count_calls": 11,
+        "partial_anf_terms": 4,
+        "full_anf_terms": 4,
+        "bounded_classical_table_entries": 16,
+        "success": 0.012207031250000099,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 145,
+          "depth": 281,
+          "qubits": 12
+        },
+        "compressed_reflection": {
+          "cx": 87,
+          "depth": 230,
+          "qubits": 12
+        },
+        "old_linear_route": {
+          "cx": 274,
+          "depth": 517,
+          "qubits": 12
+        },
+        "new_linear_route": {
+          "cx": 163,
+          "depth": 351,
+          "qubits": 12
+        },
+        "method": "isometry",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 94,
+            "depth": 188,
+            "qubits": 12
+          },
+          {
+            "method": "mobius",
+            "cx": 134,
+            "depth": 282,
+            "qubits": 12
+          },
+          {
+            "method": "isometry",
+            "cx": 87,
+            "depth": 230,
+            "qubits": 12
+          }
+        ],
+        "max_prep_amplitude_error": 4.562972109003227e-16,
+        "full_amplitude_error": 9.588047764098874e-16,
+        "grover_expected_optimal": {
+          "rounds": 1,
+          "success": 0.7812500000000001,
+          "cx": 54,
+          "depth": 99,
+          "qubits": 12,
+          "expected": 69.11999999999999
+        },
+        "grover_at_same_confidence": {
+          "rounds": 0,
+          "success": 0.12500000000000003,
+          "cx": 24,
+          "depth": 42,
+          "qubits": 12,
+          "expected": 191.99999999999997
+        },
+        "expected_cx": 7127.039999999943,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.0004809590000007802,
+        "stage_synthesis_and_compile_seconds": 0.15101132600000255,
+        "simulator_only": true
+      },
+      "grover_frontier": [
+        {
+          "rounds": 0,
+          "success": 0.12500000000000003,
+          "cx": 24,
+          "depth": 42,
+          "qubits": 12,
+          "expected": 191.99999999999997
+        },
+        {
+          "rounds": 1,
+          "success": 0.7812500000000001,
+          "cx": 54,
+          "depth": 99,
+          "qubits": 12,
+          "expected": 69.11999999999999
+        },
+        {
+          "rounds": 2,
+          "success": 0.9453124999999999,
+          "cx": 84,
+          "depth": 160,
+          "qubits": 12,
+          "expected": 88.85950413223142
+        }
+      ],
+      "wall_seconds": 0.23118691100000177,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 46127,
+      "width": 8,
+      "prefix": 4,
+      "prefix_count": 9,
+      "candidate_count": 64,
+      "diagram_nodes": 19,
+      "model_count_calls": 25,
+      "partial_anf_terms": 34,
+      "full_anf_terms": 30,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9460784555703871,
+      "pinned_schedule": true,
+      "old_recursive": {
+        "cx": 1871,
+        "depth": 3786,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1232,
+        "depth": 2861,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 4949,
+        "depth": 7191,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 3117,
+        "depth": 5022,
+        "qubits": 16
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1247,
+          "depth": 2697,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2717,
+          "depth": 6638,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1232,
+          "depth": 2861,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 2.7168073110940816e-15,
+      "full_amplitude_error": 1.0226275840539965e-14,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 1575,
+        "depth": 3138,
+        "qubits": 16,
+        "expected": 1755.9770809573406
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1832,
+        "depth": 3646,
+        "qubits": 16,
+        "expected": 1833.4992238166974
+      },
+      "expected_cx": 1302.2175832735056,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00571455499999729,
+      "stage_synthesis_and_compile_seconds": 0.6444015170000057,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 46127,
+      "width": 8,
+      "prefix": 5,
+      "prefix_count": 4,
+      "candidate_count": 64,
+      "diagram_nodes": 15,
+      "model_count_calls": 21,
+      "partial_anf_terms": 28,
+      "full_anf_terms": 30,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9977160692214968,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 1732,
+        "depth": 3417,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1217,
+        "depth": 2564,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 4562,
+        "depth": 6550,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 3259,
+        "depth": 4813,
+        "qubits": 16
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1217,
+          "depth": 2564,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2171,
+          "depth": 5450,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1224,
+          "depth": 2832,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 1.8041124150158794e-16,
+      "full_amplitude_error": 2.7755575615628914e-15,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 1575,
+        "depth": 3138,
+        "qubits": 16,
+        "expected": 1755.9770809573406
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1832,
+        "depth": 3646,
+        "qubits": 16,
+        "expected": 1833.4992238166974
+      },
+      "expected_cx": 1219.7859065752116,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00571455499999729,
+      "stage_synthesis_and_compile_seconds": 0.5855097029999854,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 46127,
+      "width": 8,
+      "prefix": 6,
+      "prefix_count": 4,
+      "candidate_count": 64,
+      "diagram_nodes": 15,
+      "model_count_calls": 21,
+      "partial_anf_terms": 28,
+      "full_anf_terms": 30,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9977160692214968,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 1732,
+        "depth": 3417,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1217,
+        "depth": 2564,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 4562,
+        "depth": 6550,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 3259,
+        "depth": 4813,
+        "qubits": 16
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1217,
+          "depth": 2564,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2171,
+          "depth": 5450,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1224,
+          "depth": 2832,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 1.8041124150158794e-16,
+      "full_amplitude_error": 2.7755575615628914e-15,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 1575,
+        "depth": 3138,
+        "qubits": 16,
+        "expected": 1755.9770809573406
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1832,
+        "depth": 3646,
+        "qubits": 16,
+        "expected": 1833.4992238166974
+      },
+      "expected_cx": 1219.7859065752116,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00571455499999729,
+      "stage_synthesis_and_compile_seconds": 0.5453415539999753,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 46127,
+      "width": 8,
+      "prefix": 7,
+      "prefix_count": 4,
+      "candidate_count": 64,
+      "diagram_nodes": 15,
+      "model_count_calls": 21,
+      "partial_anf_terms": 28,
+      "full_anf_terms": 30,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9977160692214968,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 1732,
+        "depth": 3417,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 1217,
+        "depth": 2564,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 4562,
+        "depth": 6550,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 3259,
+        "depth": 4813,
+        "qubits": 16
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 1217,
+          "depth": 2564,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 2171,
+          "depth": 5450,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 1224,
+          "depth": 2832,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 1.8041124150158794e-16,
+      "full_amplitude_error": 2.7755575615628914e-15,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 1575,
+        "depth": 3138,
+        "qubits": 16,
+        "expected": 1755.9770809573406
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 1832,
+        "depth": 3646,
+        "qubits": 16,
+        "expected": 1833.4992238166974
+      },
+      "expected_cx": 1219.7859065752116,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.00571455499999729,
+      "stage_synthesis_and_compile_seconds": 0.5500283700000068,
+      "simulator_only": true
+    },
+    {
+      "kind": "summary",
+      "N": 46127,
+      "width": 8,
+      "pinned": {
+        "kind": "recursive_reflection_compression",
+        "N": 46127,
+        "width": 8,
+        "prefix": 4,
+        "prefix_count": 9,
+        "candidate_count": 64,
+        "diagram_nodes": 19,
+        "model_count_calls": 25,
+        "partial_anf_terms": 34,
+        "full_anf_terms": 30,
+        "bounded_classical_table_entries": 64,
+        "success": 0.9460784555703871,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 1871,
+          "depth": 3786,
+          "qubits": 16
+        },
+        "compressed_reflection": {
+          "cx": 1232,
+          "depth": 2861,
+          "qubits": 16
+        },
+        "old_linear_route": {
+          "cx": 4949,
+          "depth": 7191,
+          "qubits": 16
+        },
+        "new_linear_route": {
+          "cx": 3117,
+          "depth": 5022,
+          "qubits": 16
+        },
+        "method": "isometry",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 1247,
+            "depth": 2697,
+            "qubits": 16
+          },
+          {
+            "method": "mobius",
+            "cx": 2717,
+            "depth": 6638,
+            "qubits": 16
+          },
+          {
+            "method": "isometry",
+            "cx": 1232,
+            "depth": 2861,
+            "qubits": 16
+          }
+        ],
+        "max_prep_amplitude_error": 2.7168073110940816e-15,
+        "full_amplitude_error": 1.0226275840539965e-14,
+        "grover_expected_optimal": {
+          "rounds": 3,
+          "success": 0.8969365358352662,
+          "cx": 1575,
+          "depth": 3138,
+          "qubits": 16,
+          "expected": 1755.9770809573406
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1832,
+          "depth": 3646,
+          "qubits": 16,
+          "expected": 1833.4992238166974
+        },
+        "expected_cx": 1302.2175832735056,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.00571455499999729,
+        "stage_synthesis_and_compile_seconds": 0.6444015170000057,
+        "simulator_only": true
+      },
+      "selected_by_model_cost": {
+        "kind": "recursive_reflection_compression",
+        "N": 46127,
+        "width": 8,
+        "prefix": 5,
+        "prefix_count": 4,
+        "candidate_count": 64,
+        "diagram_nodes": 15,
+        "model_count_calls": 21,
+        "partial_anf_terms": 28,
+        "full_anf_terms": 30,
+        "bounded_classical_table_entries": 64,
+        "success": 0.9977160692214968,
+        "pinned_schedule": false,
+        "old_recursive": {
+          "cx": 1732,
+          "depth": 3417,
+          "qubits": 16
+        },
+        "compressed_reflection": {
+          "cx": 1217,
+          "depth": 2564,
+          "qubits": 16
+        },
+        "old_linear_route": {
+          "cx": 4562,
+          "depth": 6550,
+          "qubits": 16
+        },
+        "new_linear_route": {
+          "cx": 3259,
+          "depth": 4813,
+          "qubits": 16
+        },
+        "method": "mux",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 1217,
+            "depth": 2564,
+            "qubits": 16
+          },
+          {
+            "method": "mobius",
+            "cx": 2171,
+            "depth": 5450,
+            "qubits": 16
+          },
+          {
+            "method": "isometry",
+            "cx": 1224,
+            "depth": 2832,
+            "qubits": 16
+          }
+        ],
+        "max_prep_amplitude_error": 1.8041124150158794e-16,
+        "full_amplitude_error": 2.7755575615628914e-15,
+        "grover_expected_optimal": {
+          "rounds": 3,
+          "success": 0.8969365358352662,
+          "cx": 1575,
+          "depth": 3138,
+          "qubits": 16,
+          "expected": 1755.9770809573406
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1832,
+          "depth": 3646,
+          "qubits": 16,
+          "expected": 1833.4992238166974
+        },
+        "expected_cx": 1219.7859065752116,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.00571455499999729,
+        "stage_synthesis_and_compile_seconds": 0.5855097029999854,
+        "simulator_only": true
+      },
+      "grover_frontier": [
+        {
+          "rounds": 0,
+          "success": 0.03125000000000001,
+          "cx": 804,
+          "depth": 1613,
+          "qubits": 16,
+          "expected": 25727.999999999993
+        },
+        {
+          "rounds": 1,
+          "success": 0.2583007812500001,
+          "cx": 1061,
+          "depth": 2122,
+          "qubits": 16,
+          "expected": 4107.6143667296765
+        },
+        {
+          "rounds": 2,
+          "success": 0.6024246215820311,
+          "cx": 1318,
+          "depth": 2630,
+          "qubits": 16,
+          "expected": 2187.825584782361
+        },
+        {
+          "rounds": 3,
+          "success": 0.8969365358352662,
+          "cx": 1575,
+          "depth": 3138,
+          "qubits": 16,
+          "expected": 1755.9770809573406
+        },
+        {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 1832,
+          "depth": 3646,
+          "qubits": 16,
+          "expected": 1833.4992238166974
+        }
+      ],
+      "wall_seconds": 2.5284137929999986,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 40301,
+      "width": 8,
+      "prefix": 3,
+      "prefix_count": 8,
+      "candidate_count": 64,
+      "diagram_nodes": 17,
+      "model_count_calls": 23,
+      "partial_anf_terms": 22,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9614944458007811,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 958,
+        "depth": 1805,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 522,
+        "depth": 1304,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 2453,
+        "depth": 3607,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 1237,
+        "depth": 2195,
+        "qubits": 16
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 523,
+          "depth": 1144,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 1655,
+          "depth": 4387,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 522,
+          "depth": 1304,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 5.656631912305939e-15,
+      "full_amplitude_error": 2.392462358011965e-14,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 623,
+        "depth": 1231,
+        "qubits": 16,
+        "expected": 694.5864898009037
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 754,
+        "depth": 1518,
+        "qubits": 16,
+        "expected": 754.6170386232477
+      },
+      "expected_cx": 542.9048522118628,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.006681736000004435,
+      "stage_synthesis_and_compile_seconds": 0.6847294959999957,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 40301,
+      "width": 8,
+      "prefix": 4,
+      "prefix_count": 6,
+      "candidate_count": 64,
+      "diagram_nodes": 16,
+      "model_count_calls": 21,
+      "partial_anf_terms": 18,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9849109221249824,
+      "pinned_schedule": true,
+      "old_recursive": {
+        "cx": 927,
+        "depth": 1741,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 505,
+        "depth": 1091,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 2383,
+        "depth": 3373,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 1349,
+        "depth": 1954,
+        "qubits": 16
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 505,
+          "depth": 1091,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 1545,
+          "depth": 4165,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 515,
+          "depth": 1280,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 6.661338147750939e-16,
+      "full_amplitude_error": 1.9984014443252818e-15,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 623,
+        "depth": 1231,
+        "qubits": 16,
+        "expected": 694.5864898009037
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 754,
+        "depth": 1518,
+        "qubits": 16,
+        "expected": 754.6170386232477
+      },
+      "expected_cx": 512.7367243632992,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.006681736000004435,
+      "stage_synthesis_and_compile_seconds": 0.6797674250000014,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 40301,
+      "width": 8,
+      "prefix": 5,
+      "prefix_count": 6,
+      "candidate_count": 64,
+      "diagram_nodes": 16,
+      "model_count_calls": 21,
+      "partial_anf_terms": 18,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9849109221249824,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 927,
+        "depth": 1741,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 505,
+        "depth": 1091,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 2383,
+        "depth": 3373,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 1349,
+        "depth": 1954,
+        "qubits": 16
+      },
+      "method": "mux",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 505,
+          "depth": 1091,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 1545,
+          "depth": 4165,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 515,
+          "depth": 1280,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 6.661338147750939e-16,
+      "full_amplitude_error": 1.9984014443252818e-15,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 623,
+        "depth": 1231,
+        "qubits": 16,
+        "expected": 694.5864898009037
+      },
+      "grover_at_same_confidence": {
+        "rounds": 4,
+        "success": 0.9991823155432941,
+        "cx": 754,
+        "depth": 1518,
+        "qubits": 16,
+        "expected": 754.6170386232477
+      },
+      "expected_cx": 512.7367243632992,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.006681736000004435,
+      "stage_synthesis_and_compile_seconds": 0.7221253840000017,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 40301,
+      "width": 8,
+      "prefix": 6,
+      "prefix_count": 3,
+      "candidate_count": 64,
+      "diagram_nodes": 9,
+      "model_count_calls": 16,
+      "partial_anf_terms": 6,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9999050533224365,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 661,
+        "depth": 1341,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 526,
+        "depth": 1503,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 1756,
+        "depth": 2545,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 1233,
+        "depth": 2372,
+        "qubits": 16
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 541,
+          "depth": 1236,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 1121,
+          "depth": 2647,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 526,
+          "depth": 1503,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 7.050014217459482e-15,
+      "full_amplitude_error": 2.6510832382244808e-14,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 623,
+        "depth": 1231,
+        "qubits": 16,
+        "expected": 694.5864898009037
+      },
+      "grover_at_same_confidence": null,
+      "expected_cx": 526.0499466946711,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.006681736000004435,
+      "stage_synthesis_and_compile_seconds": 0.571535609999998,
+      "simulator_only": true
+    },
+    {
+      "kind": "recursive_reflection_compression",
+      "N": 40301,
+      "width": 8,
+      "prefix": 7,
+      "prefix_count": 3,
+      "candidate_count": 64,
+      "diagram_nodes": 9,
+      "model_count_calls": 16,
+      "partial_anf_terms": 6,
+      "full_anf_terms": 8,
+      "bounded_classical_table_entries": 64,
+      "success": 0.9999050533224365,
+      "pinned_schedule": false,
+      "old_recursive": {
+        "cx": 661,
+        "depth": 1341,
+        "qubits": 16
+      },
+      "compressed_reflection": {
+        "cx": 526,
+        "depth": 1503,
+        "qubits": 16
+      },
+      "old_linear_route": {
+        "cx": 1756,
+        "depth": 2545,
+        "qubits": 16
+      },
+      "new_linear_route": {
+        "cx": 1233,
+        "depth": 2372,
+        "qubits": 16
+      },
+      "method": "isometry",
+      "all_variants": [
+        {
+          "method": "mux",
+          "cx": 541,
+          "depth": 1236,
+          "qubits": 16
+        },
+        {
+          "method": "mobius",
+          "cx": 1121,
+          "depth": 2647,
+          "qubits": 16
+        },
+        {
+          "method": "isometry",
+          "cx": 526,
+          "depth": 1503,
+          "qubits": 16
+        }
+      ],
+      "max_prep_amplitude_error": 7.050014217459482e-15,
+      "full_amplitude_error": 2.6510832382244808e-14,
+      "grover_expected_optimal": {
+        "rounds": 3,
+        "success": 0.8969365358352662,
+        "cx": 623,
+        "depth": 1231,
+        "qubits": 16,
+        "expected": 694.5864898009037
+      },
+      "grover_at_same_confidence": null,
+      "expected_cx": 526.0499466946711,
+      "prefix_seeded_grover_equivalent": true,
+      "shared_arithmetic_synthesis_seconds": 0.006681736000004435,
+      "stage_synthesis_and_compile_seconds": 0.5836754740000032,
+      "simulator_only": true
+    },
+    {
+      "kind": "summary",
+      "N": 40301,
+      "width": 8,
+      "pinned": {
+        "kind": "recursive_reflection_compression",
+        "N": 40301,
+        "width": 8,
+        "prefix": 4,
+        "prefix_count": 6,
+        "candidate_count": 64,
+        "diagram_nodes": 16,
+        "model_count_calls": 21,
+        "partial_anf_terms": 18,
+        "full_anf_terms": 8,
+        "bounded_classical_table_entries": 64,
+        "success": 0.9849109221249824,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 927,
+          "depth": 1741,
+          "qubits": 16
+        },
+        "compressed_reflection": {
+          "cx": 505,
+          "depth": 1091,
+          "qubits": 16
+        },
+        "old_linear_route": {
+          "cx": 2383,
+          "depth": 3373,
+          "qubits": 16
+        },
+        "new_linear_route": {
+          "cx": 1349,
+          "depth": 1954,
+          "qubits": 16
+        },
+        "method": "mux",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 505,
+            "depth": 1091,
+            "qubits": 16
+          },
+          {
+            "method": "mobius",
+            "cx": 1545,
+            "depth": 4165,
+            "qubits": 16
+          },
+          {
+            "method": "isometry",
+            "cx": 515,
+            "depth": 1280,
+            "qubits": 16
+          }
+        ],
+        "max_prep_amplitude_error": 6.661338147750939e-16,
+        "full_amplitude_error": 1.9984014443252818e-15,
+        "grover_expected_optimal": {
+          "rounds": 3,
+          "success": 0.8969365358352662,
+          "cx": 623,
+          "depth": 1231,
+          "qubits": 16,
+          "expected": 694.5864898009037
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 754,
+          "depth": 1518,
+          "qubits": 16,
+          "expected": 754.6170386232477
+        },
+        "expected_cx": 512.7367243632992,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.006681736000004435,
+        "stage_synthesis_and_compile_seconds": 0.6797674250000014,
+        "simulator_only": true
+      },
+      "selected_by_model_cost": {
+        "kind": "recursive_reflection_compression",
+        "N": 40301,
+        "width": 8,
+        "prefix": 4,
+        "prefix_count": 6,
+        "candidate_count": 64,
+        "diagram_nodes": 16,
+        "model_count_calls": 21,
+        "partial_anf_terms": 18,
+        "full_anf_terms": 8,
+        "bounded_classical_table_entries": 64,
+        "success": 0.9849109221249824,
+        "pinned_schedule": true,
+        "old_recursive": {
+          "cx": 927,
+          "depth": 1741,
+          "qubits": 16
+        },
+        "compressed_reflection": {
+          "cx": 505,
+          "depth": 1091,
+          "qubits": 16
+        },
+        "old_linear_route": {
+          "cx": 2383,
+          "depth": 3373,
+          "qubits": 16
+        },
+        "new_linear_route": {
+          "cx": 1349,
+          "depth": 1954,
+          "qubits": 16
+        },
+        "method": "mux",
+        "all_variants": [
+          {
+            "method": "mux",
+            "cx": 505,
+            "depth": 1091,
+            "qubits": 16
+          },
+          {
+            "method": "mobius",
+            "cx": 1545,
+            "depth": 4165,
+            "qubits": 16
+          },
+          {
+            "method": "isometry",
+            "cx": 515,
+            "depth": 1280,
+            "qubits": 16
+          }
+        ],
+        "max_prep_amplitude_error": 6.661338147750939e-16,
+        "full_amplitude_error": 1.9984014443252818e-15,
+        "grover_expected_optimal": {
+          "rounds": 3,
+          "success": 0.8969365358352662,
+          "cx": 623,
+          "depth": 1231,
+          "qubits": 16,
+          "expected": 694.5864898009037
+        },
+        "grover_at_same_confidence": {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 754,
+          "depth": 1518,
+          "qubits": 16,
+          "expected": 754.6170386232477
+        },
+        "expected_cx": 512.7367243632992,
+        "prefix_seeded_grover_equivalent": true,
+        "shared_arithmetic_synthesis_seconds": 0.006681736000004435,
+        "stage_synthesis_and_compile_seconds": 0.6797674250000014,
+        "simulator_only": true
+      },
+      "grover_frontier": [
+        {
+          "rounds": 0,
+          "success": 0.03125000000000001,
+          "cx": 223,
+          "depth": 364,
+          "qubits": 16,
+          "expected": 7135.999999999998
+        },
+        {
+          "rounds": 1,
+          "success": 0.2583007812500001,
+          "cx": 361,
+          "depth": 657,
+          "qubits": 16,
+          "expected": 1397.5954631379957
+        },
+        {
+          "rounds": 2,
+          "success": 0.6024246215820311,
+          "cx": 492,
+          "depth": 944,
+          "qubits": 16,
+          "expected": 816.6996871873458
+        },
+        {
+          "rounds": 3,
+          "success": 0.8969365358352662,
+          "cx": 623,
+          "depth": 1231,
+          "qubits": 16,
+          "expected": 694.5864898009037
+        },
+        {
+          "rounds": 4,
+          "success": 0.9991823155432941,
+          "cx": 754,
+          "depth": 1518,
+          "qubits": 16,
+          "expected": 754.6170386232477
+        }
+      ],
+      "wall_seconds": 3.407080286000003,
+      "simulator_only": true
+    }
+  ]
+}
