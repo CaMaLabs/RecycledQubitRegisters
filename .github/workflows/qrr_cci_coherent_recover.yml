@@ -1,0 +1,81 @@
+name: CCI coherent stitch recover existing Fez job
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/qrr_cci_coherent_recover.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - name: Read existing job only; no new quantum submission
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' | tee recovery.jsonl
+          import json,os,sys
+          from collections import defaultdict
+          from pathlib import Path
+          from qiskit_ibm_runtime import QiskitRuntimeService
+          sys.path.insert(0,'hardware')
+          import qrr_cci_gsc_coherent_stitch as exp
+          p=Path('results/real_qpu/cci_gsc_coherent_stitch/receipt_52048626438_timeout.json')
+          original=json.loads(p.read_text())
+          jobid=original['training_job_id']
+          assert jobid=='dco82qcs3rfc73bhidtg'
+          o=dict(channel='ibm_quantum_platform',token=os.environ['IBM_QUANTUM_API_KEY'],plans_preference=['open'],region='us-east')
+          if os.getenv('IBM_QUANTUM_INSTANCE','').strip():o['instance']=os.environ['IBM_QUANTUM_INSTANCE'].strip()
+          service=QiskitRuntimeService(**o)
+          job=service.job(jobid)
+          assert job.job_id()==jobid
+          state=str(job.status())
+          out=dict(experiment='CCI_coherent_existing_job_recovery',orig_run=52048626438,job_id=jobid,job_status=state,new_submissions=0,holdout_available=False)
+          if state.upper().endswith('DONE'):
+              result=job.result(timeout=60)
+              assert len(result)==len(original['preflight'])
+              training=[]
+              for pub,s in zip(result,original['preflight']):
+                  counts=pub.data.meas.get_counts()
+                  assert sum(counts.values())==original['train_shots']
+                  training.append(exp.assess(counts,s,False))
+              out['training']=training
+              out['status']='TRAINING_RECOVERED_NO_HOLDOUT'
+              buckets=defaultdict(list)
+              for i,s in enumerate(training):buckets[(s['N'],s['prior'],s['readout'])].append(i)
+              import math
+              decisions=[]
+              for key,idx in buckets.items():
+                  baseline=min(idx,key=lambda i:(training[i]['native_twoq'],training[i]['native_depth']))
+                  gmin=training[baseline]['native_twoq'];limit=gmin+max(3,math.ceil(.1*gmin))
+                  frontier=exp.metrics.pareto_front([training[i] for i in idx])
+                  best=max((r for r in frontier if r['native_twoq']<=limit),key=lambda r:(r['retention_lower_95'],-r['native_twoq']))
+                  decisions.append(dict(group=list(key),gate_minimum=training[baseline]['name'],chosen=best['name'],gate_budget=limit,training_retention_lower_95=best['retention_lower_95']))
+              out['selection']=decisions
+          else:
+              out['status']='EXISTING_JOB_NOT_DONE'
+              if 'ERROR' in state.upper() or 'CANCEL' in state.upper():
+                  try:out['error_message']=str(job.error_message())[:400]
+                  except Exception:pass
+          print(json.dumps(out,default=str),flush=True)
+          Path('recovery.json').write_text(json.dumps(out,default=str,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coherent-existing-job-recovery
+          path: |
+            recovery.json
+            recovery.jsonl
