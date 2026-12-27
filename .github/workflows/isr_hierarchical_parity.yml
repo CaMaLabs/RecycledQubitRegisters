@@ -1,0 +1,105 @@
+name: ISR hierarchical dyadic parity compression
+on:
+  push:
+    branches: [experiment/isr-cci-prefix-recycle]
+    paths: ['.github/workflows/isr_hierarchical_parity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [8, 10, 12, 14]
+        alpha: ['1', 'pi']
+        tol: ['0.02', '0.001']
+        exclude:
+          - width: 14
+            tol: '0.001'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" numpy
+      - name: Matched simulator phase and CX frontier
+        env:
+          WIDTH: ${{ matrix.width }}
+          ALPHA: ${{ matrix.alpha }}
+          TOL: ${{ matrix.tol }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' | tee results.jsonl
+          import sys,os,json,math,time,inspect
+          import numpy as np
+          from qiskit import QuantumCircuit,transpile
+          sys.path.insert(0,'hardware')
+          import qrr_isr_hybrid_echo as base
+          w=int(os.environ['WIDTH']);alpha=math.pi if os.environ['ALPHA']=='pi' else 1.;tol=float(os.environ['TOL'])
+          x=np.arange(1<<w);goal=np.zeros(len(x));goal[1:]=alpha/np.sqrt(x[1:])
+          def hierarchy(mode):
+              q=QuantumCircuit(w);pred=np.zeros(len(x));terms=0;blocks=0
+              for k in range(w):
+                  lo=1<<k;hi=2*lo;target=goal[lo:hi]
+                  if np.max(np.abs(target))<=tol:
+                      continue
+                  coeff,part=base.sparse_tail(target,tol)
+                  pred[lo:hi]=part;terms+=int(np.count_nonzero(coeff[1:]));blocks+=1
+                  # Exactly one disjoint dyadic interval matches each nonzero word.
+                  ctrl=list(range(k,w));negative=list(range(k+1,w))
+                  for i in negative:q.x(i)
+                  base.prefix_phase(q,float(coeff[0]),ctrl,mode)
+                  for pivot,items in base.parity_schedule(coeff):
+                      def layer(scale):
+                          cur=0
+                          for m,c in items:
+                              for i in base.bitlist(cur^m):q.cx(i,pivot)
+                              q.rz(-2*c*scale,pivot);cur=m
+                          for i in base.bitlist(cur):q.cx(i,pivot)
+                      u=QuantumCircuit(w);base.relative_permutation(u,ctrl,pivot,mode)
+                      layer(.5);q.compose(u,inplace=True);layer(-.5);q.compose(u.inverse(),inplace=True)
+                  for i in reversed(negative):q.x(i)
+              return q,pred,terms,blocks
+          def report(name,q,pred,terms,blocks):
+              start=time.monotonic()
+              error=float(np.max(np.abs(pred-goal)))
+              assert error<=tol+1e-10 and abs(pred[0])<1e-10
+              logical=base.verify(q,pred);assert logical<1e-7,(name,logical)
+              kw=dict(basis_gates=['cx','rz','sx','x'],approximation_degree=1.,seed_transpiler=2065)
+              if 'qubits_initially_zero' in inspect.signature(transpile).parameters:kw['qubits_initially_zero']=False
+              candidates=[]
+              for level in (3,1,0):
+                  native=transpile(q,optimization_level=level,**kw)
+                  e=base.verify(native,pred)
+                  if e<1e-7:
+                      candidates.append((native,e,level))
+                      if level==3:break
+              assert candidates,(name,'native phase check failed')
+              n,e,level=min(candidates,key=lambda t:(t[0].count_ops().get('cx',0)+t[0].count_ops().get('rz',0),t[0].depth()))
+              r=dict(method=name,width=w,alpha=alpha,tolerance=tol,cx=int(n.count_ops().get('cx',0)),rz=int(n.count_ops().get('rz',0)),depth=n.depth(),max_phase_error=error,logical_error=logical,native_error=e,phase_fidelity=float(abs(np.mean(np.exp(1j*(pred-goal))))**2),basis_checks=1<<w,ancillas=0,measurements=0,terms=terms,blocks=blocks,compile_seconds=time.monotonic()-start,simulator_only=True,optimization_level=level)
+              print(json.dumps(r),flush=True);return r
+          rows=[]
+          archive=json.load(open('results/isr/hybrid_echo_52048861293.json'))
+          previous=[r['best'] for job in archive['results'] for r in job['rows'] if r.get('audit')=='ISR_hybrid_selected' and r['width']==w and abs(r['alpha']-alpha)<1e-10 and r['tolerance']==tol]
+          configs={(0,'direct')}
+          for r in previous:
+              configs.add((int(math.log2(r['cutoff'])) if r['cutoff'] else 0,r['mode']))
+          if not previous:configs.add((6,'borrow'))
+          for k,mode in sorted(configs):
+              c,l,g,p=base.split_target(w,alpha,tol,k)
+              rows.append(report('hybrid_'+str(k)+'_'+mode,base.build(w,c,l,mode),p,int(np.count_nonzero(c[1:])),int(l is not None)))
+          for mode in ('direct','borrow'):
+              q,p,t,b=hierarchy(mode);rows.append(report('dyadic_'+mode,q,p,t,b))
+          b=min((r for r in rows if r['method'].startswith('hybrid')),key=lambda r:(r['cx']+r['rz'],r['depth']))
+          h=min((r for r in rows if r['method'].startswith('dyadic')),key=lambda r:(r['cx']+r['rz'],r['depth']))
+          print(json.dumps(dict(status='PASS',baseline=b,hierarchical=h,cx_change=h['cx']-b['cx'],total_gate_change=h['cx']+h['rz']-b['cx']-b['rz'],improved=h['cx']+h['rz']<b['cx']+b['rz'])),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isr-hierarchical-${{ matrix.width }}-${{ matrix.alpha }}-${{ matrix.tol }}
+          path: results.jsonl
