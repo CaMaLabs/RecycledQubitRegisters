@@ -1,0 +1,45 @@
+name: CCI nested annulus phase frontier
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['.github/workflows/cci_annulus_phase_search.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 6
+            N: 2491
+          - width: 8
+            N: 40301
+          - width: 8
+            N: 37769
+          - width: 8
+            N: 46127
+          - width: 9
+            N: 250997
+          - width: 10
+            N: 1022117
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" numpy
+      - name: Fixed phase nested carry search and exact circuit validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_annulus_phase_search.py
+          python -u hardware/qrr_cci_annulus_phase_search.py --width ${{ matrix.width }} --N ${{ matrix.N }} | tee annulus.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: annulus-${{ matrix.N }}
+          path: annulus.jsonl
