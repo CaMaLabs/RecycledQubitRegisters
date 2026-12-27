@@ -1,0 +1,123 @@
+name: CCI coherent stitch independent holdout
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/cci_coherent_stitch_holdout.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cci-coherent-holdout-52048626438
+  cancel-in-progress: false
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1"
+      - uses: actions/download-artifact@v4
+        with:
+          name: cci-gsc-coherent-stitch
+          run-id: 52048626438
+          github-token: ${{ github.token }}
+          path: original_artifact
+      - name: Verify archived training selection and submit only independent holdout
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_INSTANCE: ${{ secrets.IBM_QUANTUM_INSTANCE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' | tee holdout.jsonl
+          import os,sys,json,hashlib,math
+          from pathlib import Path
+          from collections import defaultdict
+          from qiskit import qpy
+          from qiskit_ibm_runtime import QiskitRuntimeService,SamplerV2
+          sys.path.insert(0,'hardware')
+          import qrr_cci_gsc_coherent_stitch as exp
+          from ibm_runtime_guard import assert_open_plan_submission
+          out=Path('holdout_receipt.json')
+          root=Path('results/real_qpu/cci_gsc_coherent_stitch')
+          original=json.loads((root/'receipt_52048626438_timeout.json').read_text())
+          recovered=json.loads((root/'recovered_training_52057049928.json').read_text())
+          assert original['training_job_id']==recovered['job_id']=='dco82qcs3rfc73bhidtg'
+          assert not original.get('holdout_job_id') and recovered['status']=='TRAINING_RECOVERED_NO_HOLDOUT'
+          assert os.environ.get('GITHUB_RUN_ATTEMPT','1')=='1','No repeat submissions'
+          pre={r['name']:r for r in original['preflight']}
+          training={r['name']:r for r in recovered['training']}
+          assert len(pre)==len(training)==13 and set(pre)==set(training)
+          groups=defaultdict(list)
+          for r in training.values():
+              assert r['shots']==original['train_shots']==256
+              groups[(r['N'],r['prior'],r['readout'])].append(r)
+          selected={};decisions=[]
+          saved={tuple(r['group']):r for r in recovered['selection']}
+          for key,rs in groups.items():
+              baseline=min(rs,key=lambda r:(r['native_twoq'],r['native_depth']))
+              cap=baseline['native_twoq']+max(3,math.ceil(.1*baseline['native_twoq']))
+              best=max((r for r in exp.metrics.pareto_front(rs) if r['native_twoq']<=cap),key=lambda r:(r['retention_lower_95'],-r['native_twoq']))
+              assert saved[key]['chosen']==best['name'] and saved[key]['gate_minimum']==baseline['name']
+              for row in (best,baseline):selected[row['name']]=pre[row['name']]
+              decisions.append(dict(group=key,chosen=best['name'],baseline=baseline['name'],gate_budget=cap))
+          assert len(saved)==len(groups)==9
+          d=dict(status='PREFLIGHT',source_run=52048626438,recovery_run=52057049928,training_job_id=recovered['job_id'],training_rerun=False,new_submissions=0,selected=decisions,shots=512,paid_runtime_authorized=False,no_postselection=True)
+          def save():
+              out.write_text(json.dumps(d,indent=2,default=str)+'\n')
+              print(json.dumps(d,default=str),flush=True)
+          save()
+          try:
+              cs=[];rows=[]
+              for name,row in selected.items():
+                  filename=name+'_native.qpy'
+                  matches=list(Path('original_artifact').rglob(filename))
+                  assert len(matches)==1,(filename,matches)
+                  p=matches[0];assert hashlib.sha256(p.read_bytes()).hexdigest()==original['circuit_sha256'][filename]
+                  with p.open('rb') as f:loaded=qpy.load(f)
+                  assert len(loaded)==1
+                  c=loaded[0];two,depth,used=exp.native_stats(c)
+                  assert two==row['native_twoq'] and depth==row['native_depth']
+                  assert two<=original['native_twoq_cap'] and depth<=original['native_depth_cap']
+                  cs.append(c);rows.append(row)
+              opts=dict(channel='ibm_quantum_platform',token=os.environ['IBM_QUANTUM_API_KEY'],plans_preference=['open'],region='us-east')
+              if os.getenv('IBM_QUANTUM_INSTANCE','').strip():opts['instance']=os.environ['IBM_QUANTUM_INSTANCE'].strip()
+              service=QiskitRuntimeService(**opts)
+              assert_open_plan_submission(service)
+              b=service.backend('ibm_fez')
+              assert b.configuration().simulator is False and b.status().operational
+              assert assert_open_plan_submission(service,b)['open_plan_verified']
+              prov=exp.snapshot(b,Path('holdout_calibration'),'holdout')
+              d['fresh_calibration']=prov;d['circuits']=[r['name'] for r in rows];save()
+              sampler=SamplerV2(mode=b,options={'max_execution_time':30,'dynamical_decoupling':{'enable':False},'twirling':{'enable_gates':False,'enable_measure':False}})
+              job=sampler.run([exp.attach(c.copy(),prov) for c in cs],shots=512)
+              d.update(status='HOLDOUT_SUBMITTED',holdout_job_id=job.job_id(),new_submissions=1);save()
+              result=job.result(timeout=1500)
+              assert len(result)==len(rows)
+              results=[]
+              for pub,row in zip(result,rows):
+                  counts=pub.data.meas.get_counts()
+                  assert sum(counts.values())==512
+                  a=exp.assess(counts,row,True)
+                  a['success_lower_95']=exp.metrics.wilson_lower(a['correct_pair_count'],512)
+                  a['classical_uniform_rank_baseline']=row['ideal_success']
+                  a['ideal_one_grover_round_same_rank_support']=math.sin(3*math.asin(math.sqrt(row['ideal_success'])))**2
+                  a['expected_native_twoq_per_success']=row['native_twoq']/a['unconditional_success'] if a['unconditional_success'] else None
+                  results.append(a)
+              d.update(status='MEASURED_REAL_QPU',results=results);save()
+          except Exception as e:
+              d.update(status='STOPPED_NO_RETRY',reason=type(e).__name__+': '+str(e)[:500]);save()
+              raise
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-independent-holdout
+          path: |
+            holdout_receipt.json
+            holdout.jsonl
+            holdout_calibration/
