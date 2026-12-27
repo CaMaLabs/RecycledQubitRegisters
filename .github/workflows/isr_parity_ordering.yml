@@ -1,0 +1,109 @@
+name: ISR matched parity network ordering audit
+on:
+  push:
+    branches: [experiment/isr-cci-prefix-recycle]
+    paths: ['.github/workflows/isr_parity_ordering.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [8, 10, 12, 14]
+        alpha: ['1', 'pi']
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" numpy
+      - name: Search outcome-independent parity traversal while holding the phase function fixed
+        env:
+          WIDTH: ${{ matrix.width }}
+          ALPHA: ${{ matrix.alpha }}
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' | tee result.jsonl
+          import os,sys,json,math,random,inspect
+          from collections import defaultdict
+          import numpy as np
+          from qiskit import transpile
+          sys.path.insert(0,'hardware')
+          import qrr_isr_hybrid_echo as base
+          w=int(os.environ['WIDTH']);alpha=1. if os.environ['ALPHA']=='1' else math.pi
+          old=base.parity_schedule
+          def pathcost(v):return sum((a^b).bit_count() for a,b in zip([0]+v,v+[0]))
+          def schedule(c):
+              n=(len(c)-1).bit_length()
+              terms=[m for m in range(1,len(c)) if abs(c[m])>1e-16]
+              if not terms:return
+              rng=random.Random(193+n)
+              frequency=[sum(bool(m&(1<<i)) for m in terms) for i in range(n)]
+              freq=sorted(range(n),key=lambda i:(-frequency[i],i))
+              orders=[list(range(n)),list(range(n))[::-1],freq,freq[::-1]]
+              for _ in range(12):
+                  o=list(range(n));rng.shuffle(o);orders.append(o)
+              baseline=list(old(c))
+              best=(sum(pathcost([m for m,_ in t]) for _,t in baseline),baseline)
+              for o in orders:
+                  group=defaultdict(list);pos={q:i for i,q in enumerate(o)}
+                  for m in terms:
+                      p=max(base.bitlist(m),key=lambda i:pos[i]);group[p].append(m^(1<<p))
+                  rows=[];cost=0
+                  for p,ms in sorted(group.items()):
+                      def reindex(m):return sum(((m>>q)&1)<<i for i,q in enumerate(o))
+                      a=sorted(ms,key=lambda m:base.gray_index(reindex(m)))
+                      b=sorted(ms,key=base.gray_index)
+                      routes=[a,b]
+                      if len(ms)<=128:
+                          todo=set(ms);now=0;greedy=[]
+                          while todo:
+                              z=min(todo,key=lambda z:((now^z).bit_count(),z));todo.remove(z);greedy.append(z);now=z
+                          routes.append(greedy)
+                      seq=min(routes,key=pathcost)
+                      # Bounded 2-opt on the closed parity walk: no phase changes.
+                      if len(seq)<=64:
+                          for _ in range(3):
+                              changed=False
+                              for i in range(len(seq)):
+                                  for j in range(i+1,len(seq)):
+                                      a=seq[i-1] if i else 0;b=seq[i];d=seq[j];z=seq[j+1] if j+1<len(seq) else 0
+                                      if (a^d).bit_count()+(b^z).bit_count()<(a^b).bit_count()+(d^z).bit_count():
+                                          seq[i:j+1]=reversed(seq[i:j+1]);changed=True
+                              if not changed:break
+                      cost+=pathcost(seq)
+                      rows.append((p,[(m,float(c[m|(1<<p)])) for m in seq]))
+                  if cost<best[0]:best=(cost,rows)
+              seen=[m|(1<<p) for p,items in best[1] for m,_ in items]
+              assert sorted(seen)==terms
+              yield from best[1]
+          archive=json.load(open('results/isr/hierarchical_parity_52059858178.json'))
+          tol=.02
+          src=next(x['baseline'] for x in archive['results'] if x['baseline']['width']==w and abs(x['baseline']['alpha']-alpha)<1e-10 and x['baseline']['tolerance']==tol)
+          _,k,mode=src['method'].split('_');k=int(k)
+          coeff,local,goal,pred=base.split_target(w,alpha,tol,k)
+          def run(label,fn):
+              base.parity_schedule=fn
+              q=base.build(w,coeff,local,mode)
+              le=base.verify(q,pred);assert le<1e-7
+              kw=dict(basis_gates=['cx','rz','sx','x'],approximation_degree=1.,seed_transpiler=2065)
+              if 'qubits_initially_zero' in inspect.signature(transpile).parameters:kw['qubits_initially_zero']=False
+              for level in (3,1,0):
+                  c=transpile(q,optimization_level=level,**kw)
+                  error=base.verify(c,pred)
+                  if error<1e-7:break
+              else:raise AssertionError('native phase mismatch')
+              return dict(method=label,width=w,alpha=alpha,tolerance=tol,cx=int(c.count_ops().get('cx',0)),rz=int(c.count_ops().get('rz',0)),depth=c.depth(),logical_cx=int(q.count_ops().get('cx',0)),basis_checks=1<<w,phase_error=float(max(abs(pred-goal))),phase_fidelity=float(abs(np.mean(np.exp(1j*(pred-goal))))**2),native_error=error,ancillas=0,postselection=False)
+          b=run('original',old);h=run('optimized_parity_walk',schedule)
+          assert b['phase_error']==h['phase_error'] and b['phase_fidelity']==h['phase_fidelity']
+          print(json.dumps(dict(status='PASS',simulator_only=True,baseline=b,candidate=h,cx_delta=h['cx']-b['cx'],depth_delta=h['depth']-b['depth'])),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isr-parity-${{ matrix.width }}-${{ matrix.alpha }}
+          path: result.jsonl
