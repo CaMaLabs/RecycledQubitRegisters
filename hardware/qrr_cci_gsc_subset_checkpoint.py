@@ -1,0 +1,434 @@
+"""CCI compact public-rank state conditioning and held-out retention selection.
+The only lookup expansion is the public rank/interval/wheel bijection (small
+bounded rank width); quotient bits are derived symbolically from carry nodes.
+No factor predicates or factor success enter training/selection.
+"""
+import math,os,json
+from pathlib import Path
+from datetime import datetime,timezone
+from collections import Counter,defaultdict
+from qiskit import QuantumCircuit,ClassicalRegister,qpy
+from qiskit.circuit.library import RCCXGate
+from qiskit.quantum_info import Statevector
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit_ibm_runtime import QiskitRuntimeService,SamplerV2
+from ibm_runtime_guard import assert_open_plan_submission
+from qrr_hardware_provenance import snapshot,attach,sha256
+from qrr_cci_topology_carry_reuse import decode,native_stats
+import qrr_cci_gsc_public_prior as pp
+import qrr_cci_gsc_carried_frame as frame
+import qrr_cci_gsc_terminal_boundary as terminal
+import qrr_cci_gsc_cabr_stitched as stitched
+import qrr_cci_conditioning_metrics as metrics
+rec=frame.rec;topo=frame.topo
+OUT=Path('results/real_qpu/cci_gsc_subset_checkpoint')
+TRAIN=256;HOLD=512;CAP=frame.CAP;TWO_CAP=frame.TWO_CAP;DEPTH_CAP=frame.DEPTH_CAP
+RANK_CAP=6
+# Public inputs fixed before any outcome is examined. Include broad-wheel
+# groups that previously failed native caps, a near-square and a wider case.
+SPECS=[(5293,7,'broad_wheel'),(8051,7,'broad_wheel'),(17947,8,'broad_wheel'),(101617,9,'balanced_wheel')]
+def save(d):
+    OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/'receipt.json').write_text(json.dumps(d,default=str,indent=2)+'\n')
+
+class RankInterval:
+    def __init__(self,count):
+        self.size=count;self.m=max(1,(count-1).bit_length())
+    def fixed(self):return (1,0) if self.size==1 else (0,0)
+    def prefix(self,bits,prefix):
+        r=self.m-bits;lo=prefix<<r;hi=((prefix+1)<<r)-1
+        return max(0,min(hi,self.size-1)-lo+1)
+
+def rank_prepare(count):
+    # Low bits are independent whenever the cardinality is even. Do not
+    # re-synthesize the same conditional H under every high-bit prefix.
+    r=max(1,(count-1).bit_length());c=QuantumCircuit(r)
+    if count==1:return c
+    trailing=(count&-count).bit_length()-1
+    if trailing:c.h(range(trailing))
+    high=count>>trailing
+    if high>1:
+        z=pp.prepare(RankInterval(high))
+        c.compose(z,qubits=range(trailing,r),inplace=True)
+    return c
+
+def public_select(p,k):
+    """kth allowed public integer by prefix counts. Extension to unused
+    rank words uses kth disallowed integer, making whole mapping injective.
+    """
+    allow=k<p.size
+    goal=k if allow else k-p.size
+    lo=0;hi=(1<<p.m)-1
+    while lo<hi:
+        mid=(lo+hi)//2;count=p.count(0,mid)
+        if not allow:count=mid+1-count
+        if count>goal:hi=mid
+        else:lo=mid+1
+    return lo
+
+def public_inverse(p,x,r):
+    a=p.count(0,x)
+    k=a-1 if p.supports(x) else p.size+x-a
+    return k if 0<=k<1<<r else 0
+
+def anf_public(values,r,outbits):
+    """Bounded Moebius expansion of PUBLIC rank map only, no factors tested."""
+    a=list(values);assert len(a)==1<<r
+    for i in range(r):
+        for x in range(1<<r):
+            if x>>i&1:a[x]^=a[x^(1<<i)]
+    return [frozenset(k for k,v in enumerate(a) if v>>j&1) for j in range(outbits)]
+
+def quotient_in_rank(N,w,pmaps):
+    # Symbolic substitution in the existing reversible carry DAG. No
+    # quotient truth-table enumeration and no search for correct factors.
+    g,q,_=stitched.quotient_graph(N,w,2)
+    v={0:frozenset(),1:frozenset((0,)),**{i+2:x for i,x in enumerate(pmaps)}}
+    for k in g.reachable(q):
+        op,args=g.nodes[k];s=set()
+        if op=='xor':
+            for a in args:s.symmetric_difference_update(v[a])
+        else:
+            for a in v[args[0]]:
+                for b in v[args[1]]:s.symmetric_difference_update((a|b,))
+        v[k]=frozenset(s)
+    return list(v[x] for x in q[1:])
+
+def support_simplify(polys,r,count,strip):
+    # An indicator of any excluded rank word is identically zero on the
+    # prepared support. Add these polynomials only by gate-cost proxy.
+    # Never use product equality or factor labels. Invalid-rank shots are
+    # still counted and decoded by a defined reversible circuit.
+    missing=list(range(count,1<<r))
+    if not missing or len(missing)>4:return polys
+    deltas=[]
+    for x in missing:
+        a={0}
+        for j in range(r):
+            if x>>j&1:a={k|(1<<j) for k in a}
+            else:a=a^{k|(1<<j) for k in a}
+        deltas.append(frozenset(a))
+    shifts=[frozenset()]
+    for a in deltas:shifts += [b^a for b in shifts]
+    def proxy(a):return (sum(rec.gate_proxy(k.bit_count(),False) for k in a if not strip or k.bit_count()>1),len(a),tuple(sorted(a)))
+    return [min((a^b for b in shifts),key=proxy) for a in polys]
+
+def synth(polys,controls,data,relative=True):
+    items=[(a,j) for j,d in enumerate(polys) for a in sorted(d)]
+    _,left,groups=rec.factor_items(items,controls,False,True)
+    c=rec.synth_items(controls,data,0,left,groups,False)
+    return terminal.terminal_lower(c) if relative else c
+
+def checkpoint_plan(polys,r,cap):
+    """Choose shared nonlinear subset checkpoints by native CX proxy.
+    The rank-to-quotient function is unchanged. All cached conjunctions are
+    coherently uncomputed, with scratch recycled across sibling blocks.
+    """
+    outputs=defaultdict(list)
+    for j,a in enumerate(polys):
+        for k in a:outputs[k].append(j)
+    masks=sorted(outputs)
+    def parent(k,cached):
+        return max((x for x in cached if x!=k and x&k==x),key=lambda x:(x.bit_count(),-x),default=0)
+    def cost(cached):
+        total=0
+        for k in cached:
+            p=parent(k,cached)
+            total+=6*(k.bit_count()-p.bit_count()-(p==0))
+        for k in masks:
+            p=k if k in cached else parent(k,cached)
+            n=(k^p).bit_count()+bool(p)
+            total+=len(outputs[k])*(0 if n==0 else 1 if n==1 else 3*(2*n-3))
+        return total
+    cached=set()
+    candidates=[k for k in range(1,1<<r) if k.bit_count()>=2 and any(m&k==k for m in masks)]
+    while len(cached)<cap:
+        choices=[(cost(cached|{k}),k) for k in candidates if k not in cached]
+        if not choices:break
+        v,k=min(choices)
+        if v>=cost(cached):break
+        cached.add(k)
+    return outputs,cached,parent,cost(cached)
+
+def checkpoint_synth(polys,r,data,cap):
+    outputs,cached,parent,score=checkpoint_plan(polys,r,cap)
+    children=defaultdict(list);terms=defaultdict(list)
+    for k in sorted(cached):children[parent(k,cached)].append(k)
+    for k in sorted(outputs):terms[k if k in cached else parent(k,cached)].append(k)
+    # At most r-1 conjunction scratch qubits are live at any point.
+    def live(k,depth):
+        local=max([depth]+[depth+max(0,(m^k).bit_count()+bool(k)-2) for m in terms[k]])
+        for child in children[k]:
+            nxt=depth+(child^k).bit_count()+bool(k)-1
+            local=max(local,live(child,nxt))
+        return local
+    c=QuantumCircuit(data+live(0,0))
+    def wires(mask):return [i for i in range(r) if mask>>i&1]
+    def chain(ctrl,offset,target=None):
+        if not ctrl:
+            c.x(target);return [],target
+        if len(ctrl)==1:
+            if target is not None:c.cx(ctrl[0],target)
+            return [],ctrl[0]
+        made=[];a=ctrl[0]
+        for i,b in enumerate(ctrl[1:]):
+            t=target if target is not None and i==len(ctrl)-2 else data+offset+i
+            c.append(RCCXGate(),[a,b,t])
+            if t!=target:made.append([a,b,t])
+            a=t
+        return made,a
+    def undo(made):
+        for triple in reversed(made):c.append(RCCXGate().inverse(),triple)
+    def visit(k,wire,depth):
+        for m in terms[k]:
+            ctrl=([wire] if k else [])+wires(m^k)
+            for j in outputs[m]:
+                made,_=chain(ctrl,depth,r+j);undo(made)
+        for child in children[k]:
+            ctrl=([wire] if k else [])+wires(child^k)
+            made,t=chain(ctrl,depth)
+            visit(child,t,depth+len(made));undo(made)
+    visit(0,None,0)
+    return c,dict(checkpoint_masks=sorted(cached),checkpoint_cx_proxy=score,checkpoint_cap=cap)
+
+def make_rank(N,w,kind,method):
+    p=pp.PublicPrior(N,w,kind)
+    if not p.size:return None
+    m=w-2;n=2*w-3;ri=RankInterval(p.size);r=ri.m
+    if r>RANK_CAP or (method=='rank_clean' and m>RANK_CAP):return None
+    dc=method.endswith('_dc')
+    checkpoint=('_cp' in method)
+    search='_cp5x' in method
+    if dc and not 0<(1<<r)-p.size<=4:return None
+    amap=[public_select(p,k) for k in range(1<<r)]
+    assert len(set(amap))==len(amap)
+    assert all(public_inverse(p,x,r)==k for k,x in enumerate(amap))
+    pmaps=anf_public(amap,r,m)
+    qs=quotient_in_rank(N,w,pmaps);polys=pmaps+qs
+    # Controls are rank bits; canonical outputs are independent p/q wires.
+    # Encoded mode removes public affine output terms while retaining every
+    # measured rank word for a lossless affine decode of the joint word.
+    const=[0]*n;linear=[0]*n;ops=[]
+    encoded=method.startswith('rank_encoded')
+    if dc:polys=support_simplify(polys,r,p.size,encoded)
+    rank_ops=[];flip=0;score=None
+    if search:
+        opts=[]
+        for a,b in [(-1,-1)]+[(a,b) for a in range(r) for b in range(r) if a!=b]:
+            rows=[1<<i for i in range(r)]
+            if a>=0:rows[b]^=rows[a]
+            for f in (0,(1<<r)-1,*[1<<i for i in range(r)]):
+                v=frame.substitute_anf(polys,rows,f)
+                ds0,o=frame.output_reduce(v,True,'reduce')
+                z=[frozenset(k for k in d if k.bit_count()>1) for d in ds0]
+                _,_,_,cost=checkpoint_plan(z,r,5)
+                opts.append((cost+2*(a>=0),a,b,f,ds0,o,rows))
+        score,a,b,flip,ds,ops,rows=min(opts,key=lambda x:x[:4])
+        if a>=0:rank_ops=[(a,b)]
+        const=[int(0 in d)^(frame.parity(sum(k for k in d if k.bit_count()==1)&flip)) for d in ds]
+        linear=[0]*n
+        for j,d in enumerate(ds):
+            for k in d:
+                if k.bit_count()==1:linear[j]^=rows[k.bit_length()-1]
+        polys=[frozenset(k for k in d if k.bit_count()>1) for d in ds]
+    elif encoded:
+        ds,ops=frame.output_reduce(polys,True,'reduce')
+        const=[int(0 in a) for a in ds];linear=[sum(k for k in a if k.bit_count()==1) for a in ds]
+        polys=[frozenset(k for k in a if k.bit_count()>1) for a in ds]
+    extra={}
+    if checkpoint:
+        cap=int(method.split('_cp')[1][0]);mat,extra=checkpoint_synth(polys,r,r+n,cap)
+        if search:
+            u=QuantumCircuit(mat.num_qubits)
+            for a,b in rank_ops:u.cx(a,b)
+            for i in range(r):
+                if flip>>i&1:u.x(i)
+            u.compose(mat,inplace=True)
+            for i in range(r):
+                if flip>>i&1:u.x(i)
+            for a,b in reversed(rank_ops):u.cx(a,b)
+            mat=u;extra.update(rank_frame_ops=rank_ops,rank_frame_flip=flip,rank_frame_proxy=score)
+    else:mat=synth(polys,r,r+n)
+    if method=='rank_clean':
+        inv=anf_public([public_inverse(p,x,r) for x in range(1<<m)],m,r)
+        erase=synth(inv,m,m+r)
+        aux=max(mat.num_qubits-(r+n),erase.num_qubits-(m+r))
+        u=QuantumCircuit(r+n+aux);u.compose(mat,qubits=range(mat.num_qubits),inplace=True)
+        mapping=list(range(r,r+m))+list(range(r))+list(range(r+n,r+n+erase.num_qubits-m-r))
+        u.compose(erase,qubits=mapping,inplace=True);mat=u
+    prep=rank_prepare(p.size);c=QuantumCircuit(mat.num_qubits)
+    c.compose(prep,qubits=range(r),inplace=True);c.compose(mat,inplace=True)
+    md=dict(rank_bits=r,rank_clean=method=='rank_clean',rank_affine=encoded,support_only_simplification=dc,
+        affine_constant=const,affine_linear=linear,output_rowops=[list(x) for x in ops],**extra)
+    return c,md,p,prep,mat,amap
+
+def rank_decode(raw,md):
+    r=md['rank_bits'];k=raw&((1<<r)-1);z=raw>>r
+    for j,(a,b) in enumerate(zip(md['affine_linear'],md['affine_constant'])):
+        z^=(frame.parity(a&k)^b)<<j
+    for a,b in reversed(md['output_rowops']):z^=((z>>a)&1)<<b
+    return z,k
+
+def rank_encode(z,k,md):
+    for a,b in md['output_rowops']:z^=((z>>a)&1)<<b
+    for j,(a,b) in enumerate(zip(md['affine_linear'],md['affine_constant'])):
+        z^=(frame.parity(a&k)^b)<<j
+    return k|(z<<md['rank_bits'])
+
+def check_rank(obj,method):
+    c,md,p,prep,mat,amap=obj;r=md['rank_bits'];m=p.m;n=2*p.w-3
+    sv=Statevector.from_instruction(prep).data
+    hits=0
+    for k,x in enumerate(amap):
+        assert abs(abs(sv[k])**2-(1/p.size if k<p.size else 0))<1e-8
+        v=frame.sparse(mat,k);assert len(v)==1
+        raw,z=next(iter(v.items()));assert raw<1<<(r+n) and abs(abs(z)-1)<1e-8
+        word,index=rank_decode(raw,md);a=p.p0+2*x;q=p.N*pow(a,-1,1<<p.w)%(1<<p.w)
+        if not md['support_only_simplification'] or k<p.size:
+            assert word==x|((q>>1)<<m),(p.N,k,method,word)
+        assert index==(0 if md['rank_clean'] else k)
+        if k<p.size and a*q==p.N:hits+=1
+    # Encoder/decoder preserve arbitrary joint raw words, not just ideal states.
+    # Exhaustive at small sizes; basis plus seeded samples on larger registers.
+    total=r+n
+    import random
+    xs=range(1<<total) if total<=15 else [0,(1<<total)-1]+[1<<i for i in range(total)]+[random.Random(917+i).randrange(1<<total) for i in range(256)]
+    checks=0
+    for raw in xs:
+        z,k=rank_decode(raw,md)
+        assert rank_encode(z,k,md)==raw
+        checks+=1
+    return dict(N=p.N,width=p.w,modulus_width=2*p.w,method=method,
+                readout='encoded' if method.startswith('rank_encoded') else 'canonical',**p.info(),decoder=md,
+                ideal_success=hits/p.size,ideal_constraints_verified=True,rank_basis_checks=len(amap),joint_bijection_checks=checks,
+                logical_ops=dict(c.count_ops()),prep_ops=dict(prep.count_ops()),logical_depth=c.depth(),
+                measured_qubits=r+n,data_qubits=n,workspace_qubits=c.num_qubits-r-n,
+                rank_bits=r,rank_retained=not md['rank_clean'],no_amplification=True)
+
+def decode_counts(raw,s):
+    result=Counter()
+    if s['method']=='prefix':
+        for bit,v in raw.items():result[format(frame.decode_word(int(bit,2),s['width'],s['decoder']),f"0{s['data_qubits']}b")]+=v
+    else:
+        for bit,v in raw.items():
+            z,k=rank_decode(int(bit,2),s['decoder'])
+            result[format(z,f"0{s['data_qubits']}b")]+=v
+    assert sum(result.values())==sum(raw.values())
+    return dict(result)
+def assess(raw,s,heldout=False):
+    decoded=decode_counts(raw,s)
+    ret=metrics.retention(decoded,s['width'],s['N'],s['p_min'],s['p_max'],s['excluded_small_primes'])
+    result=dict(s,**ret,raw_counts=raw,decoded_counts=decoded)
+    if heldout:
+        hits=Counter()
+        for bit,v in decoded.items():
+            a,b=decode(int(bit,2),s['width'])
+            if a*b==s['N']:hits[f'{a}x{b}']+=v
+        n=sum(hits.values());result.update(correct_pair_count=n,correct_factor_pair_counts=dict(hits),unconditional_success=n/ret['shots'])
+    return result
+
+def main():
+    d=dict(experiment='CCI_GSC_subset_checkpoint',research_lead='Chase Lunsford / CaMaLabs',
+           utc=datetime.now(timezone.utc).isoformat(),git_sha=os.getenv('GITHUB_SHA'),workflow_run=os.getenv('GITHUB_RUN_ID'),
+           status='PREFLIGHT_PENDING',paid_runtime_authorized=False,simulator_fallback=False,no_postselection=True,
+           train_shots=TRAIN,holdout_shots=HOLD,max_jobs=2,max_execution_time_seconds_per_job=CAP,
+           native_twoq_cap=TWO_CAP,native_depth_cap=DEPTH_CAP,
+           selection_rule='Same target/prior/readout only. Pareto frontier of native two-qubit gates and Wilson lower bound on public joint retention; allow at most 10% or three gates over minimum. Full factor success unavailable until held-out job.')
+    save(d)
+    if os.getenv('GITHUB_RUN_ATTEMPT','1')!='1':return 1
+    try:
+        rows=[];excluded=[]
+        for N,w,kind in SPECS:
+            if False: # rank-specific matched comparison
+                for readout in ('encoded','canonical'):
+                    obj=pp.compile_case(N,w,kind,readout)
+                    if obj:
+                        c,md,p,prep=obj;s=pp.validate_case(c,md,p,prep,readout)
+                        s.update(method='prefix',measured_qubits=s['data_qubits'],ideal_constraints_verified=True)
+                        rows.append((c,s))
+            for method in ('rank_encoded','rank_direct','rank_encoded_dc','rank_direct_dc','rank_encoded_cp2','rank_encoded_cp5','rank_encoded_cp5_dc','rank_encoded_cp5x_dc','rank_direct_cp5'):
+                obj=make_rank(N,w,kind,method)
+                if obj:rows.append((obj[0],check_rank(obj,method)))
+                else:excluded.append(dict(N=N,width=w,prior=kind,method=method,reason='Public rank width cap or empty domain'))
+        d['ideal']=[s for _,s in rows];d['excluded']=excluded;save(d)
+        print(json.dumps(dict(validation='PASS',rows=[(s['N'],s['prior'],s['method'],s['readout'],s['ideal_success']) for _,s in rows])),flush=True)
+        token=os.getenv('IBM_QUANTUM_API_KEY','').strip()
+        if not token:raise RuntimeError('Missing IBM credential')
+        opts=dict(channel='ibm_quantum_platform',token=token,plans_preference=['open'],region='us-east')
+        if os.getenv('IBM_QUANTUM_INSTANCE','').strip():opts['instance']=os.getenv('IBM_QUANTUM_INSTANCE').strip()
+        service=QiskitRuntimeService(**opts);assert_open_plan_submission(service)
+        b=service.backend('ibm_fez')
+        if b.configuration().simulator is not False or not b.status().operational:raise RuntimeError('Fez unavailable')
+        assert_open_plan_submission(service,b);prov=snapshot(b,OUT,'training');d['calibration_training']=prov
+        g,quality,errors=topo.backend_graph(b);pre=[];cs=[];audit=[];skipped=[]
+        for c,s in rows:
+            n=s['measured_qubits'];name=f"N{s['N']}_{s['prior']}_{s['method']}_{s['readout']}"
+            z=c.copy();cr=ClassicalRegister(n,'meas');z.add_register(cr);z.measure(range(n),cr)
+            layouts=[None]+topo.layouts(b,z,c.num_qubits,g,quality,errors)[:2];items=[]
+            for layout in layouts:
+                for seed in (89,117,2075):
+                    try:
+                        pm=generate_preset_pass_manager(backend=b,optimization_level=3,seed_transpiler=seed,
+                            initial_layout=list(layout) if layout is not None else None,routing_method='sabre')
+                        isa=attach(pm.run(z),prov);two,depth,used=native_stats(isa);r,u=pp.risk(isa,b)
+                        try:dur=float(isa.estimate_duration(b.target,unit='s'))
+                        except Exception:dur=None
+                        row=dict(s,name=name,seed=seed,layout=list(layout) if layout is not None else None,native_twoq=two,
+                                 native_depth=depth,physical_qubits=used,calibration_gate_risk=r,unknown_gate_errors=u,
+                                 estimated_duration_seconds=dur,resource_feasible=two<=TWO_CAP and depth<=DEPTH_CAP)
+                        audit.append({k:v for k,v in row.items() if k!='decoder'});items.append((row,isa))
+                    except Exception as e:audit.append(dict(name=name,seed=seed,reason=str(e)[:150]))
+            if not items:continue
+            row,isa=min(items,key=lambda a:(not a[0]['resource_feasible'],a[0]['native_twoq'],a[0]['calibration_gate_risk'],a[0]['native_depth']))
+            for label,qc in [('logical',z),('native',isa)]:
+                with (OUT/f'{name}_{label}.qpy').open('wb') as f:qpy.dump(qc,f)
+            if row['resource_feasible']:
+                pre.append(row);cs.append(isa)
+                # Also test a distinct calibrated placement within the same
+                # bounded gate budget on priority groups. This makes retention
+                # selection apply to layout optimization, not just synthesis.
+                if s['N'] in (5293,17947) and s['prior']=='balanced_wheel' and s['method'] in ('prefix','rank_encoded','rank_direct_dc'):
+                    limit=row['native_twoq']+max(3,math.ceil(.1*row['native_twoq']))
+                    alternatives=[(a,qc) for a,qc in items if a['resource_feasible'] and a['native_twoq']<=limit
+                        and a['physical_qubits']!=row['physical_qubits']]
+                    if alternatives:
+                        a,qc=min(alternatives,key=lambda z:(z[0]['calibration_gate_risk'],z[0]['native_twoq'],z[0]['native_depth']))
+                        a=dict(a,name=name+'_risk');pre.append(a);cs.append(qc)
+                        for label,circ in [('logical',z),('native',qc)]:
+                            with (OUT/f"{a['name']}_{label}.qpy").open('wb') as f:qpy.dump(circ,f)
+            else:skipped.append(row)
+        d.update(preflight=pre,preflight_audit=audit,skipped=skipped,circuit_sha256={p.name:sha256(p) for p in OUT.glob('*.qpy')});save(d)
+        if not cs:
+            d['status']='PREFLIGHT_ONLY';save(d);print(json.dumps(d,default=str),flush=True);return 0
+        sampler=SamplerV2(mode=b,options={'max_execution_time':CAP,'dynamical_decoupling':{'enable':False},'twirling':{'enable_gates':False,'enable_measure':False}})
+        assert assert_open_plan_submission(service,b)['open_plan_verified']
+        d['status']='TRAINING_SUBMISSION';save(d)
+        job=sampler.run(cs,shots=TRAIN);d['training_job_id']=job.job_id();save(d);print(json.dumps(dict(training_job_id=d['training_job_id'])),flush=True)
+        result=job.result(timeout=600);assert len(result)==len(cs)
+        training=[assess(pub.data.meas.get_counts(),s,False) for pub,s in zip(result,pre)]
+        d['training']=training;save(d)
+        groups=defaultdict(list)
+        for i,s in enumerate(training):groups[(s['N'],s['prior'],s['readout'])].append(i)
+        selected=[];decisions=[]
+        for key,idx in groups.items():
+            baseline=min(idx,key=lambda i:(training[i]['native_twoq'],training[i]['native_depth']))
+            gmin=training[baseline]['native_twoq'];limit=gmin+max(3,math.ceil(.1*gmin))
+            frontier=metrics.pareto_front([training[i] for i in idx])
+            best=max((r for r in frontier if r['native_twoq']<=limit),key=lambda r:(r['retention_lower_95'],-r['native_twoq']))
+            winner=next(i for i in idx if training[i]['name']==best['name'])
+            selected.extend([winner,baseline]);decisions.append(dict(group=list(key),gate_minimum=training[baseline]['name'],
+                chosen=best['name'],gate_budget=limit,training_retention_lower_95=best['retention_lower_95'],
+                frontier=[r['name'] for r in frontier]))
+        selected=list(dict.fromkeys(selected));d['selection']=decisions;d['status']='HOLDOUT_PENDING';save(d)
+        holdprov=snapshot(b,OUT,'holdout');d['calibration_holdout']=holdprov
+        assert assert_open_plan_submission(service,b)['open_plan_verified']
+        job=sampler.run([attach(cs[i].copy(),holdprov) for i in selected],shots=HOLD)
+        d['holdout_job_id']=job.job_id();save(d);print(json.dumps(dict(holdout_job_id=d['holdout_job_id'])),flush=True)
+        result=job.result(timeout=600);assert len(result)==len(selected)
+        d['results']=[assess(pub.data.meas.get_counts(),pre[i],True) for pub,i in zip(result,selected)]
+        d['status']='MEASURED_REAL_QPU';save(d);print(json.dumps(d,default=str),flush=True);return 0
+    except Exception as e:
+        import traceback
+        traceback.print_exc();d.update(status='STOPPED_NO_RETRY',reason=type(e).__name__+': '+str(e)[:400]);save(d)
+        print(json.dumps(d,default=str),flush=True);return 1
+if __name__=='__main__':raise SystemExit(main())
