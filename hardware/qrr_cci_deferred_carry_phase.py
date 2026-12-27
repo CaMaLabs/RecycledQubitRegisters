@@ -32,7 +32,7 @@ def direct(w,N,theta,regs):
     for i in range(w):
         for j in range(w):
             ang=math.remainder(theta*(1<<(i+j)),TAU)
-            if abs(ang)>1e-12:z.cp(ang,p[i],q[j])
+            if ang!=0.:z.cp(ang,p[i],q[j])
     z.global_phase=-math.remainder(theta*N,TAU)
     return z
 
