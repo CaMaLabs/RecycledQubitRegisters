@@ -87,6 +87,38 @@ def audit(w,N):
     @functools.lru_cache(None)
     def mixer(i,angle):
         P=prep(i);z=P.inverse();z.compose(phase(zero,angle),inplace=True);z.compose(P,inplace=True);return z
+    @functools.lru_cache(None)
+    def restricted_polys(prev,end):
+        # The previous exact prefix is an invariant. Outside that support
+        # the next Boolean phase function is unconstrained ("don't care").
+        # Select inexpensive ANF representations by GF(2) elimination on
+        # symbolic carry constraints restricted to the feasible subspace.
+        support=[x for x in range(M) if B[prev].evaluate(x)]
+        goal=sum(int(B[end].evaluate(x))<<j for j,x in enumerate(support))
+        cols={m:sum(int((x&m)==m)<<j for j,x in enumerate(support)) for m in range(M)}
+        variants={prefix[end],suffix(acc,w,N,prev,end)}
+        for order in (sorted(cols,key=lambda m:(m.bit_count(),m)),
+                      sorted(cols,key=lambda m:(m.bit_count(),-m)),
+                      sorted(cols,key=lambda m:(m.bit_count(),-cols[m].bit_count(),m))):
+            basis={}
+            for m in order:
+                v=cols[m]; coeff=1<<m
+                while v and (v.bit_length()-1) in basis:
+                    a,b=basis[v.bit_length()-1];v^=a;coeff^=b
+                if v:basis[v.bit_length()-1]=(v,coeff)
+            v=goal; coeff=0
+            while v:
+                a,b=basis[v.bit_length()-1];v^=a;coeff^=b
+            poly=frozenset(m for m in range(M) if (coeff>>m)&1)
+            variants.add(poly)
+        for poly in variants:
+            assert all((sum((x&m)==m for m in poly)%2)==int(B[end].evaluate(x)) for x in support)
+        return tuple(sorted(variants,key=lambda p:(len(p),tuple(sorted(p)))))
+    @functools.lru_cache(None)
+    def restricted_phase(prev,end,gamma):
+        # Include full oracle and suffix oracle as candidates; this
+        # automatically falls back if conditional synthesis costs more.
+        return choose(w,[(str(sorted(p)),phase(p,gamma)) for p in restricted_polys(prev,end)])
     def stage(prev,end,mode,angles):
         q=QuantumCircuit(2*w+2);f=suffix(acc,w,N,prev,end);guard=mode=="guarded_retained" and prev>0
         flag=compute(w,prefix[prev],2*w) if guard else None
@@ -98,6 +130,7 @@ def audit(w,N):
                 # temporarily change the direct factor coordinates.
                 temp=compute(w,f,2*w+1)
                 q.compose(temp,inplace=True);q.cp(gamma,2*w,2*w+1);q.compose(temp.inverse(),inplace=True)
+            elif mode=="conditional_sparse":q.compose(restricted_phase(prev,end,gamma),inplace=True)
             else:q.compose(phase(prefix[end] if mode=="full_recheck" else f,gamma),inplace=True)
             q.compose(mixer(prev,phi),inplace=True)
         if flag is not None:q.compose(flag.inverse(),inplace=True)
@@ -120,7 +153,7 @@ def audit(w,N):
         return q,dict(stages=steps,success=float(hit),oracle_uses=queries,peak=peak)
     # Control: exact-phase ordinary Grover uses identical full oracle,
     # final readout, native basis and compiler, and the same analytic phases.
-    G,gm=run((w,),"full_recheck");gc=e.count(G,level=3);gr=e.count(G,topology=True,level=3)
+    G,gm=run((w,),"conditional_sparse");gc=e.count(G,level=3);gr=e.count(G,topology=True,level=3)
     emit(kind="control",N=N,width=w,exact_grover=gc,exact_grover_linear=gr,**gm,counts=cnt,classical_synthesis_seconds=classical)
     seqs={tuple(sorted(set([w//2,w]))),tuple(sorted(set([w//3,2*w//3,w]))),tuple(sorted(set([max(1,w//2-1),w//2,w])))}
     # Select one non-saturated prefix by analytic estimated query savings,
@@ -133,7 +166,7 @@ def audit(w,N):
     for s in sorted(seqs):
         if any(i<=0 for i in s):continue
         ar=[]
-        for mode in ("full_recheck","logical_suffix_reuse","guarded_retained"):
+        for mode in ("full_recheck","logical_suffix_reuse","guarded_retained","conditional_sparse"):
             q,meta=run(s,mode);cost=e.count(q,level=3);route=e.count(q,topology=True,level=3)
             ar.append(dict(mode=mode,compiled=cost,linear=route,**meta))
         row=dict(kind="nested_reinforcement",N=N,width=w,schedule=s,counts=cnt,arms=ar,exact_grover=gc,exact_grover_linear=gr,simulator_only=True)
@@ -142,11 +175,14 @@ def audit(w,N):
     # a stage by starting from uniform all-p. This is a logical stress
     # test, not a hardware-noise model. Cached coherent guard must still
     # match the full predicate, while unguarded suffix may not.
-    prev=w//2;angles=[(math.pi,math.pi),(math.pi,math.pi)]
+    prev=w//2;angles=[(math.pi,math.pi)]
     q0=prep(0)
-    a=q0.compose(stage(prev,w,"full_recheck",angles));b=q0.compose(stage(prev,w,"guarded_retained",angles));z=q0.compose(stage(prev,w,"logical_suffix_reuse",angles))
+    # Pick a genuinely distinguishing prefix pair when available.
+    pairs=[(i,j) for i in range(1,w) for j in range(i+1,w+1) if any(c.Diagram(suffix(acc,w,N,i,j),w-2).evaluate(x) and not B[i].evaluate(x) for x in range(M))]
+    prev,end=pairs[0] if pairs else (prev,w)
+    a=q0.compose(stage(prev,end,"full_recheck",angles));b=q0.compose(stage(prev,end,"guarded_retained",angles));z=q0.compose(stage(prev,end,"logical_suffix_reuse",angles))
     err=verify_same(a,b);bad=verify_same(a,z);assert err<1e-8,(N,err)
-    emit(kind="guard_stress",N=N,width=w,previous_prefix=prev,guarded_full_equivalence=err,unguarded_full_difference=bad,interpretation="coherent guard handles pre-existing out-of-prefix amplitude, not future hardware errors")
+    emit(kind="guard_stress",N=N,width=w,previous_prefix=prev,end_prefix=end,guarded_full_equivalence=err,unguarded_full_difference=bad,interpretation="coherent guard handles pre-existing out-of-prefix amplitude, not future hardware errors")
     emit(kind="summary",N=N,width=w,rows=len(rows),wall_seconds=time.monotonic()-start,simulator_only=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--width",type=int,required=True);p.add_argument("--N",type=int,required=True);a=p.parse_args();audit(a.width,a.N)
