@@ -1,8 +1,8 @@
-name: ISR CCI bounded recycle
+name: ISR CCI bounded recycle strict
 on:
   push:
     branches: [experiment/isr-cci-prefix-recycle]
-    paths: ['.github/workflows/isr_cci_bounded_recycle.yml']
+    paths: ['.github/workflows/isr_cci_bounded_recycle.yml', 'hardware/qrr_isr_bounded_recycle.py']
   workflow_dispatch:
 jobs:
   audit:
