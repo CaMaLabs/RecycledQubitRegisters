@@ -1,0 +1,1346 @@
+{
+  "run": 52071235214,
+  "simulation_only": true,
+  "jobs": [
+    {
+      "id": 161006319950,
+      "name": "arithmetic (8, 40301)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 8,
+          "N": 40301,
+          "prefix": 1,
+          "verified_basis_inputs": 128,
+          "resources": {
+            "qubits": 35,
+            "depth": 382,
+            "x": 10,
+            "cx": 310,
+            "ccx": 280,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1990
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.11528866400000481
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 8,
+          "N": 40301,
+          "prefix": 2,
+          "verified_basis_inputs": 128,
+          "resources": {
+            "qubits": 37,
+            "depth": 455,
+            "x": 12,
+            "cx": 366,
+            "ccx": 334,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 2370
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.12397407699999974
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 8,
+          "N": 40301,
+          "prefix": 4,
+          "verified_basis_inputs": 128,
+          "resources": {
+            "qubits": 41,
+            "depth": 599,
+            "x": 12,
+            "cx": 478,
+            "ccx": 430,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 3058
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.17210918300000344
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 8,
+          "N": 40301,
+          "prefix": 5,
+          "verified_basis_inputs": 128,
+          "resources": {
+            "qubits": 43,
+            "depth": 671,
+            "x": 12,
+            "cx": 534,
+            "ccx": 472,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 3366
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.17240795799999376
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 8,
+          "N": 40301,
+          "prefix": 8,
+          "verified_basis_inputs": 128,
+          "resources": {
+            "qubits": 49,
+            "depth": 887,
+            "x": 16,
+            "cx": 702,
+            "ccx": 574,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 4146
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.24061814200000242
+        },
+        {
+          "kind": "arith_readout",
+          "width": 8,
+          "N": 40301,
+          "verified_basis_inputs": 128,
+          "resources": {
+            "qubits": 33,
+            "depth": 311,
+            "x": 5,
+            "cx": 247,
+            "ccx": 224,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1591
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "toy_search_comparison",
+          "width": 8,
+          "N": 40301,
+          "counts": {
+            "0": 64,
+            "1": 28,
+            "2": 14,
+            "3": 8,
+            "4": 6,
+            "5": 6,
+            "6": 3,
+            "7": 3,
+            "8": 2
+          },
+          "ordinary_grover_rounds": 4,
+          "ordinary_cx_proxy": 18415,
+          "recursive": [
+            {
+              "schedule": [
+                8
+              ],
+              "rounds": 4,
+              "recursive_cx_proxy": 18415
+            },
+            {
+              "schedule": [
+                4,
+                8
+              ],
+              "rounds": 4,
+              "recursive_cx_proxy": 33859
+            },
+            {
+              "schedule": [
+                2,
+                5,
+                8
+              ],
+              "rounds": 4,
+              "recursive_cx_proxy": 59815
+            }
+          ],
+          "calibration_uses_domain_counts": true,
+          "not_full_resource_model": true
+        },
+        {
+          "kind": "summary",
+          "width": 8,
+          "N": 40301,
+          "elapsed": 0.8894100019999911,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320089,
+      "name": "arithmetic (16, 4294967291)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 16,
+          "N": 4294967291,
+          "prefix": 1,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 67,
+            "depth": 1416,
+            "x": 30,
+            "cx": 1142,
+            "ccx": 1080,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 7622
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.32126266199999876
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 16,
+          "N": 4294967291,
+          "prefix": 5,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 75,
+            "depth": 2025,
+            "x": 30,
+            "cx": 1622,
+            "ccx": 1528,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 10790
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.43205519900000056
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 16,
+          "N": 4294967291,
+          "prefix": 8,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 81,
+            "depth": 2481,
+            "x": 30,
+            "cx": 1982,
+            "ccx": 1822,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 12914
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.5908258820000007
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 16,
+          "N": 4294967291,
+          "prefix": 10,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 85,
+            "depth": 2785,
+            "x": 30,
+            "cx": 2222,
+            "ccx": 1998,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 14210
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.771929955000001
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 16,
+          "N": 4294967291,
+          "prefix": 16,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 97,
+            "depth": 3697,
+            "x": 30,
+            "cx": 2942,
+            "ccx": 2430,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 17522
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.9828528389999995
+        },
+        {
+          "kind": "arith_readout",
+          "width": 16,
+          "N": 4294967291,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 65,
+            "depth": 1264,
+            "x": 15,
+            "cx": 1007,
+            "ccx": 960,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 6767
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "summary",
+          "width": 16,
+          "N": 4294967291,
+          "elapsed": 3.4219457339999977,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320104,
+      "name": "arithmetic (32, 18446744073709551557)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 32,
+          "N": 18446744073709552000,
+          "prefix": 1,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 131,
+            "depth": 5398,
+            "x": 56,
+            "cx": 4342,
+            "ccx": 4216,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 29638
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 1.5743226040000309
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 32,
+          "N": 18446744073709552000,
+          "prefix": 10,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 149,
+            "depth": 8207,
+            "x": 56,
+            "cx": 6574,
+            "ccx": 6286,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 44290
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 2.9401646799999526
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 32,
+          "N": 18446744073709552000,
+          "prefix": 16,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 161,
+            "depth": 10079,
+            "x": 56,
+            "cx": 8062,
+            "ccx": 7486,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 52978
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 3.652544742000032
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 32,
+          "N": 18446744073709552000,
+          "prefix": 21,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 171,
+            "depth": 11639,
+            "x": 56,
+            "cx": 9302,
+            "ccx": 8376,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 59558
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 4.442272967000008
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 32,
+          "N": 18446744073709552000,
+          "prefix": 32,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 193,
+            "depth": 15071,
+            "x": 56,
+            "cx": 12030,
+            "ccx": 9982,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 71922
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 5.833151527000041
+        },
+        {
+          "kind": "arith_readout",
+          "width": 32,
+          "N": 18446744073709552000,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 129,
+            "depth": 5087,
+            "x": 28,
+            "cx": 4063,
+            "ccx": 3968,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 27871
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "summary",
+          "width": 32,
+          "N": 18446744073709552000,
+          "elapsed": 20.326086953000015,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320123,
+      "name": "arithmetic (12, 16777213)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 12,
+          "N": 16777213,
+          "prefix": 1,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 51,
+            "depth": 818,
+            "x": 22,
+            "cx": 662,
+            "ccx": 616,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 4358
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.22734343499999454
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 12,
+          "N": 16777213,
+          "prefix": 4,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 57,
+            "depth": 1155,
+            "x": 22,
+            "cx": 926,
+            "ccx": 862,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 6098
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.2985374579999984
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 12,
+          "N": 16777213,
+          "prefix": 6,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 61,
+            "depth": 1379,
+            "x": 22,
+            "cx": 1102,
+            "ccx": 1006,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 7138
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.36561785799999313
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 12,
+          "N": 16777213,
+          "prefix": 8,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 65,
+            "depth": 1603,
+            "x": 22,
+            "cx": 1278,
+            "ccx": 1134,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 8082
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.5328919139999897
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 12,
+          "N": 16777213,
+          "prefix": 12,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 73,
+            "depth": 2051,
+            "x": 22,
+            "cx": 1630,
+            "ccx": 1342,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 9682
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.5832905369999963
+        },
+        {
+          "kind": "arith_readout",
+          "width": 12,
+          "N": 16777213,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 49,
+            "depth": 707,
+            "x": 11,
+            "cx": 563,
+            "ccx": 528,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 3731
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "summary",
+          "width": 12,
+          "N": 16777213,
+          "elapsed": 2.2746116640000054,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320157,
+      "name": "arithmetic (5, 899)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 5,
+          "N": 899,
+          "prefix": 1,
+          "verified_basis_inputs": 16,
+          "resources": {
+            "qubits": 23,
+            "depth": 162,
+            "x": 6,
+            "cx": 130,
+            "ccx": 112,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 802
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.053475791000010986
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 5,
+          "N": 899,
+          "prefix": 2,
+          "verified_basis_inputs": 16,
+          "resources": {
+            "qubits": 25,
+            "depth": 205,
+            "x": 8,
+            "cx": 162,
+            "ccx": 142,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1014
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.051137016000012636
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 5,
+          "N": 899,
+          "prefix": 3,
+          "verified_basis_inputs": 16,
+          "resources": {
+            "qubits": 27,
+            "depth": 247,
+            "x": 8,
+            "cx": 194,
+            "ccx": 168,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1202
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.05917913700000099
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 5,
+          "N": 899,
+          "prefix": 5,
+          "verified_basis_inputs": 16,
+          "resources": {
+            "qubits": 31,
+            "depth": 331,
+            "x": 8,
+            "cx": 258,
+            "ccx": 208,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1506
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.07314008599999511
+        },
+        {
+          "kind": "arith_readout",
+          "width": 5,
+          "N": 899,
+          "verified_basis_inputs": 16,
+          "resources": {
+            "qubits": 21,
+            "depth": 120,
+            "x": 2,
+            "cx": 94,
+            "ccx": 80,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 574
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "toy_search_comparison",
+          "width": 5,
+          "N": 899,
+          "counts": {
+            "0": 8,
+            "1": 4,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2
+          },
+          "ordinary_grover_rounds": 1,
+          "ordinary_cx_proxy": 2104,
+          "recursive": [
+            {
+              "schedule": [
+                5
+              ],
+              "rounds": 1,
+              "recursive_cx_proxy": 2104
+            },
+            {
+              "schedule": [
+                2,
+                5
+              ],
+              "rounds": 1,
+              "recursive_cx_proxy": 1612
+            },
+            {
+              "schedule": [
+                1,
+                3,
+                5
+              ],
+              "rounds": 2,
+              "recursive_cx_proxy": 4278
+            }
+          ],
+          "calibration_uses_domain_counts": true,
+          "not_full_resource_model": true
+        },
+        {
+          "kind": "summary",
+          "width": 5,
+          "N": 899,
+          "elapsed": 0.289303163999989,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320160,
+      "name": "arithmetic (10, 1022117)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 10,
+          "N": 1022117,
+          "prefix": 1,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 43,
+            "depth": 580,
+            "x": 10,
+            "cx": 470,
+            "ccx": 432,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 3062
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.18773168900003157
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 10,
+          "N": 1022117,
+          "prefix": 3,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 47,
+            "depth": 765,
+            "x": 10,
+            "cx": 614,
+            "ccx": 568,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 4022
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.2424040420000324
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 10,
+          "N": 1022117,
+          "prefix": 5,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 51,
+            "depth": 949,
+            "x": 14,
+            "cx": 758,
+            "ccx": 688,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 4886
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.30739101599999685
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 10,
+          "N": 1022117,
+          "prefix": 6,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 53,
+            "depth": 1041,
+            "x": 14,
+            "cx": 830,
+            "ccx": 742,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 5282
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.2767426789999945
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 10,
+          "N": 1022117,
+          "prefix": 10,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 61,
+            "depth": 1409,
+            "x": 14,
+            "cx": 1118,
+            "ccx": 918,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 6626
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.4258605569999645
+        },
+        {
+          "kind": "arith_readout",
+          "width": 10,
+          "N": 1022117,
+          "verified_basis_inputs": 35,
+          "resources": {
+            "qubits": 41,
+            "depth": 489,
+            "x": 4,
+            "cx": 389,
+            "ccx": 360,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 2549
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "toy_search_comparison",
+          "width": 10,
+          "N": 1022117,
+          "counts": {
+            "0": 256,
+            "1": 118,
+            "2": 62,
+            "3": 34,
+            "4": 20,
+            "5": 10,
+            "6": 4,
+            "7": 2,
+            "8": 2,
+            "9": 2,
+            "10": 2
+          },
+          "ordinary_grover_rounds": 9,
+          "ordinary_cx_proxy": 62939,
+          "recursive": [
+            {
+              "schedule": [
+                10
+              ],
+              "rounds": 9,
+              "recursive_cx_proxy": 62939
+            },
+            {
+              "schedule": [
+                5,
+                10
+              ],
+              "rounds": 6,
+              "recursive_cx_proxy": 115369
+            },
+            {
+              "schedule": [
+                3,
+                6,
+                10
+              ],
+              "rounds": 5,
+              "recursive_cx_proxy": 164635
+            }
+          ],
+          "calibration_uses_domain_counts": true,
+          "not_full_resource_model": true
+        },
+        {
+          "kind": "summary",
+          "width": 10,
+          "N": 1022117,
+          "elapsed": 1.6305978280000204,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320190,
+      "name": "arithmetic (6, 1591)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 6,
+          "N": 1591,
+          "prefix": 1,
+          "verified_basis_inputs": 32,
+          "resources": {
+            "qubits": 27,
+            "depth": 226,
+            "x": 12,
+            "cx": 182,
+            "ccx": 160,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1142
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.08285321500000009
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 6,
+          "N": 1591,
+          "prefix": 2,
+          "verified_basis_inputs": 32,
+          "resources": {
+            "qubits": 29,
+            "depth": 279,
+            "x": 14,
+            "cx": 222,
+            "ccx": 198,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1410
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.08343946100000466
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 6,
+          "N": 1591,
+          "prefix": 3,
+          "verified_basis_inputs": 32,
+          "resources": {
+            "qubits": 31,
+            "depth": 331,
+            "x": 16,
+            "cx": 262,
+            "ccx": 232,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1654
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.09671422899999982
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 6,
+          "N": 1591,
+          "prefix": 4,
+          "verified_basis_inputs": 32,
+          "resources": {
+            "qubits": 33,
+            "depth": 383,
+            "x": 16,
+            "cx": 302,
+            "ccx": 262,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 1874
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.13957042399999864
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 6,
+          "N": 1591,
+          "prefix": 6,
+          "verified_basis_inputs": 32,
+          "resources": {
+            "qubits": 37,
+            "depth": 487,
+            "x": 18,
+            "cx": 382,
+            "ccx": 310,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 2242
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.13422336099999654
+        },
+        {
+          "kind": "arith_readout",
+          "width": 6,
+          "N": 1591,
+          "verified_basis_inputs": 32,
+          "resources": {
+            "qubits": 25,
+            "depth": 174,
+            "x": 5,
+            "cx": 137,
+            "ccx": 120,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 857
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "toy_search_comparison",
+          "width": 6,
+          "N": 1591,
+          "counts": {
+            "0": 16,
+            "1": 7,
+            "2": 6,
+            "3": 6,
+            "4": 3,
+            "5": 2,
+            "6": 2
+          },
+          "ordinary_grover_rounds": 2,
+          "ordinary_cx_proxy": 5413,
+          "recursive": [
+            {
+              "schedule": [
+                6
+              ],
+              "rounds": 2,
+              "recursive_cx_proxy": 5413
+            },
+            {
+              "schedule": [
+                3,
+                6
+              ],
+              "rounds": 2,
+              "recursive_cx_proxy": 8205
+            },
+            {
+              "schedule": [
+                2,
+                4,
+                6
+              ],
+              "rounds": 3,
+              "recursive_cx_proxy": 21879
+            }
+          ],
+          "calibration_uses_domain_counts": true,
+          "not_full_resource_model": true
+        },
+        {
+          "kind": "summary",
+          "width": 6,
+          "N": 1591,
+          "elapsed": 0.5831135040000035,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320208,
+      "name": "arithmetic (24, 281474976710597)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 24,
+          "N": 281474976710597,
+          "prefix": 1,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 99,
+            "depth": 3086,
+            "x": 40,
+            "cx": 2486,
+            "ccx": 2392,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 16838
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 0.5555343540000024
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 24,
+          "N": 281474976710597,
+          "prefix": 8,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 113,
+            "depth": 4711,
+            "x": 40,
+            "cx": 3774,
+            "ccx": 3582,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 25266
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 1.0202191260000006
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 24,
+          "N": 281474976710597,
+          "prefix": 12,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 121,
+            "depth": 5639,
+            "x": 40,
+            "cx": 4510,
+            "ccx": 4174,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 29554
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 1.3732537799999989
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 24,
+          "N": 281474976710597,
+          "prefix": 16,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 129,
+            "depth": 6567,
+            "x": 40,
+            "cx": 5246,
+            "ccx": 4702,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 33458
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 1.5992654750000028
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 24,
+          "N": 281474976710597,
+          "prefix": 24,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 145,
+            "depth": 8423,
+            "x": 40,
+            "cx": 6718,
+            "ccx": 5566,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 40114
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 2.0879469460000024
+        },
+        {
+          "kind": "arith_readout",
+          "width": 24,
+          "N": 281474976710597,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 97,
+            "depth": 2855,
+            "x": 20,
+            "cx": 2279,
+            "ccx": 2208,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 15527
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "summary",
+          "width": 24,
+          "N": 281474976710597,
+          "elapsed": 7.224130480999996,
+          "lookup_entries": 0
+        }
+      ]
+    },
+    {
+      "id": 161006320262,
+      "name": "arithmetic (64, 340282366920938463463374607431768211297)",
+      "records": [
+        {
+          "kind": "arith_oracle",
+          "width": 64,
+          "N": 3.402823669209385e+38,
+          "prefix": 1,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 259,
+            "depth": 21046,
+            "x": 118,
+            "cx": 16886,
+            "ccx": 16632,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 116678
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 7.266959060000005
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 64,
+          "N": 3.402823669209385e+38,
+          "prefix": 21,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 299,
+            "depth": 33687,
+            "x": 118,
+            "cx": 26966,
+            "ccx": 25912,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 182438
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 13.535423626000004
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 64,
+          "N": 3.402823669209385e+38,
+          "prefix": 32,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 321,
+            "depth": 40639,
+            "x": 118,
+            "cx": 32510,
+            "ccx": 30334,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 214514
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 16.893005661000004
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 64,
+          "N": 3.402823669209385e+38,
+          "prefix": 42,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 341,
+            "depth": 46959,
+            "x": 118,
+            "cx": 37550,
+            "ccx": 33934,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 241154
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 19.682516859000003
+        },
+        {
+          "kind": "arith_oracle",
+          "width": 64,
+          "N": 3.402823669209385e+38,
+          "prefix": 64,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 385,
+            "depth": 60863,
+            "x": 118,
+            "cx": 48638,
+            "ccx": 40446,
+            "p": 1,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 291314
+          },
+          "lookup_entries": 0,
+          "synthesis_and_verification_seconds": 25.536347137999996
+        },
+        {
+          "kind": "arith_readout",
+          "width": 64,
+          "N": 3.402823669209385e+38,
+          "verified_basis_inputs": 11,
+          "resources": {
+            "qubits": 257,
+            "depth": 20415,
+            "x": 59,
+            "cx": 16319,
+            "ccx": 16128,
+            "p": 0,
+            "h": 0,
+            "other": {},
+            "cx_6_per_toffoli": 113087
+          },
+          "lookup_entries": 0
+        },
+        {
+          "kind": "summary",
+          "width": 64,
+          "N": 3.402823669209385e+38,
+          "elapsed": 88.85139477300001,
+          "lookup_entries": 0
+        }
+      ]
+    }
+  ]
+}
