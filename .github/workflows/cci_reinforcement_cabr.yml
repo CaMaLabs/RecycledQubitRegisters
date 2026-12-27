@@ -1,0 +1,143 @@
+name: CCI reinforcement and CABR parity product audit
+on:
+  push:
+    branches: [experiment/cci-passive-noise-witness]
+    paths: ['.github/workflows/cci_reinforcement_cabr.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ['1591:6','5293:7','8051:7','17947:8','101617:9']
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" "qiskit-aer>=0.17,<1" numpy
+      - name: Exact canonical carry compression and fixed residual phase controls
+        env:
+          SPEC: ${{ matrix.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u - <<'PY' | tee audit.jsonl
+          import sys,os,time,json,math
+          from collections import defaultdict
+          from itertools import combinations
+          import numpy as np
+          from qiskit import QuantumCircuit,transpile
+          from qiskit.circuit.library import RCCXGate,DiagonalGate
+          from qiskit.quantum_info import Statevector
+          sys.path.insert(0,'hardware')
+          import qrr_cci_gsc_coherent_stitch as e
+          N,w=map(int,os.environ['SPEC'].split(':'))
+          def emit(**d):print(json.dumps(dict(N=N,width=w,simulator_only=True,**d)),flush=True)
+          def native(q):
+              c=transpile(q,basis_gates=['cx','rz','sx','x'],optimization_level=3,seed_transpiler=2065,approximation_degree=1.)
+              return dict(cx=int(c.count_ops().get('cx',0)),rz=int(c.count_ops().get('rz',0)),depth=c.depth(),qubits=c.num_qubits)
+          def maskbits(k):return [i for i in range(k.bit_length()) if k>>i&1]
+          def greedy_parity(polys,r):
+              # Pair equal-degree terms sharing all but one variable:
+              # m*a XOR m*b = m*(a XOR b). Share each pair across outputs.
+              rem=[set(p) for p in polys];groups=[]
+              while True:
+                  pairs=defaultdict(set)
+                  for j,p in enumerate(rem):
+                      for a,b in combinations(sorted(p),2):
+                          i=a&b;d=a^b
+                          if i and d.bit_count()==2 and a.bit_count()==b.bit_count():
+                              pairs[(i,d)].add(j)
+                  if not pairs:break
+                  (m,d),outs=max(pairs.items(),key=lambda kv:(len(kv[1])*kv[0][0].bit_count(),len(kv[1]),kv[0]))
+                  if len(outs)*m.bit_count()<2:break
+                  a,b=maskbits(d)
+                  for j in outs:
+                      rem[j].remove(m|(1<<a));rem[j].remove(m|(1<<b))
+                  groups.append((m,a,b,sorted(outs)))
+              # Canonical exact output bank for unpaired terms. The same
+              # clean scratch bank is recycled for each factored parity.
+              mat,_=e.bank_synth([frozenset(p) for p in rem],r)
+              n=len(polys);data=r+n;scratch=max(mat.num_qubits-data,max((m.bit_count() for m,_,_,_ in groups),default=0))
+              q=QuantumCircuit(data+scratch);q.compose(mat,range(mat.num_qubits),inplace=True)
+              for m,a,b,outs in groups:
+                  q.cx(b,a);ctrl=maskbits(m)+[a]
+                  if len(ctrl)==2 and len(outs)==1:
+                      q.ccx(*ctrl,r+outs[0])
+                  else:
+                      chain=[];wire=ctrl[0]
+                      for idx,bit in enumerate(ctrl[1:]):
+                          t=data+idx;tr=[wire,bit,t];q.append(RCCXGate(),tr);chain.append(tr);wire=t
+                      for j in outs:q.cx(wire,r+j)
+                      for tr in reversed(chain):q.append(RCCXGate().inverse(),tr)
+                  q.cx(b,a)
+              return q,groups
+          def check(q,polys,r):
+              n=len(polys);checks=0
+              for k in range(1<<r):
+                  word=sum((sum((mask&k)==mask for mask in p)&1)<<j for j,p in enumerate(polys))
+                  for y in (0,(1<<n)-1,(k*31337)% (1<<n)):
+                      sv=e.frame.sparse(q,k|(y<<r))
+                      assert len(sv)==1
+                      z,phase=next(iter(sv.items()))
+                      assert z==k|((y^word)<<r) and abs(phase-1)<1e-8,(k,y,z,phase)
+                      checks+=1
+              return checks
+          completed=0
+          for prior in ('balanced_wheel','broad_wheel'):
+              p=e.pp.PublicPrior(N,w,prior)
+              if not p.size:continue
+              r=max(1,(p.size-1).bit_length())
+              if r>e.RANK_CAP:emit(prior=prior,status='SKIP_RANK_CAP',rank_bits=r);continue
+              start=time.monotonic()
+              amap=[e.public_select(p,k) for k in range(1<<r)]
+              polys=e.anf_public(amap,r,w-2);polys+=e.quotient_in_rank(N,w,polys)
+              a,meta=e.canonical_bank(polys,r,'frame')
+              b,groups=greedy_parity(polys,r)
+              ca=check(a,polys,r);cb=check(b,polys,r)
+              aa=native(a);bb=native(b)
+              emit(prior=prior,stage='CABR_exact_parity_product',rank_bits=r,public_candidates=p.size,canonical_baseline=aa,parity_candidate=bb,groups=len(groups),basis_checks=[ca,cb],workspace_baseline=a.num_qubits-r-len(polys),workspace_candidate=b.num_qubits-r-len(polys),cx_delta=bb['cx']-aa['cx'],classical_synthesis_seconds=time.monotonic()-start,exact_phase=True)
+              # This is an explicitly bounded rank-table prototype, not a
+              # scalable oracle. Residual phase uses arithmetic only; factor
+              # equality is evaluated after all fixed schedules are compiled.
+              prep=e.rank_prepare(p.size)
+              psi=Statevector.from_instruction(prep).data
+              aa_vals=np.array([p.p0+2*x for x in amap],dtype=np.int64)
+              q_vals=np.array([N*pow(int(v),-1,1<<w)%(1<<w) for v in aa_vals],dtype=np.int64)
+              residual=(aa_vals*q_vals-N)//(1<<w)
+              assert np.all((aa_vals*q_vals-N)%(1<<w)==0)
+              norm=1<<w
+              def reflection(beta):
+                  z=QuantumCircuit(r);z.compose(prep.inverse(),inplace=True)
+                  phases=np.ones(1<<r,complex);phases[0]=np.exp(1j*beta)
+                  z.append(DiagonalGate(phases),range(r));z.compose(prep,inplace=True)
+                  return z
+              configs=[('zero',[]),('bilinear_pi',[(math.pi,math.pi)]),('bilinear_halfpi',[(math.pi/2,math.pi/2)]),('dyadic_echo',[(math.pi/2,math.pi/2),(-math.pi,-math.pi/2)])]
+              pending=[]
+              for label,sched in configs:
+                  q=prep.copy()
+                  for alpha,beta in sched:
+                      q.append(DiagonalGate(np.exp(1j*alpha*residual/norm)),range(r));q.compose(reflection(beta),inplace=True)
+                  sv=Statevector.from_instruction(q).data;probs=np.abs(sv)**2
+                  full=QuantumCircuit(b.num_qubits);full.compose(q,range(r),inplace=True);full.compose(b,inplace=True)
+                  pending.append((label,probs,native(q),native(full),len(sched)))
+              # Independent evaluation only, not used to choose angles or rank map.
+              good=(aa_vals*q_vals==N);p0=float(np.sum(abs(psi[good])**2))
+              for label,probs,cost,fullcost,rounds in pending:
+                  success=float(np.sum(probs[good]))
+                  grover=math.sin((2*rounds+1)*math.asin(math.sqrt(p0)))**2
+                  emit(prior=prior,stage='CCI_fixed_residual_reinforcement',method=label,rank_bits=r,public_candidates=p.size,phase_table_entries=1<<r,preparation_and_phase_native=cost,full_canonical_native=fullcost,rounds=rounds,success=success,initial_success=p0,ideal_grover_same_domain=grover,postselection=False,enumerated_residual_table=True,exact_factor_predicate_used_only_for_evaluation=True)
+              completed+=1
+          assert completed>0
+          emit(status='PASS',completed_priors=completed)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-cabr-${{ strategy.job-index }}
+          path: audit.jsonl
