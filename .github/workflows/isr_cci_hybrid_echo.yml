@@ -1,0 +1,33 @@
+name: ISR CCI hybrid parity echo
+on:
+  push:
+    branches: [experiment/isr-cci-prefix-recycle]
+    paths: ['.github/workflows/isr_cci_hybrid_echo.yml', 'hardware/qrr_isr_hybrid_echo.py']
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [6, 8, 10, 12]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" numpy
+      - shell: bash
+        run: |
+          set -euo pipefail
+          python -u hardware/qrr_isr_hybrid_echo.py --width ${{ matrix.width }} | tee results.jsonl
+          test "$(grep -c '"audit": "ISR_hybrid_selected"' results.jsonl)" -eq 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isr-hybrid-echo-${{ matrix.width }}
+          path: results.jsonl
