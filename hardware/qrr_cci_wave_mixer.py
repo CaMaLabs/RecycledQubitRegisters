@@ -79,8 +79,10 @@ def audit(w,N):
                 assert result==p and abs(ang+np.dot(mismatch[x,:k], [.193+.011*j for j in range(k)]))<1e-8
         return cost
     @functools.lru_cache(None)
-    def mixer_count(k,mask):
-        q=mixer(w,N,k,mask,.217)
+    def mixer_count(k,weight):
+        # Unrouted gate counts are position-independent for equal-weight
+        # masks; representative component depth is only a proxy.
+        q=mixer(w,N,k,(1<<weight)-1,.217)
         return lift.counts(q)
     def verify_mixer_primitives():
         # Explicit quantum amplitude checks on one-, two-, and three-bit
@@ -139,7 +141,7 @@ def audit(w,N):
                 eligible=valid[guard]&valid[guard][perm]
                 out=np.cos(beta)*a+1j*np.sin(beta)*a[perm]
                 a=np.where(eligible,out,a)
-                cost=mixer_count(guard,mask);sum_cx+=cost["cx"];sum_ccx+=cost["ccx"];sum_depth+=cost["depth"];maxq=max(maxq,cost["qubits"])
+                cost=mixer_count(guard,mask.bit_count());sum_cx+=cost["cx"];sum_ccx+=cost["ccx"];sum_depth+=cost["depth"];maxq=max(maxq,cost["qubits"])
             assert abs(np.vdot(a,a).real-1)<1e-8
             if j==layers-1 or (j+1)%max(1,layers//4)==0:
                 checkpoints.append(dict(layer=j+1,active=active,prefix_probability=float(np.sum(abs(a[valid[active]])**2))))
