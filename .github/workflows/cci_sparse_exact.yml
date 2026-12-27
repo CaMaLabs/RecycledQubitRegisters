@@ -1,0 +1,29 @@
+name: CCI sparse exact validation
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['hardware/qrr_cci_sparse_verify.py','.github/workflows/cci_sparse_exact.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit==2.6.3" numpy
+      - name: Compare exact sparse complex amplitudes and all workspace bits
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_sparse_verify.py
+          python -u hardware/qrr_cci_sparse_verify.py | tee sparse.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cci-sparse-exact
+          path: sparse.jsonl
