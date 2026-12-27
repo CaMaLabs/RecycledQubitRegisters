@@ -1,0 +1,54 @@
+name: QRR lookup-free reversible carry arithmetic scaling
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['.github/workflows/qrr_lookup_free_carry_lift.yml', 'hardware/qrr_cci_lookup_free_carry_lift.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - width: 5
+            N: '899'
+          - width: 6
+            N: '1591'
+          - width: 8
+            N: '40301'
+          - width: 10
+            N: '1022117'
+          - width: 12
+            N: '16777213'
+          - width: 16
+            N: '4294967291'
+          - width: 24
+            N: '281474976710597'
+          - width: 32
+            N: '18446744073709551557'
+          - width: 64
+            N: '340282366920938463463374607431768211297'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" numpy
+      - name: Verify lookup-free arithmetic and audit logical Toffoli scaling
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_lookup_free_carry_lift.py
+          python -u hardware/qrr_cci_lookup_free_carry_lift.py --width ${{ matrix.width }} --N "${{ matrix.N }}" | tee carry_lift.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carry-lift-${{ matrix.width }}
+          path: carry_lift.jsonl
