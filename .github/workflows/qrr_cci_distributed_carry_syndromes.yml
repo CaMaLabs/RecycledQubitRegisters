@@ -1,0 +1,46 @@
+name: QRR CCI distributed carry syndromes
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths:
+      - hardware/qrr_cci_distributed_carry_syndromes.py
+      - .github/workflows/qrr_cci_distributed_carry_syndromes.yml
+jobs:
+  syndrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 5, N: '899', flags: ''}
+          - {width: 6, N: '1591', flags: ''}
+          - {width: 8, N: '40301', flags: ''}
+          - {width: 9, N: '113293', flags: ''}
+          - {width: 10, N: '1022117', flags: ''}
+          - {width: 11, N: '2862287', flags: ''}
+          - {width: 12, N: '7417727', flags: ''}
+          - {width: 13, N: '26810963', flags: ''}
+          - {width: 14, N: '139760161', flags: ''}
+          - {width: 16, N: '4294967291', flags: '--resource-only'}
+          - {width: 32, N: '18446744073709551557', flags: '--resource-only'}
+          - {width: 64, N: '340282366920938463463374607431768211297', flags: '--resource-only'}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'qiskit~=2.5.2' 'qiskit-ibm-runtime~=0.47.0' numpy
+      - run: |
+          set -o pipefail
+          mkdir -p results
+          python -u hardware/qrr_cci_distributed_carry_syndromes.py --width ${{ matrix.width }} --N "${{ matrix.N }}" ${{ matrix.flags }} | tee results/distributed-syndrome-${{ matrix.width }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: distributed-syndrome-${{ matrix.width }}
+          path: results/
