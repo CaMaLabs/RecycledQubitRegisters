@@ -1,0 +1,32 @@
+name: CCI-Wave subharmonic and pass-budget validation
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['.github/workflows/qrr_cci_wave_subharmonic.yml', 'hardware/qrr_cci_wave_subharmonic.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  subharmonic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" numpy
+      - name: Select on development cases and audit new holdouts and timestep convergence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_wave_subharmonic.py
+          python -u hardware/qrr_cci_wave_subharmonic.py | tee subharmonic.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subharmonic-validation
+          path: subharmonic.jsonl
