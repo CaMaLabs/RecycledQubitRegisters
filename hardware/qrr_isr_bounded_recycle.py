@@ -3,7 +3,7 @@ Compare the previous fully nested flag circuit to ancilla-free direct
 multi-control phases, capped nesting, and multi-bit flag checkpoints.
 All variants implement the identical pointwise phase approximation.
 """
-import argparse,math,json
+import argparse,math,json,inspect
 import numpy as np
 from qrr_isr_prefix_recycle import plan,leaves,approx,build as full_build
 
@@ -97,21 +97,36 @@ def audit(w,alpha,tol):
         if cap>w-1:continue
         q=full_build(t,w,True) if mode=='full' else bounded(t,w,cap,mode)
         err=verify(q,w,pred)
-        native=transpile(q,basis_gates=['cx','rz','sx','x'],optimization_level=3,
-                         seed_transpiler=2065,approximation_degree=1.)
-        ne=None
-        if q.num_qubits<=16 and w<=10:
-            u=QuantumCircuit(q.num_qubits);u.h(range(w));u.compose(native,inplace=True)
+        # A diagonal operator is applied to arbitrary superpositions. The
+        # transpiler must not assume data wires that are first used later
+        # are |0> scratch. That caused the first chunked native audit to fail.
+        kw=dict(basis_gates=['cx','rz','sx','x'],optimization_level=3,
+                seed_transpiler=2065,approximation_degree=1.)
+        if 'qubits_initially_zero' in inspect.signature(transpile).parameters:
+            kw['qubits_initially_zero']=False
+        def native_check(c):
+            if q.num_qubits>16 or w>10:return None
+            assert c.num_qubits==q.num_qubits
+            u=QuantumCircuit(q.num_qubits);u.h(range(w));u.compose(c,inplace=True)
             v=Statevector.from_instruction(u).data*np.sqrt(1<<w)
             v*=np.exp(-1j*np.angle(v[0]))
-            ne=float(max(np.max(abs(v[:1<<w]-np.exp(1j*pred))),np.max(abs(v[1<<w:]),initial=0)))
-            assert ne<1e-7,ne
+            return float(max(np.max(abs(v[:1<<w]-np.exp(1j*pred))),np.max(abs(v[1<<w:]),initial=0)))
+        # Explicit multi-control definitions provide a conservative alternate
+        # when high-level synthesis produces an invalid native operator.
+        lowering='arbitrary_input_transpile'
+        src=q if 'qubits_initially_zero' in kw else q.decompose(gates_to_decompose=['mcx','mcphase'],reps=5)
+        native=transpile(src,**kw);ne=native_check(native)
+        if ne is not None and ne>=1e-7:
+            lowering='explicit_multicontrol_definition'
+            src=q.decompose(gates_to_decompose=['mcx','mcphase'],reps=5)
+            native=transpile(src,**kw);ne=native_check(native)
+        assert ne is None or ne<1e-7,('native_validation_failed',mode,cap,ne)
         print(json.dumps(dict(audit='ISR_bounded_recycle',width=w,alpha=alpha,tolerance=tol,mode=mode,ancilla_budget=cap,
             ancillas=q.num_qubits-w,total_qubits=q.num_qubits,leaves=len(leaves(t)),max_phase_error_rad=float(max(abs(goal-pred))),
             logical_phase_error=err,logical_basis_checks=1<<w,native_state_error=ne,
             uniform_state_fidelity=float(abs(np.mean(np.exp(1j*(goal-pred))))**2),
             native_cx=int(native.count_ops().get('cx',0)),rotations=int(native.count_ops().get('rz',0)),
-            native_depth=native.depth(),scratch_clean=True,measurements=0,no_postselection=True)),flush=True)
+            native_depth=native.depth(),native_lowering=lowering,native_superposition_verified=ne is not None,scratch_clean=True,measurements=0,no_postselection=True)),flush=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--width',type=int,required=True);a=p.parse_args()
