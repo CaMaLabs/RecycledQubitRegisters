@@ -1,0 +1,32 @@
+name: CCI-Wave recursive multi-frequency reinforcement
+on:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: ['.github/workflows/qrr_cci_wave_recursive_resonance.yml', 'hardware/qrr_cci_wave_recursive_resonance.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recursive-resonance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "qiskit~=2.5.2" "qiskit-ibm-runtime~=0.47.0" numpy
+      - name: Select interacting tones on development cases and audit new holdouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile hardware/qrr_cci_wave_recursive_resonance.py
+          python -u hardware/qrr_cci_wave_recursive_resonance.py | tee recursive_resonance.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recursive-resonance-validation
+          path: recursive_resonance.jsonl
