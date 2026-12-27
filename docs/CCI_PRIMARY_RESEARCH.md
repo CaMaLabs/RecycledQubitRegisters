@@ -26,3 +26,23 @@ alternative, not the primary success metric.
 Keep simulator-only and hardware results separate. Do not drop the original
 regression or substitute a weaker Grover control; compare same candidate domain,
 state preparation, arithmetic predicate synthesis and matched physical placement.
+
+## Recursion-specific improvement (runs 52064922275, 52065081991)
+
+Weighted carry-prefix decision-diagram preparation compresses the previous
+conditioned state's reflection without changing its complex amplitudes. The
+N=40301 pinned schedule uses 505 compiled CNOTs versus 927 recursive CNOTs,
+98.491% ideal recovery, and 512.7367 expected CNOTs per success versus 694.5865
+for optimal ordinary full-oracle Grover. N=46127 selected prefix reaches 99.7716%
+with 1217 CNOTs. These are bounded simulation comparisons only; classical model
+counting and amplitude synthesis are explicitly accounted as setup work. A Grover
+algorithm seeded with the same weighted prefix preparation is mathematically
+equivalent to the final CCI stage, so no exclusive or asymptotic advantage is
+claimed. Width 9 and 10 did not beat the matched expected-cost control.
+
+The nested carry annulus search uses only fixed pi phases and directly exploits
+partial/full predicate nesting. The research priority is reflection compression,
+then gate-native mapping, not replacing the pinned CCI architecture. Hardware
+screen 52065355245 includes analytical exact-phase Grover; no paid runtime, no
+submission unless the complete native control group fits limits and CCI's ideal
+expected native two-qubit cost is lower than the exact-phase control.
