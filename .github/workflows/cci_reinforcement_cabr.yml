@@ -77,11 +77,11 @@ jobs:
                       for tr in reversed(chain):q.append(RCCXGate().inverse(),tr)
                   q.cx(b,a)
               return q,groups
-          def check(q,polys,r):
+          def check(q,polys,r,dirty=True):
               n=len(polys);checks=0
               for k in range(1<<r):
                   word=sum((sum((mask&k)==mask for mask in p)&1)<<j for j,p in enumerate(polys))
-                  for y in (0,(1<<n)-1,(k*31337)% (1<<n)):
+                  for y in ((0,(1<<n)-1,(k*31337)% (1<<n)) if dirty else (0,)):
                       sv=e.frame.sparse(q,k|(y<<r))
                       assert len(sv)==1
                       z,phase=next(iter(sv.items()))
@@ -99,9 +99,10 @@ jobs:
               polys=e.anf_public(amap,r,w-2);polys+=e.quotient_in_rank(N,w,polys)
               a,meta=e.canonical_bank(polys,r,'frame')
               b,groups=greedy_parity(polys,r)
-              ca=check(a,polys,r);cb=check(b,polys,r)
+              ca=check(a,polys,r,False);cb=check(b,polys,r)
+              direct,_=e.canonical_bank(polys,r,'direct');cd=check(direct,polys,r)
               aa=native(a);bb=native(b)
-              emit(prior=prior,stage='CABR_exact_parity_product',rank_bits=r,public_candidates=p.size,canonical_baseline=aa,parity_candidate=bb,groups=len(groups),basis_checks=[ca,cb],workspace_baseline=a.num_qubits-r-len(polys),workspace_candidate=b.num_qubits-r-len(polys),cx_delta=bb['cx']-aa['cx'],classical_synthesis_seconds=time.monotonic()-start,exact_phase=True)
+              emit(prior=prior,stage='CABR_exact_parity_product',rank_bits=r,public_candidates=p.size,canonical_baseline=aa,parity_candidate=bb,groups=len(groups),basis_checks_zero_baseline=ca,basis_checks_dirty_candidate=cb,basis_checks_dirty_direct_control=cd,dirty_direct_baseline=native(direct),frame_baseline_zero_targets_only=True,workspace_baseline=a.num_qubits-r-len(polys),workspace_candidate=b.num_qubits-r-len(polys),cx_delta=bb['cx']-aa['cx'],classical_synthesis_seconds=time.monotonic()-start,exact_phase=True)
               # This is an explicitly bounded rank-table prototype, not a
               # scalable oracle. Residual phase uses arithmetic only; factor
               # equality is evaluated after all fixed schedules are compiled.
@@ -117,7 +118,7 @@ jobs:
                   phases=np.ones(1<<r,complex);phases[0]=np.exp(1j*beta)
                   z.append(DiagonalGate(phases),range(r));z.compose(prep,inplace=True)
                   return z
-              configs=[('zero',[]),('bilinear_pi',[(math.pi,math.pi)]),('bilinear_halfpi',[(math.pi/2,math.pi/2)]),('dyadic_echo',[(math.pi/2,math.pi/2),(-math.pi,-math.pi/2)])]
+              configs=[('zero',[]),('bilinear_pi',[(math.pi,math.pi)]),('bilinear_halfpi',[(math.pi/2,math.pi/2)]),('opposite_halfpi',[(-math.pi/2,math.pi/2)]),('opposite_pi',[(-math.pi,math.pi)]),('dyadic_echo',[(math.pi/2,math.pi/2),(-math.pi,-math.pi/2)])]
               pending=[]
               for label,sched in configs:
                   q=prep.copy()
