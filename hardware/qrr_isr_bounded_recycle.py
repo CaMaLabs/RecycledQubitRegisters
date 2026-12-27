@@ -87,6 +87,32 @@ def verify(q,w,pred):
     e=float(max(abs(amp-np.exp(1j*pred))));assert e<1e-7,e
     return e
 
+def exact_parity_expansion(q):
+    """Fallback fixed analytic phase synthesis; no small-angle pruning.
+    Each positive multi-controlled phase is expanded via its exact Walsh
+    coefficients; Gray-order parity sharing avoids repeated compute/uncompute.
+    """
+    from qiskit import QuantumCircuit
+    from qiskit.circuit.library import MCPhaseGate
+    out=QuantumCircuit(q.num_qubits);out.global_phase=q.global_phase
+    for ins in q.data:
+        wires=[q.find_bit(a).index for a in ins.qubits];op=ins.operation
+        if not isinstance(op,MCPhaseGate) and op.name not in ('mcphase','mcp'):
+            out.append(op,wires);continue
+        theta=float(op.params[0]);k=len(wires);base=theta/(1<<k)
+        out.global_phase+=base
+        for pivot in range(k):
+            current=0
+            for i in range(1<<pivot):
+                mask=i^(i>>1);delta=current^mask
+                for b in range(pivot):
+                    if delta>>b&1:out.cx(wires[b],wires[pivot])
+                c=base*(-1 if (mask.bit_count()+1)%2 else 1)
+                out.rz(-2*c,wires[pivot]);current=mask
+            for b in range(pivot):
+                if current>>b&1:out.cx(wires[b],wires[pivot])
+    return out
+
 def audit(w,alpha,tol):
     from qiskit import transpile,QuantumCircuit
     from qiskit.quantum_info import Statevector
@@ -117,9 +143,15 @@ def audit(w,alpha,tol):
         src=q if 'qubits_initially_zero' in kw else q.decompose(gates_to_decompose=['mcx','mcphase'],reps=5)
         native=transpile(src,**kw);ne=native_check(native)
         if ne is not None and ne>=1e-7:
-            lowering='explicit_multicontrol_definition'
             src=q.decompose(gates_to_decompose=['mcx','mcphase'],reps=5)
-            native=transpile(src,**kw);ne=native_check(native)
+            for level in (3,1,0):
+                lowering='explicit_multicontrol_definition_opt'+str(level)
+                native=transpile(src,**dict(kw,optimization_level=level));ne=native_check(native)
+                if ne<1e-7:break
+        if ne is not None and ne>=1e-7:
+            lowering='exact_walsh_expansion_opt0'
+            src=exact_parity_expansion(q)
+            native=transpile(src,**dict(kw,optimization_level=0));ne=native_check(native)
         assert ne is None or ne<1e-7,('native_validation_failed',mode,cap,ne)
         print(json.dumps(dict(audit='ISR_bounded_recycle',width=w,alpha=alpha,tolerance=tol,mode=mode,ancilla_budget=cap,
             ancillas=q.num_qubits-w,total_qubits=q.num_qubits,leaves=len(leaves(t)),max_phase_error_rad=float(max(abs(goal-pred))),
