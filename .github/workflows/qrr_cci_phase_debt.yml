@@ -1,0 +1,41 @@
+name: QRR CCI phase debt recurrence
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/cci-winning-architecture-reintegration]
+    paths: [hardware/qrr_cci_phase_debt.py, .github/workflows/qrr_cci_phase_debt.yml]
+jobs:
+  recurrence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 5, N: '899'}
+          - {width: 6, N: '1591'}
+          - {width: 8, N: '40301'}
+          - {width: 9, N: '113293'}
+          - {width: 10, N: '1022117'}
+          - {width: 11, N: '2862287'}
+          - {width: 12, N: '7417727'}
+          - {width: 13, N: '26810963'}
+          - {width: 14, N: '139760161'}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'qiskit~=2.5.2' 'qiskit-ibm-runtime~=0.47.0' numpy
+      - run: |
+          set -o pipefail
+          mkdir -p results
+          python -u hardware/qrr_cci_phase_debt.py --width ${{ matrix.width }} --N "${{ matrix.N }}" | tee results/phase-debt-${{ matrix.width }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-debt-${{ matrix.width }}
+          path: results/
